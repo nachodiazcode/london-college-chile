@@ -1,0 +1,293 @@
+/* ------------------------------------------------------------------ */
+/*  Scroll Reveal Animations                                           */
+/* ------------------------------------------------------------------ */
+
+.reveal-group {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-group.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Ken Burns effect for hero carousel                                 */
+/* ------------------------------------------------------------------ */
+
+@keyframes kenburns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Custom focus styles                                                */
+/* ------------------------------------------------------------------ */
+
+*:focus-visible {
+  outline: 2px solid #C41E24;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  MID-FIDELITY WIREFRAME MODE (Grayscale / Architecture UX)         */
+/* ------------------------------------------------------------------ */
+
+.wireframe-mode {
+  background-color: #F8F9FA !important;
+  color: #1E293B !important;
+  --wireframe-border: #94A3B8;
+  --wireframe-card-bg: #FFFFFF;
+  --wireframe-dark-bg: #E2E8F0;
+}
+
+/* Base borders and cards in wireframe */
+.wireframe-mode .rounded-2xl,
+.wireframe-mode .rounded-xl {
+  border: 1.5px dashed #94A3B8 !important;
+  box-shadow: none !important;
+}
+
+/* Grayscale and schematic images */
+.wireframe-mode img {
+  filter: grayscale(100%) contrast(75%) brightness(105%) !important;
+  opacity: 0.55 !important;
+}
+
+/* Top bar in wireframe */
+.wireframe-mode .bg-\[\#0D2240\] {
+  background-color: #E2E8F0 !important;
+  color: #1E293B !important;
+  border-bottom: 1px dashed #94A3B8 !important;
+}
+.wireframe-mode .bg-\[\#0D2240\] * {
+  color: #334155 !important;
+}
+.wireframe-mode .bg-\[\#0D2240\] a:hover {
+  color: #0F172A !important;
+}
+
+/* Hero Section in Wireframe */
+.wireframe-mode .hero-overlay {
+  background: rgba(241, 245, 249, 0.92) !important;
+}
+.wireframe-mode .hero-badge {
+  background: #E2E8F0 !important;
+  border-color: #94A3B8 !important;
+}
+.wireframe-mode .hero-badge span {
+  color: #334155 !important;
+}
+.wireframe-mode .hero-badge .animate-pulse {
+  background-color: #64748B !important;
+}
+.wireframe-mode .hero-title {
+  color: #0F172A !important;
+}
+.wireframe-mode .hero-subtitle {
+  color: #475569 !important;
+}
+.wireframe-mode .hero-cta {
+  background-color: #1E293B !important;
+  color: #FFFFFF !important;
+  border: 1px solid #0F172A !important;
+  box-shadow: none !important;
+}
+.wireframe-mode .hero-cta:hover {
+  background-color: #0F172A !important;
+}
+.wireframe-mode .hero-cta-sec {
+  background-color: #FFFFFF !important;
+  color: #1E293B !important;
+  border: 1.5px solid #94A3B8 !important;
+}
+.wireframe-mode .hero-cta-sec:hover {
+  background-color: #F1F5F9 !important;
+}
+
+/* Stats Bar in Wireframe */
+.wireframe-mode .stats-bar {
+  background-color: #E2E8F0 !important;
+  border-top: 1.5px dashed #94A3B8 !important;
+  border-bottom: 1.5px dashed #94A3B8 !important;
+}
+.wireframe-mode .stats-grid {
+  border-color: #CBD5E1 !important;
+}
+.wireframe-mode .stat-number {
+  color: #0F172A !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+.wireframe-mode .stat-label {
+  color: #475569 !important;
+}
+
+/* Offer levels in Wireframe */
+.wireframe-mode #niveles {
+  background-color: #F8F9FA !important;
+}
+.wireframe-mode #niveles .text-\[\#C41E24\] {
+  color: #475569 !important;
+}
+
+/* Director section in Wireframe */
+.wireframe-mode #director {
+  background-color: #FFFFFF !important;
+  border-top: 1px dashed #CBD5E1 !important;
+  border-bottom: 1px dashed #CBD5E1 !important;
+}
+.wireframe-mode #director .text-\[\#C41E24\] {
+  color: #475569 !important;
+}
+.wireframe-mode #director button,
+.wireframe-mode #director a.bg-\[\#1B3A6B\] {
+  background-color: #1E293B !important;
+  color: #FFFFFF !important;
+  border: 1px solid #0F172A !important;
+}
+
+/* Sellos section in Wireframe */
+.wireframe-mode .sellos-section {
+  background-color: #F1F5F9 !important;
+  border-top: 1px dashed #94A3B8 !important;
+  border-bottom: 1px dashed #94A3B8 !important;
+}
+.wireframe-mode .sellos-section h2 {
+  color: #0F172A !important;
+}
+.wireframe-mode .sellos-section p.text-\[\#D4A843\] {
+  color: #475569 !important;
+}
+.wireframe-mode .sello-card {
+  background-color: #FFFFFF !important;
+  border: 1.5px dashed #94A3B8 !important;
+}
+.wireframe-mode .sello-icon {
+  background-color: #E2E8F0 !important;
+}
+.wireframe-mode .sello-icon svg {
+  color: #334155 !important;
+}
+.wireframe-mode .sello-title {
+  color: #0F172A !important;
+}
+.wireframe-mode .sello-text {
+  color: #64748B !important;
+}
+
+/* Quick Access Cards in Wireframe */
+.wireframe-mode .quick-access-card {
+  background-image: none !important;
+  background-color: #FFFFFF !important;
+  border: 1.5px dashed #94A3B8 !important;
+  color: #0F172A !important;
+}
+.wireframe-mode .quick-access-card svg {
+  color: #334155 !important;
+  opacity: 1 !important;
+}
+.wireframe-mode .quick-access-card h4 {
+  color: #0F172A !important;
+}
+
+/* CTA Section in Wireframe */
+.wireframe-mode .cta-section {
+  background-color: #E2E8F0 !important;
+  border-top: 1px dashed #94A3B8 !important;
+  border-bottom: 1px dashed #94A3B8 !important;
+}
+.wireframe-mode .cta-gradient-bg {
+  background: none !important;
+}
+.wireframe-mode .cta-heading {
+  color: #0F172A !important;
+}
+.wireframe-mode .cta-subheading {
+  color: #475569 !important;
+}
+.wireframe-mode .cta-btn-primary {
+  background-color: #1E293B !important;
+  color: #FFFFFF !important;
+  border: 1px solid #0F172A !important;
+}
+.wireframe-mode .cta-btn-primary:hover {
+  background-color: #0F172A !important;
+}
+.wireframe-mode .cta-btn-secondary {
+  border-color: #94A3B8 !important;
+  color: #1E293B !important;
+  background-color: #FFFFFF !important;
+}
+.wireframe-mode .cta-btn-secondary:hover {
+  background-color: #F8F9FA !important;
+}
+
+/* Contact Section in Wireframe */
+.wireframe-mode #contacto {
+  background-color: #F8F9FA !important;
+}
+.wireframe-mode .contact-badge {
+  color: #475569 !important;
+}
+.wireframe-mode .contact-card {
+  background-color: #FFFFFF !important;
+  border: 1.5px dashed #94A3B8 !important;
+}
+.wireframe-mode .whatsapp-btn {
+  background-color: #E2E8F0 !important;
+  color: #1E293B !important;
+  border: 1.5px dashed #94A3B8 !important;
+}
+.wireframe-mode .whatsapp-btn * {
+  color: #1E293B !important;
+}
+.wireframe-mode .whatsapp-btn div.bg-white\/20 {
+  background-color: #CBD5E1 !important;
+}
+.wireframe-mode .map-box {
+  filter: grayscale(100%) contrast(85%) brightness(105%) !important;
+  border: 1.5px dashed #94A3B8 !important;
+}
+.wireframe-mode .contact-form-card {
+  background-color: #FFFFFF !important;
+  border: 1.5px dashed #94A3B8 !important;
+}
+.wireframe-mode .contact-input {
+  border: 1px solid #94A3B8 !important;
+  background-color: #F8F9FA !important;
+  color: #1E293B !important;
+}
+.wireframe-mode .contact-input:focus {
+  border-color: #1E293B !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(30, 41, 59, 0.15) !important;
+}
+.wireframe-mode .submit-btn {
+  background-color: #1E293B !important;
+  color: #FFFFFF !important;
+  border: 1px solid #0F172A !important;
+}
+.wireframe-mode .submit-btn:hover {
+  background-color: #0F172A !important;
+}
+
+/* Footer in Wireframe */
+.wireframe-mode footer {
+  background-color: #E2E8F0 !important;
+  border-top: 1.5px dashed #94A3B8 !important;
+}
+.wireframe-mode footer * {
+  color: #334155 !important;
+}
+.wireframe-mode footer h4 {
+  color: #0F172A !important;
+  font-weight: 700 !important;
+}
+.wireframe-mode footer a:hover {
+  color: #0F172A !important;
+}
+.wireframe-mode footer div.border-t {
+  border-color: #CBD5E1 !important;
+}
