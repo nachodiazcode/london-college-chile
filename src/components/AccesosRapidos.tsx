@@ -16,22 +16,50 @@ export default function AccesosRapidos() {
           rationale="Permite a estudiantes y apoderados llegar a UTP, Convivencia y portales clave sin navegar menús complejos."
         />
 
-        <div className="text-center mb-14">
-          <p className={`text-sm font-semibold tracking-widest uppercase mb-2 ${
+        <div className="text-center mb-16">
+          <p className={`text-xs sm:text-sm font-bold tracking-[0.25em] uppercase mb-3 ${
             wireframe ? 'text-slate-600 font-mono' : 'text-[#C41E24]'
           }`}>
-            Comunidad
+            Plataformas Institucionales
           </p>
-          <h2 className={`text-3xl md:text-4xl font-bold ${text1}`}>Accesos Rápidos</h2>
+          <h2 className={`font-serif-prestige text-3xl sm:text-4xl md:text-5xl font-extrabold ${text1}`}>
+            Accesos Frecuentes
+          </h2>
+          <div className="w-20 h-1 bg-gradient-to-r from-[#1B3A6B] via-amber-400 to-[#C41E24] mx-auto mt-4 rounded-full" />
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-          {QUICK_ACCESS.map(a => (
-            <a key={a.label} href="#" className={`quick-access-card bg-gradient-to-br ${a.color} rounded-2xl p-6 md:p-8 text-center text-white group hover:shadow-xl hover:-translate-y-1 transition-all`}>
-              <a.icon className="w-8 h-8 mx-auto mb-3 opacity-80 group-hover:opacity-100 transition-opacity" />
-              <h4 className="text-lg font-bold">{a.label}</h4>
-            </a>
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {QUICK_ACCESS.map((a, idx) => {
+            const subtitles = [
+              'Planificación & Currículum',
+              'Aula Virtual & Calificaciones',
+              'Orientación & Mediación Escolar',
+              'Circulares & Reuniones',
+            ]
+            return (
+              <a
+                key={a.label}
+                href="#contacto"
+                className={`quick-access-card relative overflow-hidden bg-gradient-to-br ${a.color} rounded-3xl p-7 text-white group hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-white/15 flex flex-col justify-between`}
+              >
+                <div className="absolute top-0 right-0 -mr-6 -mt-6 w-24 h-24 bg-white/10 rounded-full blur-xl group-hover:scale-150 transition-transform" />
+                
+                <div className="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <a.icon className="w-7 h-7 text-white drop-shadow-sm" />
+                </div>
+
+                <div>
+                  <h4 className="font-serif-prestige text-xl font-bold mb-1 tracking-wide">{a.label}</h4>
+                  <p className="text-xs text-white/80 font-light leading-relaxed">{subtitles[idx]}</p>
+                </div>
+
+                <div className="mt-5 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-semibold text-white/90 group-hover:text-white">
+                  <span>Ingresar al portal</span>
+                  <span className="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </a>
+            )
+          })}
         </div>
       </div>
     </section>

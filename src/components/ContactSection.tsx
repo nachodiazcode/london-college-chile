@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Send, Phone, Mail, MapPin, CheckCircle } from 'lucide-react'
+import { Send, Phone, Mail, MapPin, CheckCircle, Clock } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
 import { WhatsAppIcon } from './SocialIcons'
 import { useScrollReveal } from '../hooks/useScrollReveal'
@@ -16,10 +16,10 @@ export default function ContactSection() {
     setTimeout(() => setSubmitted(false), 4000)
   }
 
-  const inputClass = `w-full px-4 py-3 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#C41E24]/30 focus:border-[#C41E24] contact-input ${
+  const inputClass = `w-full px-4 py-3.5 rounded-xl border text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#C41E24]/30 focus:border-[#C41E24] contact-input ${
     dark
-      ? 'bg-[#0D1B2A] border-white/10 text-white placeholder:text-gray-500'
-      : 'bg-white border-gray-200 text-slate-800 placeholder:text-gray-400'
+      ? 'bg-[#0A192F] border-white/10 text-white placeholder:text-gray-500'
+      : 'bg-slate-50 border-gray-200 text-slate-800 placeholder:text-gray-400 focus:bg-white'
   }`
 
   return (
@@ -31,43 +31,65 @@ export default function ContactSection() {
           rationale="Permite resolver dudas en el momento mediante 3 canales: formulario categorizado, enlace directo a WhatsApp y mapa interactivo."
         />
 
-        <div className="text-center mb-14">
-          <p className="text-sm font-semibold text-[#C41E24] tracking-widest uppercase mb-2 contact-badge">Contáctanos</p>
-          <h2 className={`text-3xl md:text-4xl font-bold ${text1}`}>¿Tienes Preguntas?</h2>
-          <p className={`mt-3 ${text2} max-w-lg mx-auto`}>Estamos aquí para ayudarte. Escríbenos y te responderemos a la brevedad.</p>
+        <div className="text-center mb-16">
+          <p className="text-xs sm:text-sm font-bold text-[#C41E24] tracking-[0.25em] uppercase mb-3 contact-badge">
+            Atención a la Comunidad
+          </p>
+          <h2 className={`font-serif-prestige text-3xl sm:text-4xl md:text-5xl font-extrabold ${text1}`}>
+            Canales de Contacto & Admisión
+          </h2>
+          <div className="w-20 h-1 bg-gradient-to-r from-[#C41E24] via-amber-400 to-[#1B3A6B] mx-auto mt-4 rounded-full" />
+          <p className={`mt-4 ${text2} max-w-xl mx-auto text-sm sm:text-base font-light`}>
+            Estamos a tu disposición para orientarte sobre vacantes, requisitos y visitas guiadas a nuestras sedes.
+          </p>
         </div>
 
         <div className="grid lg:grid-cols-5 gap-10">
           {/* Contact Info */}
           <div className="lg:col-span-2 space-y-6">
             {/* Info Cards */}
-            <div className={`${bgCard} border ${border} rounded-2xl p-6 space-y-5 contact-card`}>
+            <div className={`${bgCard} border ${border} rounded-3xl p-6 sm:p-7 space-y-6 contact-card shadow-sm`}>
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#C41E24]/10 flex items-center justify-center shrink-0">
-                  <Phone className="w-4.5 h-4.5 text-[#C41E24]" />
+                <div className="w-11 h-11 rounded-2xl bg-[#C41E24]/10 flex items-center justify-center shrink-0">
+                  <Phone className="w-5 h-5 text-[#C41E24]" />
                 </div>
                 <div>
-                  <h4 className={`font-semibold text-sm ${text1}`}>Teléfono</h4>
-                  <a href="tel:+56222823235" className={`text-sm ${text2} hover:text-[#C41E24] transition-colors`}>+56 2 2282 3235</a>
+                  <h4 className={`font-serif-prestige font-bold text-sm ${text1}`}>Central Telefónica</h4>
+                  <a href="tel:+56222823235" className={`text-sm ${text2} hover:text-[#C41E24] transition-colors font-medium`}>+56 2 2282 3235</a>
+                  <p className="text-[11px] text-slate-400 mt-0.5">Línea directa secretaría académica</p>
                 </div>
               </div>
+
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#1B3A6B]/10 flex items-center justify-center shrink-0">
-                  <Mail className="w-4.5 h-4.5 text-[#1B3A6B]" />
+                <div className="w-11 h-11 rounded-2xl bg-[#1B3A6B]/10 flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5 text-[#1B3A6B]" />
                 </div>
                 <div>
-                  <h4 className={`font-semibold text-sm ${text1}`}>Email</h4>
-                  <a href="mailto:contacto@londoncollege.cl" className={`text-sm ${text2} hover:text-[#C41E24] transition-colors`}>contacto@londoncollege.cl</a>
+                  <h4 className={`font-serif-prestige font-bold text-sm ${text1}`}>Correo Electrónico</h4>
+                  <a href="mailto:contacto@londoncollege.cl" className={`text-sm ${text2} hover:text-[#C41E24] transition-colors font-medium`}>contacto@londoncollege.cl</a>
+                  <p className="text-[11px] text-slate-400 mt-0.5">Respuestas en menos de 24h hábiles</p>
                 </div>
               </div>
+
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#D4A843]/10 flex items-center justify-center shrink-0">
-                  <MapPin className="w-4.5 h-4.5 text-[#D4A843]" />
+                <div className="w-11 h-11 rounded-2xl bg-amber-400/10 flex items-center justify-center shrink-0">
+                  <Clock className="w-5 h-5 text-amber-500" />
                 </div>
                 <div>
-                  <h4 className={`font-semibold text-sm ${text1}`}>Dirección</h4>
-                  <p className={`text-sm ${text2}`}>Gral. Arriagada #752, La Florida</p>
-                  <p className={`text-sm ${text2}`}>Santiago, Chile</p>
+                  <h4 className={`font-serif-prestige font-bold text-sm ${text1}`}>Horario de Atención</h4>
+                  <p className={`text-sm ${text2} font-medium`}>Lunes a Viernes: 08:00 a 17:30 hrs</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">Atención continuada presencial y remota</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-11 h-11 rounded-2xl bg-[#1B3A6B]/10 flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5 text-[#1B3A6B]" />
+                </div>
+                <div>
+                  <h4 className={`font-serif-prestige font-bold text-sm ${text1}`}>Dirección Sede Central</h4>
+                  <p className={`text-sm ${text2} font-medium`}>Gral. Arriagada #752, La Florida</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">Región Metropolitana, Santiago de Chile</p>
                 </div>
               </div>
             </div>
@@ -77,19 +99,22 @@ export default function ContactSection() {
               href="https://wa.me/56222823235"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-2xl p-5 transition-colors group whatsapp-btn"
+              className="flex items-center gap-4 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-3xl p-5 sm:p-6 transition-all group whatsapp-btn shadow-lg shadow-green-900/10 hover:shadow-xl hover:scale-[1.02]"
             >
-              <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
-                <WhatsAppIcon className="w-5 h-5" />
+              <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+                <WhatsAppIcon className="w-6 h-6" />
               </div>
-              <div>
-                <div className="font-semibold text-sm">Escríbenos por WhatsApp</div>
-                <div className="text-xs text-white/80">Respuesta rápida</div>
+              <div className="flex-1">
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-sm sm:text-base">WhatsApp Institucional</span>
+                  <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                </div>
+                <div className="text-xs text-white/90 font-light">Asistencia rápida para postulaciones y consultas</div>
               </div>
             </a>
 
             {/* Map */}
-            <div className={`rounded-2xl overflow-hidden border ${border} h-48 map-box`}>
+            <div className={`rounded-3xl overflow-hidden border ${border} h-52 map-box shadow-sm`}>
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3327.7!2d-70.58!3d-33.52!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zLTMzLjUyLC03MC41OA!5e0!3m2!1ses!2scl!4v1"
                 width="100%"

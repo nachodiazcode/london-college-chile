@@ -15,7 +15,8 @@ import {
   Info,
   MessageCircle,
   Eye,
-  Sliders
+  Sliders,
+  Download
 } from 'lucide-react'
 
 // Categorías de Do's & Don'ts
@@ -272,7 +273,7 @@ const BRAND_COLORS: ColorToken[] = [
 ]
 
 export default function GuidelinesPage() {
-  const { navigate, wireframe, dark, setDark } = useTheme()
+  const { navigate, wireframe, dark, setDark, logoVariant, setLogoVariant, logoShieldSrc, logoHorizontalSrc } = useTheme()
   const [activeTab, setActiveTab] = useState<'rules' | 'design-system' | 'defense'>('rules')
   const [selectedCategory, setSelectedCategory] = useState<CategoryKey>('all')
   const [copiedColor, setCopiedColor] = useState<string | null>(null)
@@ -552,21 +553,239 @@ export default function GuidelinesPage() {
             
             {/* Intro */}
             <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-[#1B3A6B] text-white flex items-center justify-center font-bold">
-                  LC
+              <div className="flex items-center gap-4 mb-2">
+                <div className="w-12 h-12 flex items-center justify-center shrink-0">
+                  <img src="/logo-shield.svg" alt="London College" className="w-full h-full object-contain drop-shadow-sm" />
                 </div>
                 <div>
                   <h2 className="text-2xl font-black text-slate-900 dark:text-white">
                     Design System de London College
                   </h2>
-                  <p className="text-xs text-slate-500">Tokens, tipografía, componentes vivos y estados de interacción</p>
+                  <p className="text-xs text-slate-500">Identidad oficial HD, tokens, tipografía, componentes vivos y estados de interacción</p>
                 </div>
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300 max-w-3xl mt-3 leading-relaxed">
                 Este sistema define la coherencia visual de la plataforma. Diseñado con una base de 8 puntos, cumple con los estándares de accesibilidad <strong>WCAG 2.1 AA</strong> y garantiza que cualquier nueva sección mantenga el nivel institucional.
               </p>
             </div>
+
+            {/* SECTION: BRAND ASSETS & LOGO HD */}
+            <section className="space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4">
+                <div className="flex items-center gap-2">
+                  <Shield className="w-5 h-5 text-[#212797] dark:text-blue-400" />
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                      Identidad Visual Oficial en Alta Definición (HD)
+                    </h3>
+                    <p className="text-xs text-slate-500">Sistema heráldico vectorial restaurado con selector dinámico en vivo</p>
+                  </div>
+                </div>
+
+                {/* Variant Switcher Pill Controls */}
+                <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <button
+                    onClick={() => setLogoVariant('prestige')}
+                    className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                      logoVariant === 'prestige'
+                        ? 'bg-white dark:bg-slate-900 text-[#C41E24] dark:text-red-400 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>✨ Prestige Regal</span>
+                    {logoVariant === 'prestige' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
+                  </button>
+                  <button
+                    onClick={() => setLogoVariant('classic')}
+                    className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                      logoVariant === 'classic'
+                        ? 'bg-white dark:bg-slate-900 text-[#1B3A6B] dark:text-blue-400 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>🏛️ Oficial Clásico</span>
+                    {logoVariant === 'classic' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Showcase Grid */}
+              <div className="grid lg:grid-cols-2 gap-6">
+                {/* Shield Card */}
+                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h4 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                          <span>Insignia / Escudo Heráldico</span>
+                          <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
+                            logoVariant === 'prestige'
+                              ? 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
+                              : 'bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300'
+                          }`}>
+                            {logoVariant === 'prestige' ? 'Prestige Edition' : 'Oficial Clásico'}
+                          </span>
+                        </h4>
+                        <p className="text-xs text-slate-500">Emblema principal activo en Navbar, Footer, Favicon y portales</p>
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold">
+                        SVG / PNG HD
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 mb-5">
+                      <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 rounded-xl p-5 flex flex-col items-center justify-center min-h-[180px] group">
+                        <img
+                          key={`light-${logoShieldSrc}`}
+                          src={logoShieldSrc}
+                          alt="Escudo London College Fondo Claro"
+                          className="w-24 h-24 object-contain drop-shadow-sm group-hover:scale-105 transition-transform"
+                        />
+                        <span className="text-[10px] text-slate-400 font-medium mt-3">Fondo Claro</span>
+                      </div>
+                      <div className="bg-[#0D2240] border border-blue-950 rounded-xl p-5 flex flex-col items-center justify-center min-h-[180px] group">
+                        <img
+                          key={`dark-${logoShieldSrc}`}
+                          src={logoShieldSrc}
+                          alt="Escudo London College Fondo Azul"
+                          className="w-24 h-24 object-contain drop-shadow-md group-hover:scale-105 transition-transform"
+                        />
+                        <span className="text-[10px] text-blue-300 font-medium mt-3">Fondo Azul Institucional</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Descargar versión activa ({logoVariant === 'prestige' ? 'Prestige' : 'Clásica'}):</div>
+                    <div className="flex flex-wrap gap-2">
+                      <a
+                        href={logoShieldSrc}
+                        download={`escudo-london-college-${logoVariant}.svg`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5" /> SVG Vectorial
+                      </a>
+                      <a
+                        href={logoVariant === 'prestige' ? '/logo-shield-prestige.png' : '/logo-shield.png'}
+                        download={`escudo-london-college-${logoVariant}-512.png`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5" /> PNG 512px
+                      </a>
+                      <a
+                        href={logoVariant === 'prestige' ? '/logo-shield-prestige-1024.png' : '/logo-shield-1024.png'}
+                        download={`escudo-london-college-${logoVariant}-1024.png`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5" /> PNG 1024px (4K)
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Full Logo Card */}
+                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h4 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                          <span>Logotipo Horizontal Completo</span>
+                          <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
+                            logoVariant === 'prestige'
+                              ? 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
+                              : 'bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300'
+                          }`}>
+                            {logoVariant === 'prestige' ? 'Prestige Lockup' : 'Clásico Tradicional'}
+                          </span>
+                        </h4>
+                        <p className="text-xs text-slate-500">Composición horizontal para membretes, documentos oficiales y encabezados</p>
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold">
+                        Horizontal
+                      </span>
+                    </div>
+
+                    <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 rounded-xl p-6 flex flex-col items-center justify-center min-h-[180px] mb-5 group">
+                      <img
+                        key={`horizontal-${logoHorizontalSrc}`}
+                        src={logoHorizontalSrc}
+                        alt="Logotipo Completo London College"
+                        className="w-full max-w-[340px] h-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform"
+                      />
+                      <span className="text-[10px] text-slate-400 font-medium mt-3">Composición Horizontal</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Descargar composición horizontal:</div>
+                    <div className="flex flex-wrap gap-2">
+                      <a
+                        href={logoHorizontalSrc}
+                        download={`logo-london-college-${logoVariant}-horizontal.svg`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5" /> SVG Vectorial
+                      </a>
+                      <a
+                        href={logoVariant === 'prestige' ? '/logo-horizontal-prestige.png' : '/logo-full.png'}
+                        download={`logo-london-college-${logoVariant}-horizontal.png`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5" /> PNG HD (1280px)
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Heraldic Composition */}
+              <div className="bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+                <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                  <span>Significado Heráldico de los Cuatro Cuadrantes</span>
+                </h4>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="p-4 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-2xs">
+                    <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center font-serif text-lg font-bold text-[#212797] dark:text-blue-300 mb-2">
+                      C
+                    </div>
+                    <div className="font-bold text-xs text-slate-900 dark:text-white">1° Cuadrante (Sup. Izq.)</div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                      Letra "C" en tipografía gótica tradicional en Azul Marino (#212797), representa "Colegio" / "Centro Educacional".
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-2xs">
+                    <div className="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/50 flex items-center justify-center text-xs font-bold text-[#DB2C28] dark:text-red-400 mb-2">
+                      🦁🦁🦁
+                    </div>
+                    <div className="font-bold text-xs text-slate-900 dark:text-white">2° Cuadrante (Sup. Der.)</div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                      Tres leones pasantes guardantes en Rojo Corona (#DB2C28), emblema de excelencia, coraje y tradición británica.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-2xs">
+                    <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-xs font-bold text-[#212797] dark:text-indigo-300 mb-2">
+                      🇬🇧
+                    </div>
+                    <div className="font-bold text-xs text-slate-900 dark:text-white">3° Cuadrante (Inf. Izq.)</div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                      Bandera de la Unión (Union Jack) en azul, rojo y blanco, simboliza el sello bilingüe e identidad cultural.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-2xs">
+                    <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center font-serif text-lg font-bold text-[#212797] dark:text-blue-300 mb-2">
+                      L
+                    </div>
+                    <div className="font-bold text-xs text-slate-900 dark:text-white">4° Cuadrante (Inf. Der.)</div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                      Letra "L" en tipografía gótica en Azul Marino (#212797), inicial fundacional de "London".
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
 
             {/* SECTION: BRAND COLORS */}
             <section className="space-y-4">

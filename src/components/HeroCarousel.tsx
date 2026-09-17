@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { SLIDES } from '../data/content'
+import { useTheme } from '../hooks/useTheme'
 import SectionAnnotation from './SectionAnnotation'
 
 export default function HeroCarousel() {
+  const { logoShieldSrc } = useTheme()
   const [slide, setSlide] = useState(0)
 
   useEffect(() => {
@@ -40,45 +42,62 @@ export default function HeroCarousel() {
 
         {/* Content overlay */}
         <div className="relative z-10 h-full max-w-7xl mx-auto px-6 flex items-center">
-          <div className="max-w-xl">
-            <div className="hero-badge inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full px-4 py-1.5 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C41E24] animate-pulse" />
-              <span className="text-xs font-semibold text-white tracking-wide">100% Gratuito · MINEDUC</span>
+          <div className="max-w-2xl">
+            {/* Accreditation Badge */}
+            <div className="hero-badge inline-flex items-center gap-2.5 bg-[#0D2240]/80 backdrop-blur-md border border-amber-400/30 rounded-full pl-2 pr-4 py-1.5 mb-6 shadow-lg shadow-black/20 hover:border-amber-400/50 transition-all">
+              <img src={logoShieldSrc} alt="" className="w-6 h-6 object-contain shrink-0 drop-shadow-sm" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-xs font-semibold text-white tracking-wide">
+                Institución 100% Gratuita <span className="text-amber-300 font-normal">· RBD Oficial MINEDUC</span>
+              </span>
             </div>
-            <h1 className="hero-title text-4xl md:text-5xl font-bold text-white leading-tight mb-5 whitespace-pre-line">
+
+            {/* Title */}
+            <h1 className="hero-title font-serif-prestige text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] mb-5 whitespace-pre-line drop-shadow-md">
               {SLIDES[slide].title}
             </h1>
-            <p className="hero-subtitle text-base md:text-lg text-gray-200 leading-relaxed mb-8 max-w-md">
+
+            {/* Subtitle */}
+            <p className="hero-subtitle text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-xl font-light">
               {SLIDES[slide].subtitle}
             </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#contacto" className="hero-cta bg-[#C41E24] hover:bg-[#a81920] text-white px-7 py-3 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all shadow-lg hover:shadow-xl">
-                Postula Aquí <ArrowRight className="w-4 h-4" />
+
+            {/* Action buttons */}
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href="#contacto"
+                className="hero-cta group bg-gradient-to-r from-[#C41E24] via-[#b8181e] to-[#961217] hover:from-[#d62830] hover:to-[#a9171d] text-white px-7 py-3.5 rounded-xl text-sm font-semibold flex items-center gap-2.5 transition-all shadow-lg shadow-red-900/40 hover:shadow-xl hover:scale-[1.02]"
+              >
+                <span>Postula a Admisión 2027</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
-              <a href="#niveles" className="hero-cta-sec bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white px-7 py-3 rounded-lg text-sm font-semibold transition-all">
-                Conocer más
+              <a
+                href="#niveles"
+                className="hero-cta-sec bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 hover:border-white/40 text-white px-6 py-3.5 rounded-xl text-sm font-semibold transition-all hover:scale-[1.02]"
+              >
+                Explorar Niveles
               </a>
             </div>
           </div>
         </div>
 
         {/* Navigation arrows */}
-        <button onClick={prev} aria-label="Slide anterior" className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all">
+        <button onClick={prev} aria-label="Slide anterior" className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 border border-white/15 backdrop-blur-md flex items-center justify-center text-white transition-all hover:scale-105">
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <button onClick={next} aria-label="Siguiente slide" className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all">
+        <button onClick={next} aria-label="Siguiente slide" className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 border border-white/15 backdrop-blur-md flex items-center justify-center text-white transition-all hover:scale-105">
           <ChevronRight className="w-5 h-5" />
         </button>
 
-        {/* Dots */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+        {/* Dots & Progress */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-black/40 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
           {SLIDES.map((_, i) => (
             <button
               key={i}
               onClick={() => setSlide(i)}
               aria-label={`Slide ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === slide ? 'w-8 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/60'
+              className={`h-2 rounded-full transition-all duration-500 ${
+                i === slide ? 'w-8 bg-gradient-to-r from-amber-400 to-[#C41E24]' : 'w-2 bg-white/40 hover:bg-white/70'
               }`}
             />
           ))}

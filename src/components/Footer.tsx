@@ -3,31 +3,38 @@ import { InstagramIcon, FacebookIcon } from './SocialIcons'
 import { useTheme } from '../hooks/useTheme'
 
 export default function Footer() {
-  const { navigate } = useTheme()
+  const { navigate, logoShieldSrc } = useTheme()
 
   return (
-    <footer className="bg-[#0D2240] text-white">
-      <div className="max-w-7xl mx-auto px-6 py-16">
+    <footer className="bg-gradient-to-b from-[#0A192F] to-[#060D17] text-white border-t border-amber-400/20">
+      <div className="max-w-7xl mx-auto px-6 py-16 sm:py-20">
         <div className="grid md:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="md:col-span-1">
-            <a href="#inicio" className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#C41E24] to-[#1B3A6B] flex items-center justify-center">
-                <span className="text-white font-black text-sm">LC</span>
-              </div>
+            <a href="#inicio" className="flex items-center gap-3 mb-4 group">
+              <img
+                src={logoShieldSrc}
+                alt="Insignia London College"
+                className="w-12 h-12 object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300"
+              />
               <div>
-                <div className="font-bold leading-tight">London College</div>
-                <div className="text-[9px] text-gray-400 tracking-widest uppercase">Centro Educacional</div>
+                <div className="font-serif-prestige font-bold text-lg leading-tight tracking-wider">London College</div>
+                <div className="text-[10px] text-amber-400/90 font-semibold tracking-[0.2em] uppercase">Centro Educacional</div>
               </div>
             </a>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Comunidad educativa comprometida con el desarrollo integral de sus estudiantes desde 1990.
+            <p className="text-sm text-slate-300 leading-relaxed font-light">
+              Comunidad educativa laica y humanista, comprometida con el desarrollo integral y técnico de sus estudiantes desde 1990.
             </p>
+            <div className="mt-4 pt-3 border-t border-white/10">
+              <span className="text-[11px] text-amber-300 font-medium inline-block bg-amber-400/10 border border-amber-400/20 px-2.5 py-1 rounded-md">
+                🏛️ RBD MINEDUC Oficial
+              </span>
+            </div>
             <div className="flex gap-3 mt-5">
-              <a href="https://www.instagram.com/londoncollege_oficial/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Instagram">
+              <a href="https://www.instagram.com/londoncollege_oficial/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#C41E24] flex items-center justify-center transition-all hover:scale-110" aria-label="Instagram">
                 <InstagramIcon className="w-4 h-4" />
               </a>
-              <a href="#" className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Facebook">
+              <a href="#" className="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#1B3A6B] flex items-center justify-center transition-all hover:scale-110" aria-label="Facebook">
                 <FacebookIcon className="w-4 h-4" />
               </a>
             </div>

@@ -27,6 +27,8 @@ function detectRoute(): AppRoute {
   return 'home'
 }
 
+export type LogoVariant = 'prestige' | 'classic'
+
 interface ThemeState {
   dark: boolean
   fontSize: number
@@ -48,6 +50,11 @@ interface ThemeState {
   setShowDefenseGuide: (v: boolean) => void
   setShowGrid: (v: boolean) => void
   setShowColumnsGrid: (v: boolean) => void
+  // Logo Variant System
+  logoVariant: LogoVariant
+  setLogoVariant: (v: LogoVariant) => void
+  logoShieldSrc: string
+  logoHorizontalSrc: string
   // Derived class helpers
   bg: string
   bgCard: string
@@ -142,6 +149,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     })
   }
 
+  const [logoVariant, setLogoVariant] = useState<LogoVariant>('prestige')
+
+  const logoShieldSrc = logoVariant === 'prestige' ? '/logo-shield-prestige.svg' : '/logo-shield.svg'
+  const logoHorizontalSrc = logoVariant === 'prestige' ? '/logo-horizontal-prestige.svg' : '/logo-full.svg'
+
   const bg = wireframe ? 'bg-[#F8F9FA]' : dark ? 'bg-[#0D1B2A]' : 'bg-[#F7F8FA]'
   const bgCard = wireframe ? 'bg-white' : dark ? 'bg-[#132238]' : 'bg-white'
   const text1 = wireframe ? 'text-slate-900' : dark ? 'text-white' : 'text-[#0D2240]'
@@ -160,6 +172,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       showGrid, setShowGrid,
       showColumnsGrid, setShowColumnsGrid,
       currentRoute, navigate,
+      logoVariant, setLogoVariant,
+      logoShieldSrc, logoHorizontalSrc,
       bg, bgCard, text1, text2, border,
     }}>
       {children}
