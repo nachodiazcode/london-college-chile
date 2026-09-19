@@ -16,7 +16,7 @@ export default function ContactSection() {
     setTimeout(() => setSubmitted(false), 4000)
   }
 
-  const inputClass = `w-full px-4 py-3.5 rounded-xl border text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#C41E24]/30 focus:border-[#C41E24] contact-input ${
+  const inputClass = `w-full px-4 py-3.5 rounded-xl border text-base sm:text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#C41E24]/30 focus:border-[#C41E24] contact-input ${
     dark
       ? 'bg-[#0A192F] border-white/10 text-white placeholder:text-gray-500'
       : 'bg-slate-50 border-gray-200 text-slate-800 placeholder:text-gray-400 focus:bg-white'

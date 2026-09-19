@@ -14,19 +14,22 @@ export default function StatsBar() {
           rationale="Cifras clave que aportan peso institucional, trayectoria comprobable y tranquilidad a padres y apoderados."
           className="mb-4"
         />
-        <div className="bg-gradient-to-b from-[#0A192F] via-[#0E2342] to-[#0A192F] border border-amber-400/25 rounded-2xl sm:rounded-3xl shadow-2xl shadow-slate-950/40 p-5 sm:p-7 backdrop-blur-xl">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 stats-grid">
+        <div className="bg-gradient-to-b from-[#0A192F] via-[#0E2342] to-[#0A192F] border border-amber-400/25 rounded-2xl sm:rounded-3xl shadow-2xl shadow-slate-950/40 p-4 sm:p-6 lg:p-7 backdrop-blur-xl">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 stats-grid">
             {STATS.map((s, idx) => {
               const IconComp = ICONS[idx % ICONS.length]
               return (
-                <div key={s.label} className={`flex flex-col items-center text-center px-2 py-3 group stat-item ${idx > 0 && idx % 2 === 0 ? 'pt-6 sm:pt-3' : ''}`}>
-                  <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-amber-400/20 transition-all">
-                    <IconComp className="w-5 h-5 text-amber-400" />
+                <div
+                  key={s.label}
+                  className="bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/30 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col items-center text-center transition-all duration-300 group shadow-inner"
+                >
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center mb-2.5 sm:mb-3 group-hover:scale-110 group-hover:bg-amber-400/20 transition-all">
+                    <IconComp className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />
                   </div>
-                  <div className="font-serif-prestige text-3xl sm:text-4xl font-extrabold text-white tracking-tight stat-number">
+                  <div className="font-serif-prestige text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight stat-number">
                     <span className="text-amber-400">{s.n}</span>
                   </div>
-                  <div className="text-xs sm:text-sm text-slate-300 mt-1 font-medium tracking-wide stat-label">
+                  <div className="text-[11px] sm:text-xs md:text-sm text-slate-300 mt-1 sm:mt-1.5 font-medium tracking-wide stat-label leading-tight">
                     {s.label}
                   </div>
                 </div>

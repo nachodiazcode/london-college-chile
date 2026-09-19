@@ -18,8 +18,8 @@ export default function PalabrasDirector() {
         <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
           {/* Image with prestige frame */}
           <div className="relative">
-            <div className="absolute -top-3 -left-3 w-full h-full rounded-3xl border-2 border-amber-400/40 -z-10" />
-            <div className="absolute -bottom-3 -right-3 w-full h-full rounded-3xl bg-[#0D2240]/15 dark:bg-amber-400/5 -z-10" />
+            <div className="absolute -top-2.5 -left-2.5 sm:-top-3 sm:-left-3 w-full h-full rounded-3xl border-2 border-amber-400/40 -z-10" />
+            <div className="absolute -bottom-2.5 -right-2.5 sm:-bottom-3 sm:-right-3 w-full h-full rounded-3xl bg-[#0D2240]/15 dark:bg-amber-400/5 -z-10" />
             
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-white/10 group">
               <img
@@ -32,8 +32,8 @@ export default function PalabrasDirector() {
             </div>
 
             {/* Quotation floating card */}
-            <div className={`absolute -bottom-6 -right-4 sm:-right-6 p-5 sm:p-6 rounded-2xl shadow-xl max-w-[240px] ${bgCard} border border-amber-400/30 backdrop-blur-md`}>
-              <div className="font-serif-prestige text-3xl font-extrabold text-amber-500 leading-none mb-2">“</div>
+            <div className={`absolute -bottom-4 right-2 sm:-right-6 sm:-bottom-6 p-4 sm:p-6 rounded-2xl shadow-xl max-w-[210px] sm:max-w-[240px] ${bgCard} border border-amber-400/30 backdrop-blur-md`}>
+              <div className="font-serif-prestige text-2xl sm:text-3xl font-extrabold text-amber-500 leading-none mb-1.5 sm:mb-2">“</div>
               <p className={`text-xs sm:text-sm italic font-medium leading-snug ${text2}`}>
                 Formar personas íntegras con empatía, disciplina y superación continua.
               </p>

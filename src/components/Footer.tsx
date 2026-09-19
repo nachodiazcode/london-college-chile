@@ -75,9 +75,9 @@ export default function Footer() {
               <li>
                 <button
                   onClick={() => navigate('guidelines')}
-                  className="hover:text-white transition-colors text-left text-amber-300 flex items-center gap-1 font-medium"
+                  className="hover:text-amber-300 text-left text-amber-400/90 hover:underline flex items-center gap-1.5 transition-colors font-medium text-xs sm:text-sm cursor-pointer"
                 >
-                  <span>📐 Guidelines & Design System</span>
+                  <span>✨ Guía de Identidad & Guidelines</span>
                 </button>
               </li>
             </ul>

@@ -4,7 +4,7 @@ import { useTheme } from '../hooks/useTheme'
 import { NAV_LINKS } from '../data/content'
 
 export default function Navbar() {
-  const { dark, text1, text2, wireframe, navigate, logoShieldSrc } = useTheme()
+  const { dark, text1, text2, wireframe, logoShieldSrc } = useTheme()
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
@@ -58,23 +58,9 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            onClick={() => navigate('guidelines')}
-            className={`text-xs font-semibold px-3 py-2 rounded-lg transition-all hidden md:flex items-center gap-1.5 border shadow-2xs ${
-              wireframe
-                ? 'border-slate-300 hover:bg-slate-100 text-slate-700'
-                : dark
-                ? 'border-amber-500/20 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300'
-                : 'border-amber-600/20 bg-amber-50/70 hover:bg-amber-100/80 text-amber-900'
-            }`}
-            title="Ver Guidelines y Design System (/guidelines)"
-          >
-            <span>✨ Brand Guide</span>
-          </button>
-
           <a
             href="#contacto"
-            className={`text-sm font-semibold px-5 py-2.5 rounded-lg transition-all hidden sm:flex items-center gap-2 shadow-sm hover:shadow-md ${
+            className={`text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-xl transition-all hidden sm:flex items-center gap-2 shadow-sm hover:shadow-md ${
               wireframe
                 ? 'bg-slate-800 hover:bg-slate-900 text-white border border-slate-900'
                 : 'bg-gradient-to-r from-[#C41E24] to-[#961217] hover:from-[#d62830] hover:to-[#a9171d] text-white'
@@ -86,8 +72,8 @@ export default function Navbar() {
           {/* Hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`lg:hidden p-2 rounded-lg transition-colors ${
-              wireframe ? 'hover:bg-slate-100 text-slate-800' : dark ? 'hover:bg-white/10' : 'hover:bg-gray-100'
+            className={`lg:hidden p-2 rounded-xl transition-colors ${
+              wireframe ? 'hover:bg-slate-100 text-slate-800' : dark ? 'hover:bg-white/10 text-white' : 'hover:bg-gray-100 text-slate-800'
             }`}
             aria-label="Menú de navegación"
           >
@@ -97,7 +83,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      <div className={`lg:hidden overflow-hidden transition-all duration-300 ${mobileOpen ? 'max-h-[450px] opacity-100' : 'max-h-0 opacity-0'}`}>
+      <div className={`lg:hidden overflow-hidden transition-all duration-300 ${mobileOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'}`}>
         <div className={`px-6 pb-6 pt-2 border-t ${
           wireframe
             ? 'border-slate-200 bg-white'
@@ -110,35 +96,29 @@ export default function Navbar() {
               key={item.label}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className={`block py-3 text-sm font-medium border-b last:border-b-0 transition-colors ${
+              className={`block py-3.5 text-sm font-medium border-b last:border-b-0 transition-colors ${
                 wireframe
                   ? 'border-slate-100 text-slate-800 hover:text-black'
                   : dark
-                  ? 'border-white/5 text-gray-300 hover:text-[#C41E24]'
-                  : 'border-gray-50 text-slate-600 hover:text-[#C41E24]'
+                  ? 'border-white/5 text-gray-200 hover:text-[#C41E24]'
+                  : 'border-gray-50 text-slate-700 hover:text-[#C41E24]'
               }`}
             >
               {item.label}
             </a>
           ))}
 
-          <button
-            onClick={() => { navigate('guidelines'); setMobileOpen(false) }}
-            className={`w-full text-left py-3 text-sm font-semibold border-b flex items-center justify-between ${
-              dark ? 'text-blue-300 border-white/5' : 'text-[#1B3A6B] border-slate-100'
+          <a
+            href="#contacto"
+            onClick={() => setMobileOpen(false)}
+            className={`w-full mt-4 text-center text-sm font-bold px-6 py-3.5 rounded-xl transition-all block sm:hidden shadow-md ${
+              wireframe
+                ? 'bg-slate-800 text-white border border-slate-900'
+                : 'bg-gradient-to-r from-[#C41E24] to-[#961217] text-white'
             }`}
           >
-            <span>📐 Guidelines & Design System</span>
-            <span>→</span>
-          </button>
-
-          <button className={`w-full mt-4 text-sm font-semibold px-6 py-3 rounded-lg transition-all sm:hidden ${
-            wireframe
-              ? 'bg-slate-800 text-white border border-slate-900'
-              : 'bg-[#C41E24] text-white'
-          }`}>
-            Portal Apoderados
-          </button>
+            Postula a Admisión 2027
+          </a>
         </div>
       </div>
     </nav>

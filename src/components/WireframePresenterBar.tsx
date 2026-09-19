@@ -97,14 +97,6 @@ export default function WireframePresenterBar() {
             )}
           </div>
 
-          {/* Guidelines direct link */}
-          <button
-            onClick={() => navigate('guidelines')}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors border border-slate-700"
-            title="Ver las guías de uso y Design System (/guidelines)"
-          >
-            <span>📋 Guidelines</span>
-          </button>
 
           {/* Copy internal link */}
           <button

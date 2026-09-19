@@ -54,7 +54,7 @@ export default function NivelesEducativos() {
           <div className="w-20 h-1 bg-gradient-to-r from-[#C41E24] via-amber-400 to-[#1B3A6B] mx-auto mt-4 rounded-full" />
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           {NIVELES.map(n => {
             const extra = NIVELES_FEATURES[n.title] || { tag: 'Educación Gratuita', features: [] }
             return (
