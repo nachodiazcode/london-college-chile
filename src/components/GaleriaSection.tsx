@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   Camera,
   MessageSquarePlus,
@@ -35,11 +35,12 @@ export default function GaleriaSection() {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editTitle, setEditTitle] = useState('')
   const [editDesc, setEditDesc] = useState('')
+  const [savedNotice, setSavedNotice] = useState<string | null>(null)
 
   // Inline comment box state per card
   const [openCommentCardId, setOpenCommentCardId] = useState<string | null>(items[0]?.id || null)
   const [commentAuthor, setCommentAuthor] = useState('')
-  const [commentRole, setCommentRole] = useState('Apoderado / Comunidad')
+  const [commentRole, setCommentRole] = useState('Apoderado(a)')
   const [commentText, setCommentText] = useState('')
 
   // Lightbox modal state
@@ -56,6 +57,27 @@ export default function GaleriaSection() {
     selectedCategory === 'Todas'
       ? items
       : items.filter(item => item.category.toLowerCase() === selectedCategory.toLowerCase())
+
+  useEffect(() => {
+    if (lightboxIndex === null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIndex(null)
+      else if (e.key === 'ArrowRight') {
+        setLightboxIndex(i => (i === null ? null : (i + 1) % filteredItems.length))
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIndex(i =>
+          i === null ? null : (i - 1 + filteredItems.length) % filteredItems.length
+        )
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [lightboxIndex, filteredItems.length])
+
+  const triggerNotice = (msg: string) => {
+    setSavedNotice(msg)
+    setTimeout(() => setSavedNotice(null), 2600)
+  }
 
   const startEdit = (item: GalleryItem) => {
     setEditingId(item.id)
@@ -78,6 +100,7 @@ export default function GaleriaSection() {
       ),
     }))
     setEditingId(null)
+    triggerNotice('✓ Descripción actualizada correctamente')
   }
 
   const handleAddComment = (itemId: string) => {
@@ -109,6 +132,7 @@ export default function GaleriaSection() {
     }))
 
     setCommentText('')
+    triggerNotice('✓ Comentario publicado en la descripción')
   }
 
   const handleDeleteComment = (itemId: string, commentId: string) => {
@@ -170,6 +194,11 @@ export default function GaleriaSection() {
 
   return (
     <section id="galeria" className={`py-16 md:py-24 transition-colors duration-300 ${bg}`}>
+      {savedNotice && (
+        <div className="fixed bottom-6 right-20 z-50 bg-emerald-600 text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-white/20 text-xs font-bold flex items-center gap-2 animate-bounce">
+          <span>{savedNotice}</span>
+        </div>
+      )}
       <div className="max-w-7xl mx-auto px-6">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">

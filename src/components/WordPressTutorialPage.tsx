@@ -218,6 +218,33 @@ const TUTORIAL_STEPS: TutorialStep[] = [
     ],
     tip: '¡Haz la prueba! Envía un mensaje en el formulario de contacto del sitio y míralo aparecer en la bandeja de Mensajes Web.',
   },
+  {
+    num: 8,
+    code: 'PASO 08 · GALERÍA DE IMÁGENES (/galeria)',
+    title: 'Gestionar la Galería con Thumbnails Redondeados y Comentarios',
+    subtitle: 'Sección 9: Subir fotografías, editar descripciones y moderar comentarios.',
+    customizerSection: 'galeria',
+    summary:
+      'La página Galería de Imágenes (/galeria) cuenta con tarjetas y miniaturas de bordes redondeados elegantes, visor en pantalla completa (Lightbox) y la opción de editar o comentar la descripción de cada fotografía.',
+    instructions: [
+      {
+        badge: '1',
+        title: 'Subir o Editar desde "9. Galería de Imágenes"',
+        detail: 'En el Personalizador puedes cambiar el título, categoría, descripción y fotografía de cada ítem de la galería.',
+      },
+      {
+        badge: '2',
+        title: 'Usa el botón "+ Subir / Agregar Fotografía" en /galeria',
+        detail: 'Directamente en la página Galería puedes subir nuevas fotos desde tu computador y redactar su descripción inicial.',
+      },
+      {
+        badge: '3',
+        title: 'Edita el pie de foto o comenta en cada tarjeta',
+        detail: 'Cada thumbnail redondeado incluye los botones "✏️ Editar texto" y "💬 Comentar descripción" para enriquecer la historia de cada imagen.',
+      },
+    ],
+    tip: 'Haz clic sobre cualquier miniatura redondeada de la barra superior ("Vista rápida") para abrir el visor de alta resolución con carrusel.',
+  },
 ]
 
 function AnnotatedScreenshot({ step }: { step: number }) {
@@ -660,6 +687,89 @@ function AnnotatedScreenshot({ step }: { step: number }) {
           </div>
         </div>
       )}
+
+      {/* STEP 8: GALERÍA DE IMÁGENES */}
+      {step === 8 && (
+        <div className="grid grid-cols-12 min-h-[340px] bg-[#f0f0f1]">
+          <div className="col-span-4 bg-white border-r border-slate-300 p-4 space-y-3">
+            <div className="text-xs font-bold text-[#2271b1] border-b pb-2 flex items-center justify-between">
+              <span>9. Galería de Imágenes</span>
+              <span className="w-5 h-5 rounded-full bg-[#C41E24] text-white text-[10px] flex items-center justify-center font-extrabold">
+                1
+              </span>
+            </div>
+            <div className="p-2.5 rounded-lg border border-slate-200 bg-slate-50 space-y-2 text-[11px]">
+              <div className="font-bold text-slate-700">Fotografía 01: Campus Sede Básica</div>
+              <input
+                readOnly
+                value="Infraestructura"
+                className="w-full px-2 py-1 bg-white border border-slate-300 rounded text-[11px]"
+              />
+              <textarea
+                readOnly
+                rows={2}
+                value="Espacios amplios y seguros para nuestros estudiantes..."
+                className="w-full px-2 py-1 bg-white border border-slate-300 rounded text-[11px]"
+              />
+            </div>
+          </div>
+          <div className="col-span-8 bg-[#0D1B2A] p-5 text-white flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <div className="text-[10px] text-amber-300 uppercase tracking-widest font-bold">
+                  Página /galeria · Vista en Vivo
+                </div>
+                <div className="font-serif-prestige text-lg font-bold">
+                  Galería con Thumbnails Redondeados
+                </div>
+              </div>
+              <span className="px-3 py-1.5 rounded-xl bg-[#C41E24] text-white text-[11px] font-bold flex items-center gap-1.5 shadow">
+                <span className="w-4 h-4 rounded-full bg-white text-[#C41E24] text-[10px] flex items-center justify-center font-extrabold">
+                  2
+                </span>
+                + Subir Fotografía
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="rounded-[24px] p-2.5 bg-[#132238] border border-amber-400/40 space-y-2">
+                <div className="h-24 rounded-[18px] bg-gradient-to-tr from-[#1B3A6B] to-[#C41E24] flex items-end p-2.5 text-xs font-bold">
+                  Thumbnail Borde Redondeado
+                </div>
+                <div className="text-[11px] text-slate-300 px-1">
+                  Espacios amplios, seguros y áreas de recreación...
+                </div>
+                <div className="flex items-center justify-between pt-1 border-t border-white/10 text-[10px]">
+                  <span className="text-amber-300 font-bold flex items-center gap-1">
+                    <span className="w-4 h-4 rounded-full bg-[#C41E24] text-white flex items-center justify-center font-extrabold">
+                      3
+                    </span>
+                    💬 Comentar descripción (2)
+                  </span>
+                  <span className="text-slate-400">✏️ Editar texto</span>
+                </div>
+              </div>
+
+              <div className="rounded-[24px] p-3 bg-white/5 border border-white/10 flex flex-col justify-between text-[11px]">
+                <div>
+                  <div className="font-bold text-amber-300 mb-1">Hilo de Comentarios Activo</div>
+                  <div className="p-2 rounded-xl bg-white/5 border border-white/10 text-[10px] text-slate-200 mb-2">
+                    <strong>Marcela Soto (Apoderada):</strong> &ldquo;Un colegio muy acogedor y limpio...&rdquo;
+                  </div>
+                </div>
+                <div className="flex gap-1.5">
+                  <div className="flex-1 px-2.5 py-1.5 rounded-lg bg-white/10 text-slate-300 text-[10px]">
+                    Comentar descripción...
+                  </div>
+                  <span className="px-2.5 py-1.5 rounded-lg bg-[#C41E24] text-white font-bold text-[10px]">
+                    Enviar
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -694,6 +804,7 @@ export default function WordPressTutorialPage() {
     else if (sectionId === 'sellos') navigate('sellos')
     else if (sectionId === 'accesos') navigate('comunidad')
     else if (sectionId === 'cta') navigate('contacto')
+    else if (sectionId === 'galeria') navigate('galeria')
     else navigate('home')
   }
 
