@@ -73,12 +73,12 @@ export const SELLOS = [
 /* ------------------------------------------------------------------ */
 
 export const NAV_LINKS = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'Corporación', href: '#director' },
-  { label: 'Admisión', href: '#niveles' },
-  { label: 'Sellos', href: '#sellos' },
-  { label: 'Comunidad', href: '#accesos' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Inicio', href: '/', route: 'home' as const },
+  { label: 'Corporación', href: '/corporacion', route: 'corporacion' as const },
+  { label: 'Admisión', href: '/admision', route: 'admision' as const },
+  { label: 'Sellos', href: '/sellos', route: 'sellos' as const },
+  { label: 'Comunidad', href: '/comunidad', route: 'comunidad' as const },
+  { label: 'Contacto', href: '/contacto', route: 'contacto' as const },
 ]
 
 /* ------------------------------------------------------------------ */

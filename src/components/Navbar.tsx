@@ -5,7 +5,7 @@ import { useCustomizer } from '../hooks/useCustomizer'
 import { NAV_LINKS } from '../data/content'
 
 export default function Navbar() {
-  const { dark, text1, text2, wireframe, logoShieldSrc } = useTheme()
+  const { dark, text1, text2, wireframe, logoShieldSrc, currentRoute, navigate } = useTheme()
   const { data } = useCustomizer()
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -19,7 +19,14 @@ export default function Navbar() {
     }`}>
       <div className="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
         {/* Logo */}
-        <a href="#inicio" className="flex items-center gap-3.5 group">
+        <a
+          href="/"
+          onClick={e => {
+            e.preventDefault()
+            navigate('home')
+          }}
+          className="flex items-center gap-3.5 group"
+        >
           <div className="relative flex items-center justify-center shrink-0">
             <img
               src={logoShieldSrc}
@@ -41,27 +48,42 @@ export default function Navbar() {
 
         {/* Desktop Links */}
         <div className="hidden lg:flex items-center gap-1.5">
-          {NAV_LINKS.map((item, i) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all relative ${
-                i === 0
-                  ? wireframe ? 'text-slate-900 font-bold underline underline-offset-4' : 'text-[#C41E24] font-semibold'
-                  : wireframe
-                  ? 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
-                  : `${text2} hover:text-[#C41E24] hover:bg-black/5 dark:hover:bg-white/5`
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map(item => {
+            const isActive =
+              currentRoute === item.route ||
+              (item.route === 'home' && currentRoute === 'wireframe')
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={e => {
+                  e.preventDefault()
+                  navigate(item.route)
+                }}
+                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all relative ${
+                  isActive
+                    ? wireframe
+                      ? 'text-slate-900 font-bold underline underline-offset-4 bg-slate-100'
+                      : 'text-[#C41E24] font-bold bg-[#C41E24]/10'
+                    : wireframe
+                    ? 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
+                    : `${text2} hover:text-[#C41E24] hover:bg-black/5 dark:hover:bg-white/5`
+                }`}
+              >
+                {item.label}
+              </a>
+            )
+          })}
         </div>
 
         {/* Right side */}
         <div className="flex items-center gap-2 sm:gap-3">
           <a
-            href="#contacto"
+            href="/admision"
+            onClick={e => {
+              e.preventDefault()
+              navigate('admision')
+            }}
             className={`text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-xl transition-all hidden sm:flex items-center gap-2 shadow-sm hover:shadow-md ${
               wireframe
                 ? 'bg-slate-800 hover:bg-slate-900 text-white border border-slate-900'
@@ -93,26 +115,39 @@ export default function Navbar() {
             ? 'border-white/5 bg-[#0D1B2A]'
             : 'border-gray-100 bg-white'
         }`}>
-          {NAV_LINKS.map(item => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className={`block py-3.5 text-sm font-medium border-b last:border-b-0 transition-colors ${
-                wireframe
-                  ? 'border-slate-100 text-slate-800 hover:text-black'
-                  : dark
-                  ? 'border-white/5 text-gray-200 hover:text-[#C41E24]'
-                  : 'border-gray-50 text-slate-700 hover:text-[#C41E24]'
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map(item => {
+            const isActive = currentRoute === item.route
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={e => {
+                  e.preventDefault()
+                  setMobileOpen(false)
+                  navigate(item.route)
+                }}
+                className={`block py-3.5 text-sm font-medium border-b last:border-b-0 transition-colors ${
+                  isActive
+                    ? 'text-[#C41E24] font-bold border-gray-100 dark:border-white/10'
+                    : wireframe
+                    ? 'border-slate-100 text-slate-800 hover:text-black'
+                    : dark
+                    ? 'border-white/5 text-gray-200 hover:text-[#C41E24]'
+                    : 'border-gray-50 text-slate-700 hover:text-[#C41E24]'
+                }`}
+              >
+                {item.label}
+              </a>
+            )
+          })}
 
           <a
-            href="#contacto"
-            onClick={() => setMobileOpen(false)}
+            href="/admision"
+            onClick={e => {
+              e.preventDefault()
+              setMobileOpen(false)
+              navigate('admision')
+            }}
             className={`w-full mt-4 text-center text-sm font-bold px-6 py-3.5 rounded-xl transition-all block sm:hidden shadow-md ${
               wireframe
                 ? 'bg-slate-800 text-white border border-slate-900'

@@ -7,7 +7,7 @@ import SectionAnnotation from './SectionAnnotation'
 const ACCESS_ICONS = [BookOpen, GraduationCap, Heart, Users]
 
 export default function AccesosRapidos() {
-  const { bg, text1, wireframe } = useTheme()
+  const { bg, text1, wireframe, handleSmartLink } = useTheme()
   const { data } = useCustomizer()
   const ref = useScrollReveal()
 
@@ -38,7 +38,8 @@ export default function AccesosRapidos() {
             return (
               <a
                 key={idx}
-                href={a.url || '#contacto'}
+                href={a.url || '/contacto'}
+                onClick={e => handleSmartLink(e, a.url || '/contacto')}
                 className={`quick-access-card relative overflow-hidden bg-gradient-to-br ${a.color} rounded-3xl p-7 text-white group hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-white/15 flex flex-col justify-between`}
               >
                 <div className="absolute top-0 right-0 -mr-6 -mt-6 w-24 h-24 bg-white/10 rounded-full blur-xl group-hover:scale-150 transition-transform" />

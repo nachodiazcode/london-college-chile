@@ -18,10 +18,19 @@ import GridOverlay from './components/GridOverlay'
 import GuidelinesPage from './components/GuidelinesPage'
 import WordPressTutorialPage from './components/WordPressTutorialPage'
 import WPCustomizerSidebar from './components/WPCustomizerSidebar'
+import {
+  PageBanner,
+  HomeInstitutionalHub,
+  CorporacionMisionVision,
+  AdmisionEspecialidadesSAE,
+  SellosPilaresPEI,
+  ComunidadDocumentosEstamentos,
+  ContactoSedesGrid,
+} from './components/MultiPageSections'
 
 function AppContent() {
   const { highContrast, bg, wireframe, currentRoute } = useTheme()
-  const { isCustomizerOpen } = useCustomizer()
+  const { isCustomizerOpen, data } = useCustomizer()
 
   if (currentRoute === 'tutorial') {
     return <WordPressTutorialPage />
@@ -42,14 +51,93 @@ function AppContent() {
       <WireframePresenterBar />
       <TopBar />
       <Navbar />
-      <HeroCarousel />
-      <StatsBar />
-      <NivelesEducativos />
-      <PalabrasDirector />
-      <SellosEducativos />
-      <AccesosRapidos />
-      <CTASection />
-      <ContactSection />
+
+      {/* 1. PÁGINA DE INICIO (/) */}
+      {(currentRoute === 'home' || currentRoute === 'wireframe') && (
+        <main>
+          <HeroCarousel />
+          <StatsBar />
+          <HomeInstitutionalHub />
+          <NivelesEducativos />
+          <CTASection />
+        </main>
+      )}
+
+      {/* 2. PÁGINA CORPORACIÓN (/corporacion) */}
+      {currentRoute === 'corporacion' && (
+        <main>
+          <PageBanner
+            breadcrumb="Corporación & Rectoría"
+            badge="Liderazgo e Identidad Institucional"
+            title={`Corporación Educacional ${data.collegeName}`}
+            subtitle="Más de tres décadas de vocación pública, humanista y laica formando personas íntegras con valores en la comuna de La Florida."
+          />
+          <PalabrasDirector />
+          <StatsBar />
+          <CorporacionMisionVision />
+          <CTASection />
+        </main>
+      )}
+
+      {/* 3. PÁGINA ADMISIÓN Y NIVELES (/admision) */}
+      {currentRoute === 'admision' && (
+        <main>
+          <PageBanner
+            breadcrumb={`Admisión ${data.admissionYear} & Niveles`}
+            badge={`Proceso de Admisión ${data.admissionYear} Abierto · 100% Gratuito`}
+            title="Oferta Formativa & Admisión Escolar"
+            subtitle="Enseñanza Básica, Enseñanza Media Técnico-Profesional (Gastronomía, RRHH y Contabilidad) y Formación de Adultos adscrita a gratuidad MINEDUC."
+          />
+          <NivelesEducativos />
+          <AdmisionEspecialidadesSAE />
+          <CTASection />
+        </main>
+      )}
+
+      {/* 4. PÁGINA SELLOS EDUCATIVOS (/sellos) */}
+      {currentRoute === 'sellos' && (
+        <main>
+          <PageBanner
+            breadcrumb="Sellos Educativos (PEI)"
+            badge="Proyecto Educativo Institucional"
+            title="Nuestros Sellos & Pilares Formativos"
+            subtitle="Comunidad acogedora, excelencia académica, compromiso con cada trayectoria escolar y participación activa."
+          />
+          <SellosEducativos />
+          <SellosPilaresPEI />
+          <CTASection />
+        </main>
+      )}
+
+      {/* 5. PÁGINA COMUNIDAD (/comunidad) */}
+      {currentRoute === 'comunidad' && (
+        <main>
+          <PageBanner
+            breadcrumb="Comunidad & Portales"
+            badge="Plataformas & Normativa Escolar"
+            title="Comunidad London College & Accesos"
+            subtitle="Portales de gestión académica para estudiantes, apoderados y docentes, junto con nuestros reglamentos oficiales."
+          />
+          <AccesosRapidos />
+          <ComunidadDocumentosEstamentos />
+          <CTASection />
+        </main>
+      )}
+
+      {/* 6. PÁGINA CONTACTO (/contacto) */}
+      {currentRoute === 'contacto' && (
+        <main>
+          <PageBanner
+            breadcrumb="Contacto & Sedes"
+            badge="Atención a Familias y Postulantes"
+            title="Canales de Contacto & Ubicación"
+            subtitle="Escríbenos directamente a Secretaría Académica, contáctanos por WhatsApp o visítanos en nuestras dos sedes en La Florida."
+          />
+          <ContactSection />
+          <ContactoSedesGrid />
+        </main>
+      )}
+
       <Footer />
       <ScrollToTop />
       <DefenseGuideModal />

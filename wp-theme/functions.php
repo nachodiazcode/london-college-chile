@@ -85,6 +85,99 @@ function lc_option( $key, $default = '' ) {
 }
 
 /**
+ * Obtiene la URL de una página institucional por su slug (corporacion, admision, sellos, comunidad, contacto)
+ */
+function lc_page_url( $slug ) {
+    if ( empty( $slug ) || 'inicio' === $slug || 'home' === $slug ) {
+        return home_url( '/' );
+    }
+    $page = get_page_by_path( $slug );
+    if ( $page ) {
+        return get_permalink( $page->ID );
+    }
+    return home_url( '/' . trim( $slug, '/' ) . '/' );
+}
+
+/**
+ * Convierte anclas antiguas (#contacto, #niveles, etc.) a URLs multipágina reales
+ */
+function lc_resolve_url( $raw_url, $default_slug = 'contacto' ) {
+    $clean = trim( (string) $raw_url );
+    if ( '' === $clean || '#contacto' === $clean || '/contacto' === $clean ) {
+        return lc_page_url( 'contacto' );
+    }
+    if ( '#niveles' === $clean || '#admision' === $clean || '/admision' === $clean || '/niveles' === $clean ) {
+        return lc_page_url( 'admision' );
+    }
+    if ( '#director' === $clean || '#corporacion' === $clean || '/corporacion' === $clean ) {
+        return lc_page_url( 'corporacion' );
+    }
+    if ( '#sellos' === $clean || '/sellos' === $clean ) {
+        return lc_page_url( 'sellos' );
+    }
+    if ( '#accesos' === $clean || '#comunidad' === $clean || '/comunidad' === $clean ) {
+        return lc_page_url( 'comunidad' );
+    }
+    if ( '#inicio' === $clean || '/' === $clean ) {
+        return home_url( '/' );
+    }
+    return $raw_url;
+}
+
+/**
+ * Crea automáticamente las 5 páginas interiores de WordPress al activar o inicializar el tema
+ */
+function london_college_ensure_multipage_setup() {
+    if ( get_option( 'lc_multipage_seeded_v2' ) ) {
+        return;
+    }
+
+    $pages = array(
+        'corporacion' => array(
+            'title'    => 'Corporación',
+            'template' => 'page-corporacion.php',
+        ),
+        'admision'    => array(
+            'title'    => 'Admisión',
+            'template' => 'page-admision.php',
+        ),
+        'sellos'      => array(
+            'title'    => 'Sellos',
+            'template' => 'page-sellos.php',
+        ),
+        'comunidad'   => array(
+            'title'    => 'Comunidad',
+            'template' => 'page-comunidad.php',
+        ),
+        'contacto'    => array(
+            'title'    => 'Contacto',
+            'template' => 'page-contacto.php',
+        ),
+    );
+
+    foreach ( $pages as $slug => $info ) {
+        $existing = get_page_by_path( $slug );
+        if ( ! $existing ) {
+            $page_id = wp_insert_post( array(
+                'post_title'   => $info['title'],
+                'post_name'    => $slug,
+                'post_status'  => 'publish',
+                'post_type'    => 'page',
+                'post_content' => '',
+            ) );
+            if ( $page_id && ! is_wp_error( $page_id ) ) {
+                update_post_meta( $page_id, '_wp_page_template', $info['template'] );
+            }
+        } else {
+            update_post_meta( $existing->ID, '_wp_page_template', $info['template'] );
+        }
+    }
+
+    update_option( 'lc_multipage_seeded_v2', 1 );
+}
+add_action( 'init', 'london_college_ensure_multipage_setup' );
+
+/**
  * 3. Personalizador Completo (Apariencia > Personalizar > London College)
  * Permite editar el 100% de textos, imágenes, enlaces y colores de la plantilla.
  */

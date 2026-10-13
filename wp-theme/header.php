@@ -94,7 +94,7 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
 <nav class="sticky top-0 z-50 backdrop-blur-lg border-b transition-colors duration-300 bg-white/95 dark:bg-[#0D1B2A]/95 border-gray-100 dark:border-white/5">
     <div class="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
         <!-- Logo -->
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>#inicio" class="flex items-center gap-3.5 group">
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-3.5 group">
             <div class="relative flex items-center justify-center shrink-0">
                 <?php if ( has_custom_logo() ) : ?>
                     <?php
@@ -128,12 +128,12 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
         <div class="hidden lg:flex items-center gap-1.5">
             <?php
             $nav_items = array(
-                array( 'label' => 'Inicio', 'href' => $home_prefix . '#inicio' ),
-                array( 'label' => 'Corporación', 'href' => $home_prefix . '#director' ),
-                array( 'label' => 'Admisión', 'href' => $home_prefix . '#niveles' ),
-                array( 'label' => 'Sellos', 'href' => $home_prefix . '#sellos' ),
-                array( 'label' => 'Comunidad', 'href' => $home_prefix . '#accesos' ),
-                array( 'label' => 'Contacto', 'href' => $home_prefix . '#contacto' ),
+                array( 'label' => 'Inicio', 'href' => home_url( '/' ), 'active' => is_front_page() ),
+                array( 'label' => 'Corporación', 'href' => lc_page_url( 'corporacion' ), 'active' => is_page( 'corporacion' ) || is_page_template( 'page-corporacion.php' ) ),
+                array( 'label' => 'Admisión', 'href' => lc_page_url( 'admision' ), 'active' => is_page( 'admision' ) || is_page_template( 'page-admision.php' ) ),
+                array( 'label' => 'Sellos', 'href' => lc_page_url( 'sellos' ), 'active' => is_page( 'sellos' ) || is_page_template( 'page-sellos.php' ) ),
+                array( 'label' => 'Comunidad', 'href' => lc_page_url( 'comunidad' ), 'active' => is_page( 'comunidad' ) || is_page_template( 'page-comunidad.php' ) ),
+                array( 'label' => 'Contacto', 'href' => lc_page_url( 'contacto' ), 'active' => is_page( 'contacto' ) || is_page_template( 'page-contacto.php' ) ),
             );
 
             if ( has_nav_menu( 'primary' ) ) {
@@ -144,9 +144,9 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
                     'fallback_cb'    => false,
                 ) );
             } else {
-                foreach ( $nav_items as $i => $item ) :
-                    $active_class = ( 0 === $i )
-                        ? 'text-[#C41E24] font-semibold'
+                foreach ( $nav_items as $item ) :
+                    $active_class = $item['active']
+                        ? 'text-[#C41E24] font-bold bg-[#C41E24]/10'
                         : 'text-slate-600 dark:text-gray-300 hover:text-[#C41E24] hover:bg-black/5 dark:hover:bg-white/5';
                     ?>
                     <a
@@ -163,7 +163,7 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
         <!-- Right side CTA & Hamburger -->
         <div class="flex items-center gap-2 sm:gap-3">
             <a
-                href="<?php echo esc_url( $home_prefix . '#contacto' ); ?>"
+                href="<?php echo esc_url( lc_page_url( 'admision' ) ); ?>"
                 class="text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-xl transition-all hidden sm:flex items-center gap-2 shadow-sm hover:shadow-md bg-gradient-to-r from-[#C41E24] to-[#961217] hover:from-[#d62830] hover:to-[#a9171d] text-white"
             >
                 <span>Admisión <?php echo esc_html( $admission_year ); ?></span>
@@ -187,14 +187,14 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
             <?php foreach ( $nav_items as $item ) : ?>
                 <a
                     href="<?php echo esc_url( $item['href'] ); ?>"
-                    class="mobile-nav-link block py-3.5 text-sm font-medium border-b last:border-b-0 transition-colors border-gray-50 dark:border-white/5 text-slate-700 dark:text-gray-200 hover:text-[#C41E24]"
+                    class="mobile-nav-link block py-3.5 text-sm font-medium border-b last:border-b-0 transition-colors border-gray-50 dark:border-white/5 <?php echo $item['active'] ? 'text-[#C41E24] font-bold' : 'text-slate-700 dark:text-gray-200 hover:text-[#C41E24]'; ?>"
                 >
                     <?php echo esc_html( $item['label'] ); ?>
                 </a>
             <?php endforeach; ?>
 
             <a
-                href="<?php echo esc_url( $home_prefix . '#contacto' ); ?>"
+                href="<?php echo esc_url( lc_page_url( 'admision' ) ); ?>"
                 class="mobile-nav-link w-full mt-4 text-center text-sm font-bold px-6 py-3.5 rounded-xl transition-all block sm:hidden shadow-md bg-gradient-to-r from-[#C41E24] to-[#961217] text-white"
             >
                 Postula a Admisión <?php echo esc_html( $admission_year ); ?>

@@ -4,7 +4,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import SectionAnnotation from './SectionAnnotation'
 
 export default function PalabrasDirector() {
-  const { dark, bgCard, text1, text2, wireframe } = useTheme()
+  const { dark, bgCard, text1, text2, wireframe, handleSmartLink } = useTheme()
   const { data } = useCustomizer()
   const ref = useScrollReveal()
 
@@ -77,7 +77,8 @@ export default function PalabrasDirector() {
               </div>
 
               <a
-                href={data.dirBtnUrl || '#sellos'}
+                href={data.dirBtnUrl || '/sellos'}
+                onClick={e => handleSmartLink(e, data.dirBtnUrl || '/sellos')}
                 className={`inline-flex items-center gap-2 text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition-all shadow-sm ${
                   wireframe
                     ? 'bg-slate-800 hover:bg-slate-900 text-white border border-slate-900'

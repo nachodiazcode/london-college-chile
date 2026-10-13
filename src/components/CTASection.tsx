@@ -4,7 +4,7 @@ import { useCustomizer } from '../hooks/useCustomizer'
 import SectionAnnotation from './SectionAnnotation'
 
 export default function CTASection() {
-  const { logoShieldSrc } = useTheme()
+  const { logoShieldSrc, handleSmartLink } = useTheme()
   const { data } = useCustomizer()
 
   return (
@@ -52,7 +52,8 @@ export default function CTASection() {
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
-            href="#contacto"
+            href="/contacto"
+            onClick={e => handleSmartLink(e, '/contacto')}
             className="cta-btn-primary w-full sm:w-auto bg-white text-[#961217] px-8 py-4 rounded-xl text-sm font-bold hover:bg-amber-50 transition-all shadow-xl hover:scale-105 flex items-center justify-center gap-2 group"
           >
             <span>{data.ctaBtn1Text}</span>

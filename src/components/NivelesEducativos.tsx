@@ -7,7 +7,7 @@ import SectionAnnotation from './SectionAnnotation'
 const LEVEL_ICONS = [BookOpen, GraduationCap, Users]
 
 export default function NivelesEducativos() {
-  const { bg, bgCard, text1, text2, border, wireframe } = useTheme()
+  const { bg, bgCard, text1, text2, border, wireframe, handleSmartLink } = useTheme()
   const { data } = useCustomizer()
   const ref = useScrollReveal()
 
@@ -83,7 +83,8 @@ export default function NivelesEducativos() {
 
                 <div className="p-6 pt-0">
                   <a
-                    href={n.btnUrl || '#contacto'}
+                    href={n.btnUrl || '/contacto'}
+                    onClick={e => handleSmartLink(e, n.btnUrl || '/contacto')}
                     className={`inline-flex items-center justify-center w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all gap-2 group-hover:gap-3 ${
                       wireframe
                         ? 'bg-slate-800 hover:bg-slate-900 text-white font-mono'

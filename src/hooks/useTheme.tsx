@@ -4,7 +4,16 @@ import { useState, useEffect, createContext, useContext } from 'react'
 /*  Theme Types                                                        */
 /* ------------------------------------------------------------------ */
 
-export type AppRoute = 'home' | 'wireframe' | 'guidelines' | 'tutorial'
+export type AppRoute =
+  | 'home'
+  | 'corporacion'
+  | 'admision'
+  | 'sellos'
+  | 'comunidad'
+  | 'contacto'
+  | 'wireframe'
+  | 'guidelines'
+  | 'tutorial'
 
 function detectRoute(): AppRoute {
   if (typeof window === 'undefined') return 'home'
@@ -34,6 +43,21 @@ function detectRoute(): AppRoute {
   if (path.startsWith('/wireframe') || search.includes('wireframe') || hash.includes('wireframe')) {
     return 'wireframe'
   }
+  if (path.startsWith('/corporacion') || path.startsWith('/nosotros') || hash.includes('corporacion') || hash.includes('director')) {
+    return 'corporacion'
+  }
+  if (path.startsWith('/admision') || path.startsWith('/niveles') || hash.includes('admision') || hash.includes('niveles')) {
+    return 'admision'
+  }
+  if (path.startsWith('/sellos') || path.startsWith('/pei') || hash.includes('sellos')) {
+    return 'sellos'
+  }
+  if (path.startsWith('/comunidad') || path.startsWith('/accesos') || hash.includes('comunidad') || hash.includes('accesos')) {
+    return 'comunidad'
+  }
+  if (path.startsWith('/contacto') || hash.includes('contacto')) {
+    return 'contacto'
+  }
   return 'home'
 }
 
@@ -51,6 +75,7 @@ interface ThemeState {
   showColumnsGrid: boolean
   currentRoute: AppRoute
   navigate: (route: AppRoute) => void
+  handleSmartLink: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void
   setDark: (v: boolean) => void
   setFontSize: (fn: (prev: number) => number) => void
   setHighContrast: (v: boolean) => void
@@ -104,7 +129,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       setCurrentRoute(route)
       if (route === 'wireframe') {
         setWireframeState(true)
-      } else if (route === 'home') {
+      } else {
         setWireframeState(false)
       }
     }
@@ -115,16 +140,21 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const navigate = (route: AppRoute) => {
     setCurrentRoute(route)
     if (typeof window !== 'undefined') {
-      let targetPath = '/'
-      if (route === 'tutorial') {
-        targetPath = '/tutorial'
-      } else if (route === 'guidelines') {
-        targetPath = '/guidelines'
-      } else if (route === 'wireframe') {
-        targetPath = '/wireframe'
+      const routeMap: Record<AppRoute, string> = {
+        home: '/',
+        corporacion: '/corporacion',
+        admision: '/admision',
+        sellos: '/sellos',
+        comunidad: '/comunidad',
+        contacto: '/contacto',
+        tutorial: '/tutorial',
+        guidelines: '/guidelines',
+        wireframe: '/wireframe',
+      }
+      const targetPath = routeMap[route] || '/'
+      if (route === 'wireframe') {
         setWireframeState(true)
       } else {
-        targetPath = '/'
         setWireframeState(false)
       }
       if (window.location.pathname !== targetPath) {
@@ -134,12 +164,35 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
+  const handleSmartLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    const clean = (href || '').trim().toLowerCase()
+    if (clean === '#inicio' || clean === '/') {
+      e.preventDefault()
+      navigate('home')
+    } else if (clean.includes('corporacion') || clean.includes('director') || clean.includes('nosotros')) {
+      e.preventDefault()
+      navigate('corporacion')
+    } else if (clean.includes('admision') || clean.includes('niveles')) {
+      e.preventDefault()
+      navigate('admision')
+    } else if (clean.includes('sellos') || clean.includes('pei')) {
+      e.preventDefault()
+      navigate('sellos')
+    } else if (clean.includes('comunidad') || clean.includes('accesos')) {
+      e.preventDefault()
+      navigate('comunidad')
+    } else if (clean.includes('contacto')) {
+      e.preventDefault()
+      navigate('contacto')
+    }
+  }
+
   // Sync URL when wireframe changes
   const setWireframe = (val: boolean) => {
     setWireframeState(val)
     if (val) {
       navigate('wireframe')
-    } else {
+    } else if (currentRoute === 'wireframe') {
       navigate('home')
     }
   }
@@ -183,7 +236,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       showDefenseGuide, setShowDefenseGuide,
       showGrid, setShowGrid,
       showColumnsGrid, setShowColumnsGrid,
-      currentRoute, navigate,
+      currentRoute, navigate, handleSmartLink,
       logoVariant, setLogoVariant,
       logoShieldSrc, logoHorizontalSrc,
       bg, bgCard, text1, text2, border,

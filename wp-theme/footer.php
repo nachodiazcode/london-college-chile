@@ -79,13 +79,14 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
 
             <!-- Enlaces -->
             <div>
-                <h4 class="font-semibold mb-4 text-sm">Enlaces</h4>
+                <h4 class="font-semibold mb-4 text-sm">Páginas Institucionales</h4>
                 <ul class="space-y-2.5 text-sm text-gray-400">
-                    <li><a href="<?php echo esc_url( $home_prefix . '#director' ); ?>" class="hover:text-white transition-colors">Proyecto Educativo</a></li>
-                    <li><a href="<?php echo esc_url( $home_prefix . '#contacto' ); ?>" class="hover:text-white transition-colors">Reglamento Interno</a></li>
-                    <li><a href="<?php echo esc_url( $home_prefix . '#niveles' ); ?>" class="hover:text-white transition-colors">Admisión <?php echo esc_html( $admission_year ); ?></a></li>
-                    <li><a href="<?php echo esc_url( $home_prefix . '#sellos' ); ?>" class="hover:text-white transition-colors">Sellos Educativos</a></li>
-                    <li><a href="<?php echo esc_url( $home_prefix . '#contacto' ); ?>" class="hover:text-white transition-colors">Contáctenos</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-white transition-colors">Inicio</a></li>
+                    <li><a href="<?php echo esc_url( lc_page_url( 'corporacion' ) ); ?>" class="hover:text-white transition-colors">Corporación &amp; Rectoría</a></li>
+                    <li><a href="<?php echo esc_url( lc_page_url( 'admision' ) ); ?>" class="hover:text-white transition-colors">Admisión <?php echo esc_html( $admission_year ); ?> &amp; Niveles</a></li>
+                    <li><a href="<?php echo esc_url( lc_page_url( 'sellos' ) ); ?>" class="hover:text-white transition-colors">Sellos Educativos (PEI)</a></li>
+                    <li><a href="<?php echo esc_url( lc_page_url( 'comunidad' ) ); ?>" class="hover:text-white transition-colors">Comunidad &amp; Portales</a></li>
+                    <li><a href="<?php echo esc_url( lc_page_url( 'contacto' ) ); ?>" class="hover:text-white transition-colors">Contacto &amp; Sedes</a></li>
                 </ul>
             </div>
 

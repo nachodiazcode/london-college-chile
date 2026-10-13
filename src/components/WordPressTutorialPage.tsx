@@ -689,7 +689,12 @@ export default function WordPressTutorialPage() {
   const handleTryLive = (sectionId: string | null) => {
     setActiveSection(sectionId)
     setIsCustomizerOpen(true)
-    navigate('home')
+    if (sectionId === 'niveles') navigate('admision')
+    else if (sectionId === 'director') navigate('corporacion')
+    else if (sectionId === 'sellos') navigate('sellos')
+    else if (sectionId === 'accesos') navigate('comunidad')
+    else if (sectionId === 'cta') navigate('contacto')
+    else navigate('home')
   }
 
   const handlePrintPDF = () => {

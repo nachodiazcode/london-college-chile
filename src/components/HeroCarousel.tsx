@@ -5,7 +5,7 @@ import { useCustomizer } from '../hooks/useCustomizer'
 import SectionAnnotation from './SectionAnnotation'
 
 export default function HeroCarousel() {
-  const { logoShieldSrc } = useTheme()
+  const { logoShieldSrc, handleSmartLink } = useTheme()
   const { data } = useCustomizer()
   const slides = data.slides
   const [slide, setSlide] = useState(0)
@@ -67,14 +67,16 @@ export default function HeroCarousel() {
             {/* Action buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
               <a
-                href={data.heroBtn1Url}
+                href={data.heroBtn1Url || '/contacto'}
+                onClick={e => handleSmartLink(e, data.heroBtn1Url || '/contacto')}
                 className="hero-cta group bg-gradient-to-r from-[#C41E24] via-[#b8181e] to-[#961217] hover:from-[#d62830] hover:to-[#a9171d] text-white px-6 sm:px-7 py-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-red-900/40 hover:shadow-xl hover:scale-[1.02] text-center"
               >
                 <span>{data.heroBtn1Text}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
               <a
-                href={data.heroBtn2Url}
+                href={data.heroBtn2Url || '/admision'}
+                onClick={e => handleSmartLink(e, data.heroBtn2Url || '/admision')}
                 className="hero-cta-sec bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 hover:border-white/40 text-white px-6 py-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all hover:scale-[1.02] text-center justify-center"
               >
                 {data.heroBtn2Text}

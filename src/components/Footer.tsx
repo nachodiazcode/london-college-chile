@@ -13,7 +13,14 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="md:col-span-1">
-            <a href="#inicio" className="flex items-center gap-3 mb-4 group">
+            <a
+              href="/"
+              onClick={e => {
+                e.preventDefault()
+                navigate('home')
+              }}
+              className="flex items-center gap-3 mb-4 group"
+            >
               <img
                 src={logoShieldSrc}
                 alt={`Insignia ${data.collegeName}`}
@@ -63,15 +70,28 @@ export default function Footer() {
 
           {/* Links */}
           <div>
-            <h4 className="font-semibold mb-4 text-sm">Enlaces &amp; WordPress</h4>
+            <h4 className="font-semibold mb-4 text-sm">Páginas &amp; WordPress</h4>
             <ul className="space-y-2.5 text-sm text-gray-400">
               {[
-                { label: 'Proyecto Educativo', href: '#director' },
-                { label: `Admisión ${data.admissionYear}`, href: '#niveles' },
-                { label: 'Sellos Educativos', href: '#sellos' },
-                { label: 'Contáctenos', href: '#contacto' },
+                { label: 'Inicio', href: '/', route: 'home' as const },
+                { label: 'Corporación & Rectoría', href: '/corporacion', route: 'corporacion' as const },
+                { label: `Admisión ${data.admissionYear} & Niveles`, href: '/admision', route: 'admision' as const },
+                { label: 'Sellos Educativos (PEI)', href: '/sellos', route: 'sellos' as const },
+                { label: 'Comunidad & Portales', href: '/comunidad', route: 'comunidad' as const },
+                { label: 'Contacto & Sedes', href: '/contacto', route: 'contacto' as const },
               ].map(l => (
-                <li key={l.label}><a href={l.href} className="hover:text-white transition-colors">{l.label}</a></li>
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    onClick={e => {
+                      e.preventDefault()
+                      navigate(l.route)
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    {l.label}
+                  </a>
+                </li>
               ))}
               <li className="pt-2 border-t border-white/10">
                 <button

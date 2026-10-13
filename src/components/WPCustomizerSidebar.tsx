@@ -197,7 +197,15 @@ export default function WPCustomizerSidebar() {
               {SECTIONS.map(sec => (
                 <button
                   key={sec.id}
-                  onClick={() => setActiveSection(sec.id)}
+                  onClick={() => {
+                    setActiveSection(sec.id)
+                    if (sec.id === 'hero' || sec.id === 'stats') navigate('home')
+                    else if (sec.id === 'niveles') navigate('admision')
+                    else if (sec.id === 'director') navigate('corporacion')
+                    else if (sec.id === 'sellos') navigate('sellos')
+                    else if (sec.id === 'accesos') navigate('comunidad')
+                    else if (sec.id === 'cta') navigate('contacto')
+                  }}
                   className="w-full bg-white hover:bg-slate-50 px-4 py-3.5 text-left flex items-center justify-between group transition-colors cursor-pointer"
                 >
                   <div className="pr-3">
