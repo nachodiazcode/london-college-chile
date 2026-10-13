@@ -78,6 +78,7 @@ export const NAV_LINKS = [
   { label: 'Admisión', href: '/admision', route: 'admision' as const },
   { label: 'Sellos', href: '/sellos', route: 'sellos' as const },
   { label: 'Comunidad', href: '/comunidad', route: 'comunidad' as const },
+  { label: 'Galería', href: '/galeria', route: 'galeria' as const },
   { label: 'Contacto', href: '/contacto', route: 'contacto' as const },
 ]
 

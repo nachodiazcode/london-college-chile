@@ -18,6 +18,7 @@ import GridOverlay from './components/GridOverlay'
 import GuidelinesPage from './components/GuidelinesPage'
 import WordPressTutorialPage from './components/WordPressTutorialPage'
 import WPCustomizerSidebar from './components/WPCustomizerSidebar'
+import GaleriaSection from './components/GaleriaSection'
 import {
   PageBanner,
   HomeInstitutionalHub,
@@ -124,7 +125,21 @@ function AppContent() {
         </main>
       )}
 
-      {/* 6. PÁGINA CONTACTO (/contacto) */}
+      {/* 6. PÁGINA GALERÍA DE IMÁGENES (/galeria) */}
+      {currentRoute === 'galeria' && (
+        <main>
+          <PageBanner
+            breadcrumb="Galería de Imágenes"
+            badge="Memoria Visual & Vida Escolar"
+            title="Galería Institucional de Imágenes"
+            subtitle="Explora nuestras aulas, talleres técnico-profesionales y actividades comunitarias con miniaturas de bordes redondeados, descripciones editables y comentarios."
+          />
+          <GaleriaSection />
+          <CTASection />
+        </main>
+      )}
+
+      {/* 7. PÁGINA CONTACTO (/contacto) */}
       {currentRoute === 'contacto' && (
         <main>
           <PageBanner

@@ -78,6 +78,7 @@ export default function Footer() {
                 { label: `Admisión ${data.admissionYear} & Niveles`, href: '/admision', route: 'admision' as const },
                 { label: 'Sellos Educativos (PEI)', href: '/sellos', route: 'sellos' as const },
                 { label: 'Comunidad & Portales', href: '/comunidad', route: 'comunidad' as const },
+                { label: 'Galería de Imágenes', href: '/galeria', route: 'galeria' as const },
                 { label: 'Contacto & Sedes', href: '/contacto', route: 'contacto' as const },
               ].map(l => (
                 <li key={l.label}>

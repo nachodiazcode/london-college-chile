@@ -132,6 +132,7 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
                 array( 'label' => 'Corporación', 'href' => lc_page_url( 'corporacion' ), 'active' => is_page( 'corporacion' ) || is_page_template( 'page-corporacion.php' ) ),
                 array( 'label' => 'Admisión', 'href' => lc_page_url( 'admision' ), 'active' => is_page( 'admision' ) || is_page_template( 'page-admision.php' ) ),
                 array( 'label' => 'Sellos', 'href' => lc_page_url( 'sellos' ), 'active' => is_page( 'sellos' ) || is_page_template( 'page-sellos.php' ) ),
+                array( 'label' => 'Galería', 'href' => lc_page_url( 'galeria' ), 'active' => is_page( 'galeria' ) || is_page_template( 'page-galeria.php' ) ),
                 array( 'label' => 'Comunidad', 'href' => lc_page_url( 'comunidad' ), 'active' => is_page( 'comunidad' ) || is_page_template( 'page-comunidad.php' ) ),
                 array( 'label' => 'Contacto', 'href' => lc_page_url( 'contacto' ), 'active' => is_page( 'contacto' ) || is_page_template( 'page-contacto.php' ) ),
             );

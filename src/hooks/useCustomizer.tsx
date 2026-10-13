@@ -39,6 +39,24 @@ export interface CTAStepConfig {
   desc: string
 }
 
+export interface GalleryComment {
+  id: string
+  author: string
+  role: string
+  text: string
+  date: string
+}
+
+export interface GalleryItem {
+  id: string
+  img: string
+  title: string
+  category: string
+  date: string
+  desc: string
+  comments: GalleryComment[]
+}
+
 export interface ContactSubmission {
   id: string
   date: string
@@ -120,6 +138,12 @@ export interface CustomizerData {
   contactKicker: string
   contactHeading: string
   contactSubheading: string
+
+  // 9. Galería de Imágenes
+  galeriaKicker: string
+  galeriaHeading: string
+  galeriaSubheading: string
+  galeria: GalleryItem[]
 }
 
 export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
@@ -289,6 +313,122 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   contactHeading: 'Canales de Contacto & Admisión',
   contactSubheading:
     'Estamos a tu disposición para orientarte sobre vacantes, requisitos y visitas guiadas a nuestras sedes.',
+
+  galeriaKicker: 'Memoria Visual & Comunidad',
+  galeriaHeading: 'Galería Institucional de Imágenes',
+  galeriaSubheading:
+    'Recorre nuestras aulas, talleres técnico-profesionales, ceremonias y actividades formativas. Haz clic en cualquier fotografía para verla en detalle, editar su descripción o dejar un comentario.',
+  galeria: [
+    {
+      id: 'gal-1',
+      img: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&q=85',
+      title: 'Aulas Participativas en Enseñanza Básica',
+      category: 'Vida Escolar',
+      date: 'Marzo 2026',
+      desc: 'Aprendizaje colaborativo en nuestra Sede General Arriagada #752, fomentando la curiosidad, lectura comprensiva y trabajo en equipo desde los primeros niveles.',
+      comments: [
+        {
+          id: 'c-1',
+          author: 'Coordinación Básica',
+          role: 'Equipo Docente',
+          text: 'Excelente jornada de bienvenida junto a nuestros estudiantes de 4° Básico.',
+          date: '15 Mar 2026',
+        },
+        {
+          id: 'c-2',
+          author: 'Carolina Muñoz',
+          role: 'Apoderada',
+          text: 'Muy bonito el ambiente en la sala, mi hijo llega feliz todos los días.',
+          date: '16 Mar 2026',
+        },
+      ],
+    },
+    {
+      id: 'gal-2',
+      img: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=85',
+      title: 'Taller Práctico de Gastronomía TP',
+      category: 'Especialidades TP',
+      date: 'Mayo 2026',
+      desc: 'Estudiantes de III° y IV° Medio Técnico-Profesional en el laboratorio gastronómico preparando menús de cocina internacional y pastelería de alta estándar.',
+      comments: [
+        {
+          id: 'c-3',
+          author: 'Jefatura Especialidad TP',
+          role: 'Docente Gastronomía',
+          text: 'Muestra gastronómica semestral con equipamiento industrial completo.',
+          date: '22 May 2026',
+        },
+      ],
+    },
+    {
+      id: 'gal-3',
+      img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&q=85',
+      title: 'Laboratorio de Gestión, RRHH y Contabilidad',
+      category: 'Especialidades TP',
+      date: 'Junio 2026',
+      desc: 'Práctica en software ERP, remuneraciones y gestión tributaria para las especialidades de Administración en Recursos Humanos y Contabilidad.',
+      comments: [
+        {
+          id: 'c-4',
+          author: 'UTP Media',
+          role: 'Coordinación Académica',
+          text: 'Certificación de competencias digitales y tributarias para IV° Medio.',
+          date: '10 Jun 2026',
+        },
+      ],
+    },
+    {
+      id: 'gal-4',
+      img: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&q=85',
+      title: 'Feria Científica y Cultural London College',
+      category: 'Deporte & Cultura',
+      date: 'Agosto 2026',
+      desc: 'Exposición anual de proyectos de ciencias, artes visuales, música y patrimonio cultural abierta a todas las familias de La Florida.',
+      comments: [
+        {
+          id: 'c-5',
+          author: 'Centro de Estudiantes (CEAL)',
+          role: 'Comunidad Estudiantil',
+          text: '¡Gracias a todos los cursos que participaron con sus stands científicos!',
+          date: '18 Ago 2026',
+        },
+      ],
+    },
+    {
+      id: 'gal-5',
+      img: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=1200&q=85',
+      title: 'Biblioteca CRA y Espacios de Estudio',
+      category: 'Infraestructura',
+      date: 'Septiembre 2026',
+      desc: 'Centro de Recursos para el Aprendizaje (CRA) equipado con literatura académica, rincón lector y estaciones digitales para investigación estudiantil.',
+      comments: [
+        {
+          id: 'c-6',
+          author: 'Encargada CRA',
+          role: 'Biblioteca',
+          text: 'Nuevos títulos disponibles para préstamo domiciliario este semestre.',
+          date: '04 Sep 2026',
+        },
+      ],
+    },
+    {
+      id: 'gal-6',
+      img: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1200&q=85',
+      title: 'Ceremonia de Licenciatura y Titulación TP',
+      category: 'Vida Escolar',
+      date: 'Octubre 2026',
+      desc: 'Emotiva ceremonia de graduación de Enseñanza Media y Formación de Adultos, reconociendo el esfuerzo, mérito académico y valores de nuestra promoción.',
+      comments: [
+        {
+          id: 'c-7',
+          author: 'Héctor Valenzuela B.',
+          role: 'Rectoría',
+          text: 'Orgullosos de cada generación que egresa preparada para liderar su futuro.',
+          date: '01 Oct 2026',
+        },
+      ],
+    },
+  ],
 }
 
 const DEFAULT_MESSAGES: ContactSubmission[] = [
@@ -338,7 +478,14 @@ export function CustomizerProvider({ children }: { children: React.ReactNode }) 
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
-        return { ...DEFAULT_CUSTOMIZER_DATA, ...JSON.parse(saved) }
+        const parsed = JSON.parse(saved)
+        return {
+          ...DEFAULT_CUSTOMIZER_DATA,
+          ...parsed,
+          galeria: Array.isArray(parsed.galeria) && parsed.galeria.length > 0
+            ? parsed.galeria
+            : DEFAULT_CUSTOMIZER_DATA.galeria,
+        }
       }
     } catch {
       // ignore storage errors

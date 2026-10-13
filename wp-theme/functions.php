@@ -118,6 +118,9 @@ function lc_resolve_url( $raw_url, $default_slug = 'contacto' ) {
     if ( '#accesos' === $clean || '#comunidad' === $clean || '/comunidad' === $clean ) {
         return lc_page_url( 'comunidad' );
     }
+    if ( '#galeria' === $clean || '/galeria' === $clean ) {
+        return lc_page_url( 'galeria' );
+    }
     if ( '#inicio' === $clean || '/' === $clean ) {
         return home_url( '/' );
     }
@@ -125,10 +128,10 @@ function lc_resolve_url( $raw_url, $default_slug = 'contacto' ) {
 }
 
 /**
- * Crea automáticamente las 5 páginas interiores de WordPress al activar o inicializar el tema
+ * Crea automáticamente las 6 páginas interiores de WordPress al activar o inicializar el tema
  */
 function london_college_ensure_multipage_setup() {
-    if ( get_option( 'lc_multipage_seeded_v2' ) ) {
+    if ( get_option( 'lc_multipage_seeded_v3' ) ) {
         return;
     }
 
@@ -144,6 +147,10 @@ function london_college_ensure_multipage_setup() {
         'sellos'      => array(
             'title'    => 'Sellos',
             'template' => 'page-sellos.php',
+        ),
+        'galeria'     => array(
+            'title'    => 'Galería',
+            'template' => 'page-galeria.php',
         ),
         'comunidad'   => array(
             'title'    => 'Comunidad',
@@ -173,7 +180,7 @@ function london_college_ensure_multipage_setup() {
         }
     }
 
-    update_option( 'lc_multipage_seeded_v2', 1 );
+    update_option( 'lc_multipage_seeded_v3', 1 );
 }
 add_action( 'init', 'london_college_ensure_multipage_setup' );
 
@@ -443,6 +450,62 @@ function london_college_customize_register( $wp_customize ) {
     $add_field( 'lc_sec_cta', 'lc_contact_kicker', 'Subtítulo Sección Contacto', 'Atención a la Comunidad' );
     $add_field( 'lc_sec_cta', 'lc_contact_heading', 'Título Sección Contacto', 'Canales de Contacto & Admisión' );
     $add_field( 'lc_sec_cta', 'lc_contact_subheading', 'Descripción Sección Contacto', 'Estamos a tu disposición para orientarte sobre vacantes, requisitos y visitas guiadas a nuestras sedes.', 'textarea' );
+
+    /* ------------------------------------------------------------------ */
+    /* SECCIÓN 9: Galería de Imágenes Institucional                       */
+    /* ------------------------------------------------------------------ */
+    $wp_customize->add_section( 'lc_sec_galeria', array(
+        'title' => __( '9. Galería de Imágenes', 'london-college' ),
+        'panel' => 'lc_panel',
+    ) );
+    $add_field( 'lc_sec_galeria', 'lc_galeria_kicker', 'Subtítulo Superior', 'Memoria Visual & Comunidad' );
+    $add_field( 'lc_sec_galeria', 'lc_galeria_heading', 'Título Principal', 'Galería de Imágenes Institucional' );
+    $add_field( 'lc_sec_galeria', 'lc_galeria_subheading', 'Descripción de Galería', 'Recorre los mejores momentos de nuestra vida escolar, laboratorios técnico-profesionales y actividades culturales. Haz clic en cada fotografía para verla en pantalla completa o comentar su descripción.', 'textarea' );
+
+    $default_galeria = array(
+        1 => array(
+            'title' => 'Campus y Patio Central Sede Básica',
+            'cat'   => 'Infraestructura',
+            'desc'  => 'Espacios amplios, seguros y áreas de recreación diseñadas para la sana convivencia de nuestros estudiantes de 1° a 8° Básico en La Florida.',
+            'img'   => 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1000&q=80',
+        ),
+        2 => array(
+            'title' => 'Taller Práctico de Gastronomía TP',
+            'cat'   => 'Especialidades TP',
+            'desc'  => 'Estudiantes de III y IV Medio desarrollando técnicas de alta cocina y pastelería en cocinas equipadas con estándar profesional.',
+            'img'   => 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1000&q=80',
+        ),
+        3 => array(
+            'title' => 'Aula Colaborativa y Humanista',
+            'cat'   => 'Vida Escolar',
+            'desc'  => 'Metodologías participativas y acompañamiento docente cercano para potenciar las habilidades académicas y socioemocionales.',
+            'img'   => 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1000&q=80',
+        ),
+        4 => array(
+            'title' => 'Laboratorio de Contabilidad y Gestión RRHH',
+            'cat'   => 'Especialidades TP',
+            'desc'  => 'Práctica en software ERP, gestión tributaria y legislación laboral para una inserción laboral y continuidad de estudios exitosa.',
+            'img'   => 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=1000&q=80',
+        ),
+        5 => array(
+            'title' => 'Feria Científica, Arte y Cultura',
+            'cat'   => 'Deporte & Cultura',
+            'desc'  => 'Exposición anual de proyectos de ciencias, robótica, artes visuales y muestras musicales abierta a todas las familias de La Florida.',
+            'img'   => 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1000&q=80',
+        ),
+        6 => array(
+            'title' => 'Ceremonia de Licenciatura y Titulación',
+            'cat'   => 'Vida Escolar',
+            'desc'  => 'Reconocimiento al esfuerzo y perseverancia de nuestros graduados de Enseñanza Media y Educación Vespertina de Adultos.',
+            'img'   => 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1000&q=80',
+        ),
+    );
+    foreach ( $default_galeria as $i => $g ) {
+        $add_field( 'lc_sec_galeria', "lc_galeria_{$i}_title", "Foto {$i}: Título", $g['title'] );
+        $add_field( 'lc_sec_galeria', "lc_galeria_{$i}_category", "Foto {$i}: Categoría", $g['cat'] );
+        $add_field( 'lc_sec_galeria', "lc_galeria_{$i}_desc", "Foto {$i}: Descripción", $g['desc'], 'textarea' );
+        $add_field( 'lc_sec_galeria', "lc_galeria_{$i}_img", "Foto {$i}: Imagen", $g['img'], 'image' );
+    }
 }
 add_action( 'customize_register', 'london_college_customize_register' );
 

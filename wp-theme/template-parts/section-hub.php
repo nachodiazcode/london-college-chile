@@ -26,6 +26,13 @@ $hub_pages = array(
         'accent' => 'from-[#D4A843] to-[#b5892b]',
     ),
     array(
+        'slug'   => 'galeria',
+        'title'  => 'Galería de Imágenes',
+        'tag'    => 'Thumbnails & Comentarios',
+        'desc'   => 'Álbum fotográfico con thumbnails de bordes redondeados, visor en alta resolución y descripciones comentables.',
+        'accent' => 'from-[#C41E24] to-[#D4A843]',
+    ),
+    array(
         'slug'   => 'comunidad',
         'title'  => 'Comunidad & Portales',
         'tag'    => 'Accesos Directos',
@@ -51,11 +58,11 @@ $hub_pages = array(
                 Explora Cada Área de Nuestro Colegio
             </h2>
             <p class="mt-3 text-sm sm:text-base max-w-2xl mx-auto font-light text-slate-600 dark:text-gray-300">
-                Navega por nuestras páginas dedicadas para conocer en detalle el proyecto educativo, proceso de admisión, portales de la comunidad y canales de atención.
+                Navega por nuestras páginas dedicadas para conocer en detalle el proyecto educativo, proceso de admisión, galería fotográfica, portales de la comunidad y canales de atención.
             </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <?php foreach ( $hub_pages as $p ) : ?>
                 <a
                     href="<?php echo esc_url( lc_page_url( $p['slug'] ) ); ?>"

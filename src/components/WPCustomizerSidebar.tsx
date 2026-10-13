@@ -23,6 +23,7 @@ const SECTIONS = [
   { id: 'sellos', num: '6', title: 'Sellos Educativos', desc: 'Los 4 pilares formativos del colegio' },
   { id: 'accesos', num: '7', title: 'Accesos Frecuentes', desc: 'Portales UTP, Estudiantes, Convivencia y Apoderados' },
   { id: 'cta', num: '8', title: 'Admisión (CTA) y Contacto', desc: 'Los 3 pasos de postulación y textos de contacto' },
+  { id: 'galeria', num: '9', title: 'Galería de Imágenes', desc: 'Thumbnails redondeados, fotos y descripciones comentables' },
   { id: 'mensajes', num: '📩', title: 'Bandeja: Mensajes Web', desc: 'Consultas recibidas desde el formulario de contacto' },
 ]
 
@@ -205,6 +206,7 @@ export default function WPCustomizerSidebar() {
                     else if (sec.id === 'sellos') navigate('sellos')
                     else if (sec.id === 'accesos') navigate('comunidad')
                     else if (sec.id === 'cta') navigate('contacto')
+                    else if (sec.id === 'galeria') navigate('galeria')
                   }}
                   className="w-full bg-white hover:bg-slate-50 px-4 py-3.5 text-left flex items-center justify-between group transition-colors cursor-pointer"
                 >
@@ -876,7 +878,105 @@ export default function WPCustomizerSidebar() {
                 </div>
               )}
 
-              {/* SECTION 9: MENSAJES WEB */}
+              {/* SECTION 9: GALERÍA DE IMÁGENES */}
+              {activeSection === 'galeria' && (
+                <div className="space-y-3">
+                  <div className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2.5">
+                    <h4 className="text-xs font-bold text-[#2271b1]">Encabezado de Galería</h4>
+                    <div>
+                      <label className={labelCls}>Subtítulo Superior (Kicker)</label>
+                      <input
+                        className={inputCls}
+                        value={data.galeriaKicker}
+                        onChange={e => updateData(d => ({ ...d, galeriaKicker: e.target.value }))}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelCls}>Título Principal</label>
+                      <input
+                        className={inputCls}
+                        value={data.galeriaHeading}
+                        onChange={e => updateData(d => ({ ...d, galeriaHeading: e.target.value }))}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelCls}>Bajada Descriptiva</label>
+                      <textarea
+                        rows={2}
+                        className={inputCls}
+                        value={data.galeriaSubheading}
+                        onChange={e => updateData(d => ({ ...d, galeriaSubheading: e.target.value }))}
+                      />
+                    </div>
+                  </div>
+                  {data.galeria.map((item, idx) => (
+                    <div key={item.id} className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2.5">
+                      <h4 className="text-xs font-bold text-slate-800 border-b pb-1.5">
+                        Fotografía 0{idx + 1}: {item.title}
+                      </h4>
+                      <div>
+                        <label className={labelCls}>Título de la Fotografía</label>
+                        <input
+                          className={inputCls}
+                          value={item.title}
+                          onChange={e => {
+                            const val = e.target.value
+                            updateData(d => {
+                              const next = [...d.galeria]
+                              next[idx] = { ...next[idx], title: val }
+                              return { ...d, galeria: next }
+                            })
+                          }}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Categoría</label>
+                        <input
+                          className={inputCls}
+                          value={item.category}
+                          onChange={e => {
+                            const val = e.target.value
+                            updateData(d => {
+                              const next = [...d.galeria]
+                              next[idx] = { ...next[idx], category: val }
+                              return { ...d, galeria: next }
+                            })
+                          }}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Descripción / Pie de Foto</label>
+                        <textarea
+                          rows={2}
+                          className={inputCls}
+                          value={item.desc}
+                          onChange={e => {
+                            const val = e.target.value
+                            updateData(d => {
+                              const next = [...d.galeria]
+                              next[idx] = { ...next[idx], desc: val }
+                              return { ...d, galeria: next }
+                            })
+                          }}
+                        />
+                      </div>
+                      <ImageField
+                        label={`Imagen 0${idx + 1}`}
+                        value={item.img}
+                        onChange={val =>
+                          updateData(d => {
+                            const next = [...d.galeria]
+                            next[idx] = { ...next[idx], img: val }
+                            return { ...d, galeria: next }
+                          })
+                        }
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* SECTION 10: MENSAJES WEB */}
               {activeSection === 'mensajes' && (
                 <div className="space-y-3">
                   <div className="bg-white p-3.5 rounded-lg border border-slate-200">

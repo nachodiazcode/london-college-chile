@@ -85,6 +85,7 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
                     <li><a href="<?php echo esc_url( lc_page_url( 'corporacion' ) ); ?>" class="hover:text-white transition-colors">Corporación &amp; Rectoría</a></li>
                     <li><a href="<?php echo esc_url( lc_page_url( 'admision' ) ); ?>" class="hover:text-white transition-colors">Admisión <?php echo esc_html( $admission_year ); ?> &amp; Niveles</a></li>
                     <li><a href="<?php echo esc_url( lc_page_url( 'sellos' ) ); ?>" class="hover:text-white transition-colors">Sellos Educativos (PEI)</a></li>
+                    <li><a href="<?php echo esc_url( lc_page_url( 'galeria' ) ); ?>" class="hover:text-white transition-colors">Galería de Imágenes</a></li>
                     <li><a href="<?php echo esc_url( lc_page_url( 'comunidad' ) ); ?>" class="hover:text-white transition-colors">Comunidad &amp; Portales</a></li>
                     <li><a href="<?php echo esc_url( lc_page_url( 'contacto' ) ); ?>" class="hover:text-white transition-colors">Contacto &amp; Sedes</a></li>
                 </ul>

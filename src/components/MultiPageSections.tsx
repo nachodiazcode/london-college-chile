@@ -130,6 +130,14 @@ export function HomeInstitutionalHub() {
       accent: 'from-[#1B3A6B] to-[#2a5490]',
     },
     {
+      route: 'galeria',
+      title: 'Galería de Imágenes',
+      tag: 'Fotos & Comentarios',
+      desc: 'Miniaturas con bordes redondeados, actividades escolares, talleres TP y opción de comentar cada descripción.',
+      icon: Sparkles,
+      accent: 'from-[#D4A843] to-[#C41E24]',
+    },
+    {
       route: 'contacto',
       title: 'Contacto & Sedes',
       tag: 'Atención Apoderados',
@@ -150,11 +158,11 @@ export function HomeInstitutionalHub() {
             Explora Cada Área de Nuestro Colegio
           </h2>
           <p className={`mt-3 text-sm sm:text-base max-w-2xl mx-auto font-light ${text2}`}>
-            Navega por nuestras páginas dedicadas para conocer en detalle el proyecto educativo, proceso de admisión, portales de la comunidad y canales de atención.
+            Navega por nuestras páginas dedicadas para conocer en detalle el proyecto educativo, proceso de admisión, galería visual, portales de la comunidad y canales de atención.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {pages.map(p => {
             const Icon = p.icon
             return (

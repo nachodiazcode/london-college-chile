@@ -10,6 +10,7 @@ export type AppRoute =
   | 'admision'
   | 'sellos'
   | 'comunidad'
+  | 'galeria'
   | 'contacto'
   | 'wireframe'
   | 'guidelines'
@@ -54,6 +55,9 @@ function detectRoute(): AppRoute {
   }
   if (path.startsWith('/comunidad') || path.startsWith('/accesos') || hash.includes('comunidad') || hash.includes('accesos')) {
     return 'comunidad'
+  }
+  if (path.startsWith('/galeria') || hash.includes('galeria')) {
+    return 'galeria'
   }
   if (path.startsWith('/contacto') || hash.includes('contacto')) {
     return 'contacto'
@@ -146,6 +150,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         admision: '/admision',
         sellos: '/sellos',
         comunidad: '/comunidad',
+        galeria: '/galeria',
         contacto: '/contacto',
         tutorial: '/tutorial',
         guidelines: '/guidelines',
@@ -181,6 +186,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } else if (clean.includes('comunidad') || clean.includes('accesos')) {
       e.preventDefault()
       navigate('comunidad')
+    } else if (clean.includes('galeria')) {
+      e.preventDefault()
+      navigate('galeria')
     } else if (clean.includes('contacto')) {
       e.preventDefault()
       navigate('contacto')
