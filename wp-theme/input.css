@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@source "./**/*.php";
+@source "./assets/js/**/*.js";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cinzel', Georgia, Cambria, 'Times New Roman', serif;
+  --font-display: 'Cinzel', Georgia, serif;
+  
+  --color-primary-red: #C41E24;
+  --color-primary-crimson: #961217;
+  --color-primary-blue: #1B3A6B;
+  --color-primary-navy: #0D2240;
+  --color-deep-navy: #0A192F;
+  --color-accent-gold: #D4A843;
+  --color-accent-gold-light: #F3E5AB;
+  --color-bg-light: #F8FAFC;
+  --color-bg-dark: #09131F;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-prestige {
+  font-family: var(--font-serif);
+  letter-spacing: 0.03em;
+}
+
+/* Glassmorphism & Visual Glow utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.dark .glass-panel {
+  background: rgba(13, 27, 42, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #ECC94B 0%, #D4A843 50%, #B7791F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.regal-border-glow {
+  box-shadow: 0 0 25px -5px rgba(212, 168, 67, 0.25);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B3A6B;
+  border-radius: 4px;
+}
+
+/* Scroll Reveal Animations */
+.reveal-group {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-group.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Carousel keyframes */
+@keyframes kenburns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+.animate-kenburns {
+  animation: kenburns 8s ease-out forwards;
+}
+
+/* Custom focus styles */
+*:focus-visible {
+  outline: 2px solid #C41E24;
+  outline-offset: 2px;
+}

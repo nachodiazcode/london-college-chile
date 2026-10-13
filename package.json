@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "wp:serve": "/opt/homebrew/bin/php -d display_errors=0 -S localhost:8088 -t wordpress"
   },
   "dependencies": {
     "react": "^19.2.8",

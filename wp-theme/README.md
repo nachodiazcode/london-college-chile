@@ -1,0 +1,28 @@
+# Tema de WordPress — London College (Centro Educacional)
+
+Este directorio contiene la conversión completa de la plantilla React de **London College** a un tema clásico de **WordPress** **100% personalizable** desde el panel de administración.
+
+## 100% Personalizable desde WordPress (`Apariencia > Personalizar`)
+
+Al entrar a **Apariencia > Personalizar > 🏛️ London College (Editar Plantilla)** encontrarás **8 secciones organizadas** para editar absolutamente todo el contenido sin tocar código:
+
+1. **1. Identidad, Contacto y Footer**: Nombre y subtítulo del colegio, año de admisión, teléfono, WhatsApp, correo, direcciones de sedes, horarios, redes sociales (Instagram/Facebook), descripción del pie de página, insignia RBD y URL del mapa de Google Maps.
+2. **2. Hero & Carrusel Principal**: Textos del badge superior, botones de acción y los **3 slides completos** (Título, Subtítulo e Imagen de fondo desde la Biblioteca de Medios).
+3. **3. Barra de Estadísticas (Métricas)**: Los 4 indicadores numéricos y sus etiquetas (`550+ Alumnos`, `3 Especialidades TP`, `75+ Profesionales`, `2 Sedes en La Florida`).
+4. **4. Oferta Formativa (Niveles)**: Subtítulo, título general y cada una de las **3 tarjetas** (`Enseñanza Básica`, `Enseñanza Media`, `Formación de Adultos`) con su título, etiqueta superior, descripción, selector de color, fotografía, 3 viñetas y botón.
+5. **5. Palabras de Rectoría**: Fotografía del rector, cita destacada flotante, saludo, párrafos del mensaje, nombre, cargo y botón.
+6. **6. Sellos Educativos**: Títulos y descripciones de los 4 pilares formativos.
+7. **7. Accesos Frecuentes**: Títulos, subtítulos y enlaces URL de los 4 portales (`UTP`, `Estudiantes`, `Convivencia`, `Apoderados`).
+8. **8. Admisión (CTA) y Sección Contacto**: Etiqueta, título, subtítulo, los **3 pasos de postulación** (`Paso 01`, `Paso 02`, `Paso 03`), botones y encabezados de la sección de contacto.
+
+## Bandeja de Entrada de Consultas (`📩 Mensajes Web`)
+
+Cada vez que un apoderado o estudiante envía el formulario de contacto:
+- Se envía un correo electrónico mediante `wp_mail()`.
+- **Además, queda guardado automáticamente en el menú lateral de WordPress (`📩 Mensajes Web`)** para que nunca se pierda ninguna consulta de admisión.
+
+## Cómo instalar en WordPress
+
+1. En el panel de administración de WordPress, ve a **Apariencia > Temas > Añadir nuevo > Subir tema**.
+2. Selecciona el archivo `london-college-theme.zip`.
+3. Haz clic en **Instalar ahora** y luego en **Activar**.
