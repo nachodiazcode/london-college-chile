@@ -1,0 +1,468 @@
+import { useState, useEffect, createContext, useContext } from 'react'
+
+export interface SlideConfig {
+  img: string
+  title: string
+  subtitle: string
+}
+
+export interface StatConfig {
+  n: string
+  label: string
+}
+
+export interface NivelConfig {
+  title: string
+  tag: string
+  desc: string
+  color: string
+  img: string
+  features: [string, string, string]
+  btnText: string
+  btnUrl: string
+}
+
+export interface SelloConfig {
+  title: string
+  text: string
+}
+
+export interface QuickAccessConfig {
+  label: string
+  subtitle: string
+  url: string
+  color: string
+}
+
+export interface CTAStepConfig {
+  title: string
+  desc: string
+}
+
+export interface ContactSubmission {
+  id: string
+  date: string
+  nombre: string
+  apellido: string
+  email: string
+  telefono: string
+  asunto: string
+  mensaje: string
+}
+
+export interface CustomizerData {
+  // 1. Identidad, Contacto y Footer
+  collegeName: string
+  collegeSub: string
+  admissionYear: string
+  phone: string
+  phoneLink: string
+  whatsapp: string
+  email: string
+  locationShort: string
+  addressMain: string
+  addressMed: string
+  schedule: string
+  scheduleShort: string
+  instagram: string
+  facebook: string
+  footerDesc: string
+  footerRbd: string
+  mapUrl: string
+
+  // 2. Hero & Carrusel Principal
+  heroBadge1: string
+  heroBadge2: string
+  heroBtn1Text: string
+  heroBtn1Url: string
+  heroBtn2Text: string
+  heroBtn2Url: string
+  slides: [SlideConfig, SlideConfig, SlideConfig]
+
+  // 3. Barra de Estadísticas
+  stats: [StatConfig, StatConfig, StatConfig, StatConfig]
+
+  // 4. Oferta Formativa (Niveles)
+  nivelesKicker: string
+  nivelesHeading: string
+  niveles: [NivelConfig, NivelConfig, NivelConfig]
+
+  // 5. Palabras de Rectoría
+  dirKicker: string
+  dirHeading: string
+  dirImg: string
+  dirQuote: string
+  dirP1: string
+  dirP2: string
+  dirP3: string
+  rectorName: string
+  rectorRole: string
+  dirBtnText: string
+  dirBtnUrl: string
+
+  // 6. Sellos Educativos
+  sellosKicker: string
+  sellosHeading: string
+  sellos: [SelloConfig, SelloConfig, SelloConfig, SelloConfig]
+
+  // 7. Accesos Frecuentes
+  accesosKicker: string
+  accesosHeading: string
+  quickAccess: [QuickAccessConfig, QuickAccessConfig, QuickAccessConfig, QuickAccessConfig]
+
+  // 8. Admisión (CTA) y Contacto
+  ctaBadge: string
+  ctaHeading: string
+  ctaSubheading: string
+  ctaSteps: [CTAStepConfig, CTAStepConfig, CTAStepConfig]
+  ctaBtn1Text: string
+  ctaBtn2Text: string
+  contactKicker: string
+  contactHeading: string
+  contactSubheading: string
+}
+
+export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
+  collegeName: 'London College',
+  collegeSub: 'Centro Educacional',
+  admissionYear: '2027',
+  phone: '+56 2 2282 3235',
+  phoneLink: '+56222823235',
+  whatsapp: '56222823235',
+  email: 'contacto@londoncollege.cl',
+  locationShort: 'La Florida, Santiago',
+  addressMain: 'Gral. Arriagada #752, La Florida',
+  addressMed: 'San José De La Estrella #603',
+  schedule: 'Lunes a Viernes: 08:00 a 17:30 hrs',
+  scheduleShort: 'Lun–Vie: 08:00–18:00',
+  instagram: 'https://www.instagram.com/londoncollege_oficial/',
+  facebook: '#',
+  footerDesc:
+    'Comunidad educativa laica y humanista, comprometida con el desarrollo integral y técnico de sus estudiantes desde 1990.',
+  footerRbd: '🏛️ RBD MINEDUC Oficial',
+  mapUrl:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3327.7!2d-70.58!3d-33.52!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zLTMzLjUyLC03MC41OA!5e0!3m2!1ses!2scl!4v1',
+
+  heroBadge1: '100% Gratuito',
+  heroBadge2: '· Reconocido MINEDUC',
+  heroBtn1Text: 'Postula a Admisión 2027',
+  heroBtn1Url: '#contacto',
+  heroBtn2Text: 'Explorar Niveles',
+  heroBtn2Url: '#niveles',
+  slides: [
+    {
+      img: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600&q=80',
+      title: 'Formando Personas\ncon Valores',
+      subtitle: 'Más de 30 años educando en La Florida con compromiso y excelencia.',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80',
+      title: 'Educación\nHumanista Laica',
+      subtitle: 'Contribuimos a la formación integral de estudiantes que optan libremente por la superación.',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1600&q=80',
+      title: 'Admisión\n2027 Abierta',
+      subtitle: 'Institución 100% gratuita. Básica, Media y Educación de Adultos.',
+    },
+  ],
+
+  stats: [
+    { n: '550+', label: 'Alumnos' },
+    { n: '3', label: 'Especialidades TP' },
+    { n: '75+', label: 'Profesionales' },
+    { n: '2', label: 'Sedes en La Florida' },
+  ],
+
+  nivelesKicker: 'Excelencia & Vocación',
+  nivelesHeading: 'Nuestra Oferta Formativa',
+  niveles: [
+    {
+      title: 'Enseñanza Básica',
+      tag: '1° a 8° Básico · 100% Gratuito',
+      desc: 'Formación inicial con metodologías participativas, en un ambiente seguro y acogedor para nuestros estudiantes.',
+      color: '#1B3A6B',
+      img: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80',
+      features: [
+        'Formación valórica y académica integral',
+        'Programa de Integración Escolar (PIE)',
+        'Talleres artísticos, deportivos y robótica',
+      ],
+      btnText: 'Consultar Postulación',
+      btnUrl: '#contacto',
+    },
+    {
+      title: 'Enseñanza Media',
+      tag: 'Técnico-Profesional · 3 Menciones',
+      desc: 'Desarrollo humanístico-científico y técnico profesional: Gastronomía, RRHH y Contabilidad.',
+      color: '#C41E24',
+      img: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&q=80',
+      features: [
+        'Gastronomía, RRHH y Contabilidad',
+        'Convenios de práctica y titulación técnica',
+        'Preparación PAES y vocacional continua',
+      ],
+      btnText: 'Consultar Postulación',
+      btnUrl: '#contacto',
+    },
+    {
+      title: 'Formación de Adultos',
+      tag: 'Jornada Vespertina Flexible',
+      desc: 'Oportunidades reales de superación y nivelación de estudios en horario vespertino.',
+      color: '#D4A843',
+      img: 'https://images.unsplash.com/photo-1513258496099-48168024aec0?w=600&q=80',
+      features: [
+        'Nivelación y culminación de estudios',
+        'Horarios diseñados para trabajadores',
+        'Acompañamiento docente cercano y humano',
+      ],
+      btnText: 'Consultar Postulación',
+      btnUrl: '#contacto',
+    },
+  ],
+
+  dirKicker: 'Liderazgo Educacional',
+  dirHeading: 'Palabras de Rectoría',
+  dirImg: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=700&q=80',
+  dirQuote: 'Formar personas íntegras con empatía, disciplina y superación continua.',
+  dirP1: 'Estimados padres, apoderados y estudiantes de nuestra querida comunidad:',
+  dirP2:
+    'Es un honor darles la más cálida bienvenida al Centro Educacional London College. Durante más de tres décadas, nuestra vocación ha sido brindar una educación pública de excelencia, formativa, inclusiva y con un profundo sentido de pertenencia.',
+  dirP3:
+    'Nuestra propuesta pedagógica no se limita a resultados académicos; cultivamos el talento, la empatía y la responsabilidad cívica para que nuestros graduados lideren positivamente sus vidas y el desarrollo del país.',
+  rectorName: 'Héctor Valenzuela B.',
+  rectorRole: 'Rector & Sostenedor Institucional',
+  dirBtnText: 'Conocer Ideario Valórico',
+  dirBtnUrl: '#sellos',
+
+  sellosKicker: 'Ideario & Pilares Formativos',
+  sellosHeading: 'Nuestros Sellos Educativos',
+  sellos: [
+    {
+      title: 'Acogedora y Familiar',
+      text: 'Comunidad que fomenta el sentimiento de pertenencia, donde todos son bienvenidos.',
+    },
+    {
+      title: 'Calidad Académica',
+      text: 'Sólida formación con desarrollo de habilidades sociales, afectivas e intelectuales.',
+    },
+    {
+      title: 'Compromiso',
+      text: 'Seguimiento y apoyo continuo en toda la trayectoria escolar de cada estudiante.',
+    },
+    {
+      title: 'Comunidad Participativa',
+      text: 'Protagonismo a través de cultura, arte, deporte, talentos y concursos.',
+    },
+  ],
+
+  accesosKicker: 'Plataformas Institucionales',
+  accesosHeading: 'Accesos Frecuentes',
+  quickAccess: [
+    { label: 'UTP', subtitle: 'Planificación & Currículum', url: '#contacto', color: 'from-[#1B3A6B] to-[#2a5490]' },
+    { label: 'Estudiantes', subtitle: 'Aula Virtual & Calificaciones', url: '#contacto', color: 'from-[#C41E24] to-[#e03038]' },
+    { label: 'Convivencia', subtitle: 'Orientación & Mediación Escolar', url: '#contacto', color: 'from-[#1B3A6B] to-[#2a5490]' },
+    { label: 'Apoderados', subtitle: 'Circulares & Reuniones', url: '#contacto', color: 'from-[#C41E24] to-[#e03038]' },
+  ],
+
+  ctaBadge: '✨ Proceso de Admisión 2027 Abierto',
+  ctaHeading: 'Sé Parte de la Familia London College',
+  ctaSubheading:
+    'Educación 100% gratuita, valores sólidos y excelencia técnico-profesional en La Florida. Sigue estos 3 sencillos pasos:',
+  ctaSteps: [
+    {
+      title: 'Postulación SAE',
+      desc: 'Inscribe a tu hijo(a) mediante la plataforma oficial del MINEDUC seleccionando nuestras sedes.',
+    },
+    {
+      title: 'Recepción & Guía',
+      desc: 'Nuestro equipo te contactará para guiarte en los antecedentes y documentación requerida.',
+    },
+    {
+      title: 'Matrícula Gratuita',
+      desc: 'Formaliza la matrícula sin costo alguno e integra a tu familia a nuestro proyecto educativo.',
+    },
+  ],
+  ctaBtn1Text: 'Iniciar Consulta de Admisión',
+  ctaBtn2Text: 'Consultar por WhatsApp',
+  contactKicker: 'Atención a la Comunidad',
+  contactHeading: 'Canales de Contacto & Admisión',
+  contactSubheading:
+    'Estamos a tu disposición para orientarte sobre vacantes, requisitos y visitas guiadas a nuestras sedes.',
+}
+
+const DEFAULT_MESSAGES: ContactSubmission[] = [
+  {
+    id: 'msg-1',
+    date: '12 Oct 2026, 10:15',
+    nombre: 'María José',
+    apellido: 'Soto',
+    email: 'mjsoto@gmail.com',
+    telefono: '+56 9 8765 4321',
+    asunto: 'Admisión 2027',
+    mensaje: 'Hola, quisiera consultar por vacantes para 1° Medio Técnico Profesional en Gastronomía.',
+  },
+  {
+    id: 'msg-2',
+    date: '12 Oct 2026, 14:40',
+    nombre: 'Carlos',
+    apellido: 'Riquelme',
+    email: 'criquelme@outlook.cl',
+    telefono: '+56 9 5432 1098',
+    asunto: 'Agendar visita',
+    mensaje: 'Estimados, nos gustaría agendar una visita guiada a la Sede Básica en Gral. Arriagada #752.',
+  },
+]
+
+const STORAGE_KEY = 'lc_wp_customizer_data_v1'
+const MESSAGES_KEY = 'lc_wp_messages_v1'
+
+interface CustomizerContextState {
+  data: CustomizerData
+  updateData: (updater: (prev: CustomizerData) => CustomizerData) => void
+  resetData: () => void
+  saveToStorage: () => void
+  hasUnsavedChanges: boolean
+  isCustomizerOpen: boolean
+  setIsCustomizerOpen: (open: boolean) => void
+  activeSection: string | null
+  setActiveSection: (sec: string | null) => void
+  messages: ContactSubmission[]
+  addMessage: (msg: Omit<ContactSubmission, 'id' | 'date'>) => void
+}
+
+const CustomizerContext = createContext<CustomizerContextState | null>(null)
+
+export function CustomizerProvider({ children }: { children: React.ReactNode }) {
+  const [data, setData] = useState<CustomizerData>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved) {
+        return { ...DEFAULT_CUSTOMIZER_DATA, ...JSON.parse(saved) }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return DEFAULT_CUSTOMIZER_DATA
+  })
+
+  const [messages, setMessages] = useState<ContactSubmission[]>(() => {
+    try {
+      const saved = localStorage.getItem(MESSAGES_KEY)
+      if (saved) return JSON.parse(saved)
+    } catch {
+      // ignore
+    }
+    return DEFAULT_MESSAGES
+  })
+
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)
+  const [isCustomizerOpen, setIsCustomizerOpen] = useState(() => {
+    if (typeof window === 'undefined') return false
+    const p = window.location.pathname.toLowerCase()
+    const s = window.location.search.toLowerCase()
+    const h = window.location.hash.toLowerCase()
+    return (
+      p.startsWith('/personalizar') ||
+      p.startsWith('/wp-admin') ||
+      s.includes('customize') ||
+      s.includes('personalizar') ||
+      h.includes('personalizar')
+    )
+  })
+  const [activeSection, setActiveSection] = useState<string | null>(null)
+
+  const updateData = (updater: (prev: CustomizerData) => CustomizerData) => {
+    setData(prev => {
+      const next = updater(prev)
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+      } catch {
+        // ignore
+      }
+      return next
+    })
+    setHasUnsavedChanges(true)
+  }
+
+  const saveToStorage = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+      setHasUnsavedChanges(false)
+    } catch {
+      // ignore
+    }
+  }
+
+  const resetData = () => {
+    setData(DEFAULT_CUSTOMIZER_DATA)
+    try {
+      localStorage.removeItem(STORAGE_KEY)
+    } catch {
+      // ignore
+    }
+    setHasUnsavedChanges(false)
+  }
+
+  const addMessage = (msg: Omit<ContactSubmission, 'id' | 'date'>) => {
+    const newEntry: ContactSubmission = {
+      ...msg,
+      id: 'msg-' + Date.now(),
+      date: new Date().toLocaleDateString('es-CL', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    }
+    setMessages(prev => {
+      const next = [newEntry, ...prev]
+      try {
+        localStorage.setItem(MESSAGES_KEY, JSON.stringify(next))
+      } catch {
+        // ignore
+      }
+      return next
+    })
+  }
+
+  // Listen to customizer URL triggers
+  useEffect(() => {
+    const checkUrl = () => {
+      const p = window.location.pathname.toLowerCase()
+      const s = window.location.search.toLowerCase()
+      if (p.startsWith('/personalizar') || p.startsWith('/wp-admin') || s.includes('customize')) {
+        setIsCustomizerOpen(true)
+      }
+    }
+    window.addEventListener('popstate', checkUrl)
+    return () => window.removeEventListener('popstate', checkUrl)
+  }, [])
+
+  return (
+    <CustomizerContext.Provider
+      value={{
+        data,
+        updateData,
+        resetData,
+        saveToStorage,
+        hasUnsavedChanges,
+        isCustomizerOpen,
+        setIsCustomizerOpen,
+        activeSection,
+        setActiveSection,
+        messages,
+        addMessage,
+      }}
+    >
+      {children}
+    </CustomizerContext.Provider>
+  )
+}
+
+export function useCustomizer() {
+  const ctx = useContext(CustomizerContext)
+  if (!ctx) throw new Error('useCustomizer must be used within CustomizerProvider')
+  return ctx
+}

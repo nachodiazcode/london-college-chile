@@ -1,18 +1,40 @@
 import { useState } from 'react'
 import { Send, Phone, Mail, MapPin, CheckCircle, Clock } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
+import { useCustomizer } from '../hooks/useCustomizer'
 import { WhatsAppIcon } from './SocialIcons'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import SectionAnnotation from './SectionAnnotation'
 
 export default function ContactSection() {
   const { dark, bg, bgCard, text1, text2, border } = useTheme()
+  const { data, addMessage } = useCustomizer()
   const [submitted, setSubmitted] = useState(false)
+  const [nombre, setNombre] = useState('')
+  const [apellido, setApellido] = useState('')
+  const [emailInput, setEmailInput] = useState('')
+  const [telefono, setTelefono] = useState('')
+  const [asunto, setAsunto] = useState('')
+  const [mensaje, setMensaje] = useState('')
   const ref = useScrollReveal()
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    addMessage({
+      nombre,
+      apellido,
+      email: emailInput,
+      telefono,
+      asunto,
+      mensaje,
+    })
     setSubmitted(true)
+    setNombre('')
+    setApellido('')
+    setEmailInput('')
+    setTelefono('')
+    setAsunto('')
+    setMensaje('')
     setTimeout(() => setSubmitted(false), 4000)
   }
 
@@ -33,14 +55,14 @@ export default function ContactSection() {
 
         <div className="text-center mb-16">
           <p className="text-xs sm:text-sm font-bold text-[#C41E24] tracking-[0.25em] uppercase mb-3 contact-badge">
-            Atención a la Comunidad
+            {data.contactKicker}
           </p>
           <h2 className={`font-serif-prestige text-3xl sm:text-4xl md:text-5xl font-extrabold ${text1}`}>
-            Canales de Contacto & Admisión
+            {data.contactHeading}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#C41E24] via-amber-400 to-[#1B3A6B] mx-auto mt-4 rounded-full" />
           <p className={`mt-4 ${text2} max-w-xl mx-auto text-sm sm:text-base font-light`}>
-            Estamos a tu disposición para orientarte sobre vacantes, requisitos y visitas guiadas a nuestras sedes.
+            {data.contactSubheading}
           </p>
         </div>
 
@@ -55,7 +77,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <h4 className={`font-serif-prestige font-bold text-sm ${text1}`}>Central Telefónica</h4>
-                  <a href="tel:+56222823235" className={`text-sm ${text2} hover:text-[#C41E24] transition-colors font-medium`}>+56 2 2282 3235</a>
+                  <a href={`tel:${data.phoneLink}`} className={`text-sm ${text2} hover:text-[#C41E24] transition-colors font-medium`}>{data.phone}</a>
                   <p className="text-[11px] text-slate-400 mt-0.5">Línea directa secretaría académica</p>
                 </div>
               </div>
@@ -66,7 +88,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <h4 className={`font-serif-prestige font-bold text-sm ${text1}`}>Correo Electrónico</h4>
-                  <a href="mailto:contacto@londoncollege.cl" className={`text-sm ${text2} hover:text-[#C41E24] transition-colors font-medium`}>contacto@londoncollege.cl</a>
+                  <a href={`mailto:${data.email}`} className={`text-sm ${text2} hover:text-[#C41E24] transition-colors font-medium`}>{data.email}</a>
                   <p className="text-[11px] text-slate-400 mt-0.5">Respuestas en menos de 24h hábiles</p>
                 </div>
               </div>
@@ -77,7 +99,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <h4 className={`font-serif-prestige font-bold text-sm ${text1}`}>Horario de Atención</h4>
-                  <p className={`text-sm ${text2} font-medium`}>Lunes a Viernes: 08:00 a 17:30 hrs</p>
+                  <p className={`text-sm ${text2} font-medium`}>{data.schedule}</p>
                   <p className="text-[11px] text-slate-400 mt-0.5">Atención continuada presencial y remota</p>
                 </div>
               </div>
@@ -88,7 +110,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <h4 className={`font-serif-prestige font-bold text-sm ${text1}`}>Dirección Sede Central</h4>
-                  <p className={`text-sm ${text2} font-medium`}>Gral. Arriagada #752, La Florida</p>
+                  <p className={`text-sm ${text2} font-medium`}>{data.addressMain}</p>
                   <p className="text-[11px] text-slate-400 mt-0.5">Región Metropolitana, Santiago de Chile</p>
                 </div>
               </div>
@@ -96,7 +118,7 @@ export default function ContactSection() {
 
             {/* WhatsApp CTA */}
             <a
-              href="https://wa.me/56222823235"
+              href={`https://wa.me/${data.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-4 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-3xl p-5 sm:p-6 transition-all group whatsapp-btn shadow-lg shadow-green-900/10 hover:shadow-xl hover:scale-[1.02]"
@@ -116,7 +138,7 @@ export default function ContactSection() {
             {/* Map */}
             <div className={`rounded-3xl overflow-hidden border ${border} h-52 map-box shadow-sm`}>
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3327.7!2d-70.58!3d-33.52!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zLTMzLjUyLC03MC41OA!5e0!3m2!1ses!2scl!4v1"
+                src={data.mapUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -135,46 +157,46 @@ export default function ContactSection() {
                 <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-4">
                   <CheckCircle className="w-8 h-8 text-green-600" />
                 </div>
-                <h3 className={`text-xl font-bold mb-2 ${text1}`}>¡Mensaje Enviado!</h3>
-                <p className={`${text2}`}>Te contactaremos pronto. Gracias por tu interés.</p>
+                <h3 className={`text-xl font-bold mb-2 ${text1}`}>¡Mensaje Enviado y Guardado en WP!</h3>
+                <p className={`${text2}`}>Tu mensaje fue registrado en la bandeja <strong>📩 Mensajes Web</strong> del panel WordPress.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Nombre</label>
-                    <input type="text" placeholder="Tu nombre" className={inputClass} required />
+                    <input type="text" value={nombre} onChange={e => setNombre(e.target.value)} placeholder="Tu nombre" className={inputClass} required />
                   </div>
                   <div>
                     <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Apellido</label>
-                    <input type="text" placeholder="Tu apellido" className={inputClass} required />
+                    <input type="text" value={apellido} onChange={e => setApellido(e.target.value)} placeholder="Tu apellido" className={inputClass} required />
                   </div>
                 </div>
                 <div>
                   <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Email</label>
-                  <input type="email" placeholder="tu@email.com" className={inputClass} required />
+                  <input type="email" value={emailInput} onChange={e => setEmailInput(e.target.value)} placeholder="tu@email.com" className={inputClass} required />
                 </div>
                 <div>
                   <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Teléfono</label>
-                  <input type="tel" placeholder="+56 9 1234 5678" className={inputClass} />
+                  <input type="tel" value={telefono} onChange={e => setTelefono(e.target.value)} placeholder="+56 9 1234 5678" className={inputClass} />
                 </div>
                 <div>
                   <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Asunto</label>
-                  <select className={inputClass} required>
+                  <select value={asunto} onChange={e => setAsunto(e.target.value)} className={inputClass} required>
                     <option value="">Selecciona un asunto</option>
-                    <option value="admision">Admisión 2027</option>
-                    <option value="informacion">Información general</option>
-                    <option value="visita">Agendar visita</option>
-                    <option value="otro">Otro</option>
+                    <option value={`Admisión ${data.admissionYear}`}>Admisión {data.admissionYear}</option>
+                    <option value="Información general">Información general</option>
+                    <option value="Agendar visita">Agendar visita</option>
+                    <option value="Otro">Otro</option>
                   </select>
                 </div>
                 <div>
                   <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Mensaje</label>
-                  <textarea rows={4} placeholder="Escribe tu mensaje aquí..." className={`${inputClass} resize-none`} required />
+                  <textarea rows={4} value={mensaje} onChange={e => setMensaje(e.target.value)} placeholder="Escribe tu mensaje aquí..." className={`${inputClass} resize-none`} required />
                 </div>
                 <button
                   type="submit"
-                  className="w-full bg-[#C41E24] hover:bg-[#a81920] text-white px-6 py-3.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-md submit-btn"
+                  className="w-full bg-[#C41E24] hover:bg-[#a81920] text-white px-6 py-3.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-md submit-btn cursor-pointer"
                 >
                   Enviar Mensaje <Send className="w-4 h-4" />
                 </button>

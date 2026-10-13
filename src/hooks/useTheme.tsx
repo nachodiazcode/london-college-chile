@@ -4,13 +4,23 @@ import { useState, useEffect, createContext, useContext } from 'react'
 /*  Theme Types                                                        */
 /* ------------------------------------------------------------------ */
 
-export type AppRoute = 'home' | 'wireframe' | 'guidelines'
+export type AppRoute = 'home' | 'wireframe' | 'guidelines' | 'tutorial'
 
 function detectRoute(): AppRoute {
   if (typeof window === 'undefined') return 'home'
   const path = window.location.pathname.toLowerCase()
   const search = window.location.search.toLowerCase()
   const hash = window.location.hash.toLowerCase()
+  if (
+    path.startsWith('/tutorial') ||
+    path.startsWith('/manual') ||
+    search.includes('tutorial') ||
+    search.includes('manual') ||
+    hash.includes('tutorial') ||
+    hash.includes('manual')
+  ) {
+    return 'tutorial'
+  }
   if (
     path.startsWith('/guidelines') ||
     path.startsWith('/guidlines') ||
@@ -106,7 +116,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setCurrentRoute(route)
     if (typeof window !== 'undefined') {
       let targetPath = '/'
-      if (route === 'guidelines') {
+      if (route === 'tutorial') {
+        targetPath = '/tutorial'
+      } else if (route === 'guidelines') {
         targetPath = '/guidelines'
       } else if (route === 'wireframe') {
         targetPath = '/wireframe'

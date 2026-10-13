@@ -1,20 +1,22 @@
 import { useState, useEffect } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
-import { SLIDES } from '../data/content'
 import { useTheme } from '../hooks/useTheme'
+import { useCustomizer } from '../hooks/useCustomizer'
 import SectionAnnotation from './SectionAnnotation'
 
 export default function HeroCarousel() {
   const { logoShieldSrc } = useTheme()
+  const { data } = useCustomizer()
+  const slides = data.slides
   const [slide, setSlide] = useState(0)
 
   useEffect(() => {
-    const id = setInterval(() => setSlide(s => (s + 1) % SLIDES.length), 5000)
+    const id = setInterval(() => setSlide(s => (s + 1) % slides.length), 5000)
     return () => clearInterval(id)
-  }, [])
+  }, [slides.length])
 
-  const prev = () => setSlide(s => (s - 1 + SLIDES.length) % SLIDES.length)
-  const next = () => setSlide(s => (s + 1) % SLIDES.length)
+  const prev = () => setSlide(s => (s - 1 + slides.length) % slides.length)
+  const next = () => setSlide(s => (s + 1) % slides.length)
 
   return (
     <section id="inicio" className="relative">
@@ -28,7 +30,7 @@ export default function HeroCarousel() {
 
       <div className="relative min-h-[580px] sm:min-h-[560px] md:h-[620px] lg:h-[640px] overflow-hidden">
         {/* Slides */}
-        {SLIDES.map((s, i) => (
+        {slides.map((s, i) => (
           <div key={i} className={`absolute inset-0 transition-opacity duration-700 ${i === slide ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
             <img
               src={s.img}
@@ -48,34 +50,34 @@ export default function HeroCarousel() {
               <img src={logoShieldSrc} alt="" className="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0 drop-shadow-sm" />
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
               <span className="text-[11px] sm:text-xs font-semibold text-white tracking-wide truncate">
-                100% Gratuito <span className="text-amber-300 font-normal">· Reconocido MINEDUC</span>
+                {data.heroBadge1} <span className="text-amber-300 font-normal">{data.heroBadge2}</span>
               </span>
             </div>
 
             {/* Title */}
-            <h1 className="hero-title font-serif-prestige text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-[1.15] sm:leading-[1.1] mb-4 sm:mb-5 drop-shadow-md">
-              {SLIDES[slide].title}
+            <h1 className="hero-title font-serif-prestige text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-[1.15] sm:leading-[1.1] mb-4 sm:mb-5 drop-shadow-md whitespace-pre-line">
+              {slides[slide]?.title}
             </h1>
 
             {/* Subtitle */}
             <p className="hero-subtitle text-sm sm:text-base md:text-lg text-slate-200 leading-relaxed mb-6 sm:mb-8 max-w-xl font-light">
-              {SLIDES[slide].subtitle}
+              {slides[slide]?.subtitle}
             </p>
 
             {/* Action buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
               <a
-                href="#contacto"
+                href={data.heroBtn1Url}
                 className="hero-cta group bg-gradient-to-r from-[#C41E24] via-[#b8181e] to-[#961217] hover:from-[#d62830] hover:to-[#a9171d] text-white px-6 sm:px-7 py-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-red-900/40 hover:shadow-xl hover:scale-[1.02] text-center"
               >
-                <span>Postula a Admisión 2027</span>
+                <span>{data.heroBtn1Text}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
               <a
-                href="#niveles"
+                href={data.heroBtn2Url}
                 className="hero-cta-sec bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 hover:border-white/40 text-white px-6 py-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all hover:scale-[1.02] text-center justify-center"
               >
-                Explorar Niveles
+                {data.heroBtn2Text}
               </a>
             </div>
           </div>
@@ -91,7 +93,7 @@ export default function HeroCarousel() {
 
         {/* Dots & Progress */}
         <div className="absolute bottom-10 sm:bottom-8 md:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
-          {SLIDES.map((_, i) => (
+          {slides.map((_, i) => (
             <button
               key={i}
               onClick={() => setSlide(i)}

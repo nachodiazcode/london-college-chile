@@ -1,4 +1,5 @@
 import { ThemeProvider, useTheme } from './hooks/useTheme'
+import { CustomizerProvider, useCustomizer } from './hooks/useCustomizer'
 import WireframePresenterBar from './components/WireframePresenterBar'
 import DefenseGuideModal from './components/DefenseGuideModal'
 import TopBar from './components/TopBar'
@@ -15,18 +16,28 @@ import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import GridOverlay from './components/GridOverlay'
 import GuidelinesPage from './components/GuidelinesPage'
+import WordPressTutorialPage from './components/WordPressTutorialPage'
+import WPCustomizerSidebar from './components/WPCustomizerSidebar'
 
 function AppContent() {
   const { highContrast, bg, wireframe, currentRoute } = useTheme()
+  const { isCustomizerOpen } = useCustomizer()
+
+  if (currentRoute === 'tutorial') {
+    return <WordPressTutorialPage />
+  }
 
   if (currentRoute === 'guidelines') {
     return <GuidelinesPage />
   }
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${bg} ${
-      wireframe ? 'wireframe-mode' : highContrast ? 'grayscale contrast-125' : ''
-    }`}>
+    <div
+      className={`min-h-screen transition-all duration-300 ${bg} ${
+        isCustomizerOpen ? 'lg:pl-[360px]' : ''
+      } ${wireframe ? 'wireframe-mode' : highContrast ? 'grayscale contrast-125' : ''}`}
+    >
+      <WPCustomizerSidebar />
       <GridOverlay />
       <WireframePresenterBar />
       <TopBar />
@@ -49,7 +60,9 @@ function AppContent() {
 export default function App() {
   return (
     <ThemeProvider>
-      <AppContent />
+      <CustomizerProvider>
+        <AppContent />
+      </CustomizerProvider>
     </ThemeProvider>
   )
 }

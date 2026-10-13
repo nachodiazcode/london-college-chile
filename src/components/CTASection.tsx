@@ -1,9 +1,11 @@
 import { ArrowRight } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
+import { useCustomizer } from '../hooks/useCustomizer'
 import SectionAnnotation from './SectionAnnotation'
 
 export default function CTASection() {
   const { logoShieldSrc } = useTheme()
+  const { data } = useCustomizer()
 
   return (
     <section className="relative py-20 md:py-28 overflow-hidden cta-section bg-gradient-to-r from-[#961217] via-[#C41E24] to-[#1B3A6B]">
@@ -21,40 +23,30 @@ export default function CTASection() {
         {/* Crest container */}
         <div className="flex justify-center mb-6">
           <div className="w-24 h-24 rounded-3xl bg-white/15 backdrop-blur-md border border-white/30 p-3.5 shadow-2xl flex items-center justify-center hover:scale-108 transition-all duration-300">
-            <img src={logoShieldSrc} alt="London College" className="w-full h-full object-contain drop-shadow-lg" />
+            <img src={logoShieldSrc} alt={data.collegeName} className="w-full h-full object-contain drop-shadow-lg" />
           </div>
         </div>
 
         <div className="inline-flex items-center gap-2 bg-black/20 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-xs font-semibold text-amber-200 mb-5">
-          <span>✨ Proceso de Admisión 2027 Abierto</span>
+          <span>{data.ctaBadge}</span>
         </div>
 
         <h2 className="font-serif-prestige text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight cta-heading drop-shadow-md">
-          Sé Parte de la Familia London College
+          {data.ctaHeading}
         </h2>
         <p className="text-base sm:text-lg text-white/90 mb-10 max-w-2xl mx-auto font-light leading-relaxed cta-subheading">
-          Educación 100% gratuita, valores sólidos y excelencia técnico-profesional en La Florida. Sigue estos 3 sencillos pasos:
+          {data.ctaSubheading}
         </p>
 
         {/* 3 Step Roadmap */}
         <div className="grid sm:grid-cols-3 gap-4 mb-10 text-left">
-          <div className="bg-black/20 backdrop-blur-sm border border-white/15 rounded-2xl p-5 hover:bg-black/30 transition-all">
-            <div className="text-amber-300 font-mono text-xs font-bold uppercase tracking-wider mb-1">Paso 01</div>
-            <div className="text-white font-bold text-base mb-1">Postulación SAE</div>
-            <p className="text-xs text-white/80 leading-relaxed">Inscribe a tu hijo(a) mediante la plataforma oficial del MINEDUC seleccionando nuestras sedes.</p>
-          </div>
-
-          <div className="bg-black/20 backdrop-blur-sm border border-white/15 rounded-2xl p-5 hover:bg-black/30 transition-all">
-            <div className="text-amber-300 font-mono text-xs font-bold uppercase tracking-wider mb-1">Paso 02</div>
-            <div className="text-white font-bold text-base mb-1">Recepción & Guía</div>
-            <p className="text-xs text-white/80 leading-relaxed">Nuestro equipo te contactará para guiarte en los antecedentes y documentación requerida.</p>
-          </div>
-
-          <div className="bg-black/20 backdrop-blur-sm border border-white/15 rounded-2xl p-5 hover:bg-black/30 transition-all">
-            <div className="text-amber-300 font-mono text-xs font-bold uppercase tracking-wider mb-1">Paso 03</div>
-            <div className="text-white font-bold text-base mb-1">Matrícula Gratuita</div>
-            <p className="text-xs text-white/80 leading-relaxed">Formaliza la matrícula sin costo alguno e integra a tu familia a nuestro proyecto educativo.</p>
-          </div>
+          {data.ctaSteps.map((st, idx) => (
+            <div key={idx} className="bg-black/20 backdrop-blur-sm border border-white/15 rounded-2xl p-5 hover:bg-black/30 transition-all">
+              <div className="text-amber-300 font-mono text-xs font-bold uppercase tracking-wider mb-1">Paso 0{idx + 1}</div>
+              <div className="text-white font-bold text-base mb-1">{st.title}</div>
+              <p className="text-xs text-white/80 leading-relaxed">{st.desc}</p>
+            </div>
+          ))}
         </div>
 
         {/* Buttons */}
@@ -63,16 +55,16 @@ export default function CTASection() {
             href="#contacto"
             className="cta-btn-primary w-full sm:w-auto bg-white text-[#961217] px-8 py-4 rounded-xl text-sm font-bold hover:bg-amber-50 transition-all shadow-xl hover:scale-105 flex items-center justify-center gap-2 group"
           >
-            <span>Iniciar Consulta de Admisión</span>
+            <span>{data.ctaBtn1Text}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
           <a
-            href="https://wa.me/56222823235"
+            href={`https://wa.me/${data.whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
             className="cta-btn-secondary w-full sm:w-auto bg-black/25 hover:bg-black/40 border-2 border-white/40 text-white px-8 py-4 rounded-xl text-sm font-bold transition-all hover:scale-105 flex items-center justify-center gap-2"
           >
-            <span>Consultar por WhatsApp</span>
+            <span>{data.ctaBtn2Text}</span>
           </a>
         </div>
       </div>

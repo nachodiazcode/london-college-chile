@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
+import { useCustomizer } from '../hooks/useCustomizer'
 import { NAV_LINKS } from '../data/content'
 
 export default function Navbar() {
   const { dark, text1, text2, wireframe, logoShieldSrc } = useTheme()
+  const { data } = useCustomizer()
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <nav className={`sticky top-0 z-50 backdrop-blur-lg border-b transition-colors duration-300 ${
+    <nav className={`sticky top-0 z-40 backdrop-blur-lg border-b transition-colors duration-300 ${
       wireframe
         ? 'bg-white/95 border-slate-300'
         : dark
@@ -21,7 +23,7 @@ export default function Navbar() {
           <div className="relative flex items-center justify-center shrink-0">
             <img
               src={logoShieldSrc}
-              alt="Insignia London College"
+              alt={`Insignia ${data.collegeName}`}
               className={`w-11 h-11 sm:w-12 sm:h-12 object-contain drop-shadow-md group-hover:scale-110 group-hover:brightness-110 transition-all duration-300 ${
                 wireframe ? 'grayscale contrast-125' : ''
               }`}
@@ -29,10 +31,10 @@ export default function Navbar() {
           </div>
           <div>
             <div className={`font-serif-prestige font-bold text-lg sm:text-xl tracking-wider leading-none ${wireframe ? 'text-slate-900' : text1}`}>
-              London College
+              {data.collegeName}
             </div>
             <div className={`text-[10px] font-semibold tracking-[0.2em] uppercase mt-1 ${wireframe ? 'text-slate-600 font-mono' : 'text-[#C41E24]'}`}>
-              Centro Educacional
+              {data.collegeSub}
             </div>
           </div>
         </a>
@@ -66,7 +68,7 @@ export default function Navbar() {
                 : 'bg-gradient-to-r from-[#C41E24] to-[#961217] hover:from-[#d62830] hover:to-[#a9171d] text-white'
             }`}
           >
-            <span>Admisión 2027</span>
+            <span>Admisión {data.admissionYear}</span>
           </a>
 
           {/* Hamburger */}
@@ -117,7 +119,7 @@ export default function Navbar() {
                 : 'bg-gradient-to-r from-[#C41E24] to-[#961217] text-white'
             }`}
           >
-            Postula a Admisión 2027
+            Postula a Admisión {data.admissionYear}
           </a>
         </div>
       </div>
