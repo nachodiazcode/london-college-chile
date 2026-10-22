@@ -3,6 +3,7 @@ import {
   X,
   ChevronRight,
   ChevronLeft,
+  ChevronUp,
   RotateCcw,
   Check,
   Sliders,
@@ -10,6 +11,7 @@ import {
   Inbox,
   BookOpen,
   Download,
+  Palette,
 } from 'lucide-react'
 import { useCustomizer, type CustomizerData } from '../hooks/useCustomizer'
 import { useTheme } from '../hooks/useTheme'
@@ -92,28 +94,86 @@ export default function WPCustomizerSidebar() {
     setTimeout(() => setPublishedToast(false), 2500)
   }
 
+  const [launcherOpen, setLauncherOpen] = useState(false)
   const inputCls =
     'w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded text-slate-800 focus:outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]'
   const labelCls = 'block text-[11px] font-semibold text-slate-700 mb-1'
+
+  const closeLauncher = () => setLauncherOpen(false)
 
   return (
     <>
       {/* Floating launcher when closed */}
       {!isCustomizerOpen && (
-        <div className="fixed bottom-6 left-6 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-2 print:hidden">
+        <div className="fixed bottom-6 left-6 z-50 print:hidden">
+          {launcherOpen && (
+            <>
+              <div className="fixed inset-0 z-40" onClick={closeLauncher} />
+              <div className="absolute bottom-full left-0 z-50 mb-3 w-[19.5rem] overflow-hidden rounded-2xl border border-white/10 bg-[#0D2240] shadow-2xl shadow-slate-950/40">
+                <div className="border-b border-white/10 px-4 py-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-300">Plantilla WordPress</p>
+                  <p className="mt-0.5 text-sm font-semibold text-white">Herramientas de edición</p>
+                </div>
+                <div className="flex flex-col gap-1 p-2">
+                  <button
+                    onClick={() => {
+                      closeLauncher()
+                      setIsCustomizerOpen(true)
+                    }}
+                    className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-white/10 cursor-pointer"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2271b1] to-[#0D2240] text-white shadow-inner">
+                      <Palette className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-bold text-white">Personalizar en vivo</span>
+                      <span className="block text-[11px] text-slate-300">Textos, fotos, colores y niveles</span>
+                    </span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      closeLauncher()
+                      navigate('tutorial')
+                    }}
+                    className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-white/10 cursor-pointer"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#D4A843] to-[#C41E24] text-white shadow-inner">
+                      <BookOpen className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-bold text-white">Tutorial paso a paso</span>
+                      <span className="block text-[11px] text-slate-300">Guía para editar en WordPress</span>
+                    </span>
+                  </button>
+                  <a
+                    href="/london-college-theme.zip"
+                    download
+                    onClick={closeLauncher}
+                    className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-white/10"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0F6E56] to-[#1B3A6B] text-white shadow-inner">
+                      <Download className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-bold text-white">Descargar tema</span>
+                      <span className="block text-[11px] text-slate-300">Archivo .zip listo para instalar</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </>
+          )}
           <button
-            onClick={() => setIsCustomizerOpen(true)}
-            className="bg-[#2271b1] hover:bg-[#135e96] text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/20 flex items-center gap-2.5 text-xs sm:text-sm font-bold transition-all hover:scale-105 cursor-pointer"
+            onClick={() => setLauncherOpen(open => !open)}
+            aria-expanded={launcherOpen}
+            aria-haspopup="menu"
+            className="relative z-50 flex items-center gap-2.5 rounded-2xl border border-amber-400/30 bg-[#0D2240] px-4 py-3 text-xs font-bold text-white shadow-2xl transition-all hover:scale-[1.03] hover:bg-[#1B3A6B] cursor-pointer sm:text-sm"
           >
-            <Sliders className="w-4 h-4 text-amber-300" />
-            <span>Personalizar Plantilla (WP)</span>
-          </button>
-          <button
-            onClick={() => navigate('tutorial')}
-            className="bg-[#0D2240] hover:bg-[#1B3A6B] text-amber-300 px-3.5 py-3 rounded-2xl shadow-xl border border-amber-400/30 flex items-center gap-2 text-xs font-bold transition-all hover:scale-105 cursor-pointer"
-          >
-            <BookOpen className="w-4 h-4" />
-            <span>Ver Tutorial Paso a Paso</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-400/15 text-amber-300">
+              <Sliders className="h-4 w-4" />
+            </span>
+            <span>Personalizar</span>
+            <ChevronUp className={`h-4 w-4 text-amber-300 transition-transform ${launcherOpen ? 'rotate-180' : ''}`} />
           </button>
         </div>
       )}
