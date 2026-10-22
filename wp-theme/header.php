@@ -17,7 +17,7 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
 <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Centro Educacional London College — Institución 100% gratuita en La Florida, Santiago. Enseñanza Básica, Media y Formación de Adultos con más de 30 años de experiencia.">
+    <meta name="description" content="Centro Educacional London College — Institución 100% gratuita en La Florida, Santiago. Enseñanza Pre Básica, Básica, Media y Formación de Adultos con más de 30 años de experiencia.">
     <meta name="theme-color" content="#0D2240">
     <link rel="icon" type="image/svg+xml" href="<?php echo esc_url( get_template_directory_uri() . '/assets/images/favicon.svg' ); ?>">
     <?php wp_head(); ?>
@@ -132,6 +132,7 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
                 array( 'label' => 'Corporación', 'href' => lc_page_url( 'corporacion' ), 'active' => is_page( 'corporacion' ) || is_page_template( 'page-corporacion.php' ) ),
                 array( 'label' => 'Admisión', 'href' => lc_page_url( 'admision' ), 'active' => is_page( 'admision' ) || is_page_template( 'page-admision.php' ) ),
                 array( 'label' => 'Sellos', 'href' => lc_page_url( 'sellos' ), 'active' => is_page( 'sellos' ) || is_page_template( 'page-sellos.php' ) ),
+                array( 'label' => 'PIE', 'href' => lc_page_url( 'pie' ), 'active' => is_page( 'pie' ) || is_page_template( 'page-pie.php' ) ),
                 array( 'label' => 'Galería', 'href' => lc_page_url( 'galeria' ), 'active' => is_page( 'galeria' ) || is_page_template( 'page-galeria.php' ) ),
                 array( 'label' => 'Comunidad', 'href' => lc_page_url( 'comunidad' ), 'active' => is_page( 'comunidad' ) || is_page_template( 'page-comunidad.php' ) ),
                 array( 'label' => 'Contacto', 'href' => lc_page_url( 'contacto' ), 'active' => is_page( 'contacto' ) || is_page_template( 'page-contacto.php' ) ),

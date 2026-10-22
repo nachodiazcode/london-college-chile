@@ -8,7 +8,7 @@ $subheading = lc_option( 'lc_galeria_subheading', 'Recorre los mejores momentos 
 
 $default_items = array(
     1 => array(
-        'title'       => 'Campus y Patio Central Sede Básica',
+        'title'       => 'Campus y Patio Central',
         'category'    => 'Infraestructura',
         'description' => 'Espacios amplios, seguros y áreas de recreación diseñadas para la sana convivencia de nuestros estudiantes de 1° a 8° Básico en La Florida.',
         'date'        => 'Marzo 2026',
@@ -18,7 +18,7 @@ $default_items = array(
     ),
     2 => array(
         'title'       => 'Taller Práctico de Gastronomía TP',
-        'category'    => 'Especialidades TP',
+        'category'    => 'Modalidades TP',
         'description' => 'Estudiantes de III y IV Medio desarrollando técnicas de alta cocina y pastelería en cocinas equipadas con estándar profesional.',
         'date'        => 'Abril 2026',
         'img'         => 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1000&q=80',
@@ -36,7 +36,7 @@ $default_items = array(
     ),
     4 => array(
         'title'       => 'Laboratorio de Contabilidad y Gestión RRHH',
-        'category'    => 'Especialidades TP',
+        'category'    => 'Modalidades TP',
         'description' => 'Práctica en software ERP, gestión tributaria y legislación laboral para una inserción laboral y continuidad de estudios exitosa.',
         'date'        => 'Junio 2026',
         'img'         => 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=1000&q=80',
@@ -58,7 +58,7 @@ $default_items = array(
         'description' => 'Reconocimiento al esfuerzo y perseverancia de nuestros graduados de Enseñanza Media y Educación Vespertina de Adultos.',
         'date'        => 'Diciembre 2025',
         'img'         => 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1000&q=80',
-        'author'      => 'Héctor Valenzuela B. (Rectoría)',
+        'author'      => 'Héctor Valenzuela B. (Dirección)',
         'comment'     => 'Cada generación que egresa lleva consigo el sello valórico de London College.',
     ),
 );
@@ -103,7 +103,7 @@ foreach ( $default_items as $i => $def ) {
             <!-- Filtros de Categoría -->
             <div class="flex flex-wrap items-center gap-2" id="lc-gallery-filters">
                 <?php
-                $cats = array( 'Todas', 'Vida Escolar', 'Especialidades TP', 'Infraestructura', 'Deporte & Cultura' );
+                $cats = array( 'Todas', 'Vida Escolar', 'Modalidades TP', 'Infraestructura', 'Deporte & Cultura' );
                 foreach ( $cats as $idx => $cat ) :
                     $active_cls = 0 === $idx
                         ? 'bg-[#C41E24] text-white shadow-md shadow-[#C41E24]/25'

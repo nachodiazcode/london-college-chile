@@ -10,7 +10,7 @@ $stats = array(
     ),
     array(
         'n'     => lc_option( 'lc_stat_2_num', '3' ),
-        'label' => lc_option( 'lc_stat_2_label', 'Especialidades TP' ),
+        'label' => lc_option( 'lc_stat_2_label', 'Modalidades TP' ),
         'icon'  => '<svg class="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>',
     ),
     array(
@@ -19,8 +19,8 @@ $stats = array(
         'icon'  => '<svg class="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
     ),
     array(
-        'n'     => lc_option( 'lc_stat_4_num', '2' ),
-        'label' => lc_option( 'lc_stat_4_label', 'Sedes en La Florida' ),
+        'n'     => lc_option( 'lc_stat_4_num', '30+' ),
+        'label' => lc_option( 'lc_stat_4_label', 'Años en La Florida' ),
         'icon'  => '<svg class="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>',
     ),
 );

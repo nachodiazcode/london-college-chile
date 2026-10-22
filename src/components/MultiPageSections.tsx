@@ -99,9 +99,9 @@ export function HomeInstitutionalHub() {
   }[] = [
     {
       route: 'corporacion',
-      title: 'Corporación & Rectoría',
+      title: 'Corporación & Dirección',
       tag: 'Nuestra Identidad',
-      desc: 'Conoce las palabras de Rectoría, nuestra historia desde 1990, misión, visión y sedes en La Florida.',
+      desc: 'Conoce las palabras de Dirección, nuestra historia desde 1990, misión, visión y nuestra sede en La Florida.',
       icon: Building2,
       accent: 'from-[#1B3A6B] to-[#0D2240]',
     },
@@ -109,7 +109,7 @@ export function HomeInstitutionalHub() {
       route: 'admision',
       title: `Admisión ${data.admissionYear} & Niveles`,
       tag: '100% Gratuito · SAE',
-      desc: 'Enseñanza Básica, Media Técnico-Profesional (Gastronomía, RRHH y Contabilidad) y Educación de Adultos.',
+      desc: 'Pre Básica (NT1 y NT2), Enseñanza Básica, Media Técnico-Profesional (3 modalidades) y Educación de Adultos vespertina.',
       icon: GraduationCap,
       accent: 'from-[#C41E24] to-[#961217]',
     },
@@ -120,6 +120,14 @@ export function HomeInstitutionalHub() {
       desc: 'Descubre los 4 sellos institucionales, el Programa de Integración Escolar (PIE) y formación ciudadana.',
       icon: Heart,
       accent: 'from-[#D4A843] to-[#b5892b]',
+    },
+    {
+      route: 'pie',
+      title: 'Programa de Integración (PIE)',
+      tag: 'Educación Inclusiva',
+      desc: 'Apoyo a estudiantes con Necesidades Educativas Especiales desde Pre Básica hasta IV° Medio, con equipo multidisciplinario.',
+      icon: ShieldCheck,
+      accent: 'from-[#0F6E56] to-[#1B3A6B]',
     },
     {
       route: 'comunidad',
@@ -139,7 +147,7 @@ export function HomeInstitutionalHub() {
     },
     {
       route: 'contacto',
-      title: 'Contacto & Sedes',
+      title: 'Contacto & Ubicación',
       tag: 'Atención Apoderados',
       desc: 'Formulario directo a Secretaría Académica, teléfonos, WhatsApp institucional, horarios y mapa de ubicación.',
       icon: Phone,
@@ -240,7 +248,7 @@ export function CorporacionMisionVision() {
               </div>
               <h3 className={`font-serif-prestige text-xl font-bold mb-3 ${text1}`}>Nuestra Visión</h3>
               <p className={`text-sm leading-relaxed ${text2}`}>
-                Consolidarnos en la comuna de La Florida y la Región Metropolitana como una corporación educacional referente en formación valórica, convivencia acogedora e innovación pedagógica desde Enseñanza Básica hasta la Formación de Adultos.
+                Consolidarnos en la comuna de La Florida y la Región Metropolitana como una corporación educacional referente en formación valórica, convivencia acogedora e innovación pedagógica desde Pre Básica hasta la Formación de Adultos.
               </p>
             </div>
 
@@ -256,50 +264,33 @@ export function CorporacionMisionVision() {
           </div>
         </div>
 
-        {/* Nuestras 2 Sedes en La Florida */}
+        {/* Nuestra Sede en La Florida */}
         <div className={`rounded-3xl p-8 sm:p-10 border ${border} ${bgCard}`}>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#C41E24]">Infraestructura en La Florida</span>
               <h3 className={`font-serif-prestige text-2xl sm:text-3xl font-extrabold mt-1 ${text1}`}>
-                Nuestras Sedes Educacionales
+                Nuestra Sede Educacional
               </h3>
             </div>
             <span className="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 self-start">
-              2 Campus Activos en La Florida
+              San José de la Estrella · La Florida
             </span>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-[#1B3A6B] text-white flex items-center justify-center">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className={`font-serif-prestige font-bold text-base ${text1}`}>Sede Enseñanza Básica</h4>
-                  <p className="text-xs text-[#C41E24] font-semibold">{data.addressMain}</p>
-                </div>
+          <div className="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 rounded-xl bg-[#1B3A6B] text-white flex items-center justify-center">
+                <MapPin className="w-5 h-5" />
               </div>
-              <p className={`text-xs sm:text-sm leading-relaxed ${text2}`}>
-                Espacio diseñado especialmente para el ciclo básico (1° a 8° Básico), con aulas seguras, patio exclusivo, apoyo del Programa de Integración Escolar (PIE) y talleres formativos.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-[#C41E24] text-white flex items-center justify-center">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className={`font-serif-prestige font-bold text-base ${text1}`}>Sede Enseñanza Media TP &amp; Adultos</h4>
-                  <p className="text-xs text-[#C41E24] font-semibold">{data.addressMed}</p>
-                </div>
+              <div>
+                <h4 className={`font-serif-prestige font-bold text-base ${text1}`}>Sede Central London College</h4>
+                <p className="text-xs text-[#C41E24] font-semibold">{data.addressMain}</p>
               </div>
-              <p className={`text-xs sm:text-sm leading-relaxed ${text2}`}>
-                Equipamiento para Enseñanza Media Humanístico-Científica, laboratorios y talleres de las 3 especialidades Técnico-Profesionales (Gastronomía, RRHH y Contabilidad), además de la jornada vespertina de Adultos.
-              </p>
             </div>
+            <p className={`text-xs sm:text-sm leading-relaxed ${text2}`}>
+              Un solo campus para Enseñanza Pre Básica (NT1 y NT2), Básica (1° a 8°), Media Técnico-Profesional (Gastronomía, RRHH y Contabilidad) y jornada vespertina de Adultos (Cuidados del Adulto Mayor y Manipulación de Alimentos), con apoyo del Programa de Integración Escolar (PIE).
+            </p>
           </div>
         </div>
       </div>
@@ -308,30 +299,45 @@ export function CorporacionMisionVision() {
 }
 
 /* ------------------------------------------------------------------ */
-/*  3. ADMISIÓN: Especialidades TP y Documentación SAE                */
+/*  3. ADMISIÓN: Modalidades TP, especialidades vespertinas y SAE     */
 /* ------------------------------------------------------------------ */
 
 export function AdmisionEspecialidadesSAE() {
   const { dark, bgCard, text1, text2, border } = useTheme()
 
-  const especialidades = [
+  const modalidades = [
     {
       title: 'Gastronomía',
-      mencion: 'Mención Cocina Internacional y Pastelería',
+      mencion: 'Modalidad Cocina Internacional y Pastelería',
       desc: 'Formación práctica en talleres gastronómicos equipados, higiene e inocuidad alimentaria, producción culinaria y gestión de servicios de alimentación.',
       campo: 'Hoteles, restaurantes, casinos corporativos, banquetería y emprendimiento gastronómico.',
     },
     {
       title: 'Administración (RRHH)',
-      mencion: 'Mención Recursos Humanos',
+      mencion: 'Modalidad Recursos Humanos',
       desc: 'Desarrollo de competencias en legislación laboral, cálculo de remuneraciones, selección y bienestar de personal, y herramientas digitales de gestión empresarial.',
       campo: 'Departamentos de personas, empresas públicas y privadas, consultoras y gestión administrativa.',
     },
     {
       title: 'Contabilidad',
-      mencion: 'Especialidad Financiera y Tributaria',
+      mencion: 'Modalidad Financiera y Tributaria',
       desc: 'Dominio de procesos contables, normativa tributaria chilena, estados financieros, facturación electrónica y software ERP de gestión contable.',
       campo: 'Estudios contables, áreas de finanzas, auditoría, banca e instituciones comerciales.',
+    },
+  ]
+
+  const especialidadesNoche = [
+    {
+      title: 'Cuidados del Adulto Mayor',
+      mencion: 'Especialidad vespertina',
+      desc: 'Acompañamiento en el cuidado cotidiano de personas mayores: higiene, alimentación, movilidad y trato digno, en horario de noche.',
+      campo: 'Hogares, residencias, programas comunitarios y apoyo domiciliario.',
+    },
+    {
+      title: 'Manipulación de Alimentos',
+      mencion: 'Especialidad vespertina',
+      desc: 'Higiene, inocuidad y manipulación segura de alimentos para quienes trabajan o quieren trabajar en servicios de alimentación.',
+      campo: 'Casinos, cocinas de servicio, alimentación colectiva y emprendimientos del rubro.',
     },
   ]
 
@@ -344,18 +350,51 @@ export function AdmisionEspecialidadesSAE() {
               Enseñanza Media Técnico-Profesional
             </p>
             <h2 className={`font-serif-prestige text-3xl sm:text-4xl font-extrabold ${text1}`}>
-              Nuestras 3 Especialidades Técnico-Profesionales
+              Nuestras 3 Modalidades Técnico-Profesionales
             </h2>
             <p className={`mt-3 text-sm sm:text-base max-w-2xl mx-auto font-light ${text2}`}>
-              En III° y IV° Medio nuestros estudiantes pueden optar por formación Técnico-Profesional reconocida por el MINEDUC con prácticas profesionales garantizadas.
+              En III° y IV° Medio la formación Técnico-Profesional se organiza en modalidades, reconocidas por el MINEDUC, con práctica profesional.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-7">
-            {especialidades.map(esp => (
+            {modalidades.map(esp => (
               <div key={esp.title} className={`rounded-3xl p-7 border shadow-sm flex flex-col justify-between ${border} ${bgCard}`}>
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#C41E24] to-[#961217] text-white flex items-center justify-center mb-5 shadow-md">
+                    <Briefcase className="w-6 h-6" />
+                  </div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#C41E24]">{esp.mencion}</span>
+                  <h3 className={`font-serif-prestige text-xl font-bold mt-1 mb-3 ${text1}`}>{esp.title}</h3>
+                  <p className={`text-sm leading-relaxed mb-5 ${text2}`}>{esp.desc}</p>
+                </div>
+                <div className="pt-4 border-t border-slate-100 dark:border-white/10">
+                  <div className="text-[11px] font-bold uppercase text-slate-400 mb-1">Campo Laboral &amp; Continuidad</div>
+                  <p className={`text-xs leading-relaxed ${text2}`}>{esp.campo}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div className="text-center mb-12">
+            <p className="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase mb-2 text-[#C41E24]">
+              Jornada Vespertina
+            </p>
+            <h2 className={`font-serif-prestige text-3xl sm:text-4xl font-extrabold ${text1}`}>
+              2 Especialidades en la Noche
+            </h2>
+            <p className={`mt-3 text-sm sm:text-base max-w-2xl mx-auto font-light ${text2}`}>
+              En la noche también se imparten dos especialidades: Cuidados del Adulto Mayor y Manipulación de Alimentos.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-7 max-w-4xl mx-auto">
+            {especialidadesNoche.map(esp => (
+              <div key={esp.title} className={`rounded-3xl p-7 border shadow-sm flex flex-col justify-between ${border} ${bgCard}`}>
+                <div>
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1B3A6B] to-[#0D2240] text-white flex items-center justify-center mb-5 shadow-md">
                     <Briefcase className="w-6 h-6" />
                   </div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#C41E24]">{esp.mencion}</span>
@@ -387,7 +426,7 @@ export function AdmisionEspecialidadesSAE() {
               {[
                 'Certificado de Nacimiento para matrícula (gratuito en Registro Civil)',
                 'Certificado anual de estudios del último curso aprobado',
-                'Comprobante de postulación SAE (para Básica y Media diurna)',
+                'Comprobante de postulación SAE (para Pre Básica, Básica y Media diurna)',
                 'Cédula de identidad del estudiante y del apoderado titular',
               ].map((req, idx) => (
                 <div key={idx} className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 flex items-start gap-2.5">
@@ -579,33 +618,19 @@ export function ContactoSedesGrid() {
   return (
     <section className={`py-16 transition-colors duration-300 ${dark ? 'bg-[#0F2133]' : 'bg-white'} border-t ${border}`}>
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6">
           <div className={`rounded-3xl p-6 border ${border} ${bgCard}`}>
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 rounded-xl bg-[#1B3A6B] text-white flex items-center justify-center">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <h3 className={`font-serif-prestige font-bold text-base ${text1}`}>Sede Enseñanza Básica</h3>
-                <p className="text-xs text-[#C41E24] font-semibold">1° a 8° Básico</p>
+                <h3 className={`font-serif-prestige font-bold text-base ${text1}`}>Sede Central London College</h3>
+                <p className="text-xs text-[#C41E24] font-semibold">Pre Básica a IV° Medio · Vespertino</p>
               </div>
             </div>
             <p className={`text-sm font-medium mb-1 ${text1}`}>{data.addressMain}</p>
-            <p className={`text-xs ${text2}`}>Atención de secretaría, inspectoría y coordinación PIE de ciclo básico.</p>
-          </div>
-
-          <div className={`rounded-3xl p-6 border ${border} ${bgCard}`}>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-[#C41E24] text-white flex items-center justify-center">
-                <MapPin className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className={`font-serif-prestige font-bold text-base ${text1}`}>Sede Media TP &amp; Adultos</h3>
-                <p className="text-xs text-[#C41E24] font-semibold">I° a IV° Medio · Vespertino</p>
-              </div>
-            </div>
-            <p className={`text-sm font-medium mb-1 ${text1}`}>{data.addressMed}</p>
-            <p className={`text-xs ${text2}`}>Talleres de Gastronomía, RRHH, Contabilidad y coordinación de Educación de Adultos.</p>
+            <p className={`text-xs ${text2}`}>Atención de secretaría, inspectoría, coordinación PIE y jornada vespertina de Adultos.</p>
           </div>
 
           <div className={`rounded-3xl p-6 border ${border} ${bgCard}`}>
@@ -624,5 +649,175 @@ export function ContactoSedesGrid() {
         </div>
       </div>
     </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  7. PIE: Programa de Integración Escolar                           */
+/* ------------------------------------------------------------------ */
+
+export function ProgramaIntegracionPIE() {
+  const { dark, bg, bgCard, text1, text2, border, navigate } = useTheme()
+  const { data } = useCustomizer()
+
+  const necesidades = [
+    {
+      title: 'NEE Transitorias',
+      desc: 'Apoyos durante una etapa de la trayectoria escolar.',
+      items: [
+        'Trastorno Específico del Lenguaje (TEL)',
+        'Dificultades Específicas del Aprendizaje (DEA)',
+        'Trastorno por Déficit Atencional (TDA/TDAH)',
+        'Funcionamiento Intelectual Limítrofe (FIL)',
+      ],
+    },
+    {
+      title: 'NEE Permanentes',
+      desc: 'Apoyos sostenidos durante toda la escolaridad.',
+      items: [
+        'Trastorno del Espectro Autista (TEA)',
+        'Discapacidad Intelectual',
+        'Discapacidad Visual o Auditiva',
+        'Discapacidad Motora y Multidéficit',
+      ],
+    },
+  ]
+
+  const equipo = [
+    { title: 'Educadoras y Educadores Diferenciales', icon: BookOpen },
+    { title: 'Psicología', icon: Heart },
+    { title: 'Fonoaudiología', icon: Users },
+    { title: 'Coordinación PIE', icon: ShieldCheck },
+  ]
+
+  const pasos = [
+    { title: 'Detección y Evaluación', desc: 'Evaluación integral con la familia, el equipo PIE y los profesores de aula.' },
+    { title: 'Plan de Apoyo Individual', desc: 'Objetivos y apoyos definidos para cada estudiante según sus necesidades.' },
+    { title: 'Co-docencia en Aula', desc: 'Profesor de asignatura y educador diferencial trabajan juntos en la sala común.' },
+    { title: 'Aula de Recursos', desc: 'Apoyo especializado en grupos pequeños cuando el plan lo requiere.' },
+    { title: 'Trabajo con Familias', desc: 'Reuniones periódicas, orientación y seguimiento compartido en el hogar.' },
+    { title: 'Reevaluación Anual', desc: 'Revisión de avances para ajustar los apoyos del año siguiente.' },
+  ]
+
+  return (
+    <>
+      <section className={`py-20 transition-colors duration-300 ${dark ? 'bg-[#0F2133]' : 'bg-white'}`}>
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <p className="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase mb-2 text-[#C41E24]">
+              Educación Inclusiva
+            </p>
+            <h2 className={`font-serif-prestige text-3xl sm:text-4xl font-extrabold mb-5 ${text1}`}>
+              ¿Qué es el PIE?
+            </h2>
+            <p className={`text-sm sm:text-base leading-relaxed mb-4 ${text2}`}>
+              El Programa de Integración Escolar es una estrategia inclusiva del sistema escolar que entrega apoyos
+              adicionales a estudiantes con Necesidades Educativas Especiales (NEE), para que participen y aprendan en
+              igualdad de oportunidades junto a sus compañeros.
+            </p>
+            <p className={`text-sm sm:text-base leading-relaxed ${text2}`}>
+              En {data.collegeName} acompañamos a estudiantes desde Pre Básica hasta IV° Medio, trabajando en conjunto con
+              docentes, asistentes de la educación y familias.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-3 gap-4">
+            {[
+              { n: 'Decreto 170', label: 'Evaluación y diagnóstico de NEE' },
+              { n: 'Decreto 83', label: 'Diversificación de la enseñanza' },
+              { n: 'NT1 a IV°', label: 'Pre Básica, Básica y Media' },
+            ].map(f => (
+              <div key={f.n} className={`rounded-3xl p-5 border text-center ${border} ${bgCard}`}>
+                <div className="font-serif-prestige text-lg font-extrabold text-[#C41E24]">{f.n}</div>
+                <div className={`text-xs mt-1 ${text2}`}>{f.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`py-20 transition-colors duration-300 ${bg}`}>
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <p className="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase mb-2 text-[#C41E24]">
+              ¿A Quién Apoyamos?
+            </p>
+            <h2 className={`font-serif-prestige text-3xl sm:text-4xl font-extrabold ${text1}`}>
+              Necesidades Educativas Especiales
+            </h2>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {necesidades.map(n => (
+              <div key={n.title} className={`rounded-3xl p-7 border shadow-sm ${border} ${bgCard}`}>
+                <h3 className={`font-serif-prestige text-xl font-bold mb-1 ${text1}`}>{n.title}</h3>
+                <p className={`text-sm mb-4 ${text2}`}>{n.desc}</p>
+                <ul className="space-y-2">
+                  {n.items.map(item => (
+                    <li key={item} className={`flex items-start gap-2 text-sm ${text2}`}>
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 text-emerald-500 shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-16 text-center mb-10">
+            <h2 className={`font-serif-prestige text-2xl sm:text-3xl font-extrabold ${text1}`}>Equipo Multidisciplinario</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {equipo.map(e => {
+              const Icon = e.icon
+              return (
+                <div key={e.title} className={`rounded-3xl p-6 border flex items-center gap-4 ${border} ${bgCard}`}>
+                  <div className="w-11 h-11 rounded-2xl bg-[#1B3A6B] text-amber-300 flex items-center justify-center shrink-0 shadow-md">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className={`font-semibold text-sm ${text1}`}>{e.title}</h3>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className={`py-20 transition-colors duration-300 ${dark ? 'bg-[#0F2133]' : 'bg-white'}`}>
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <p className="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase mb-2 text-[#C41E24]">
+              Cómo Trabajamos
+            </p>
+            <h2 className={`font-serif-prestige text-3xl sm:text-4xl font-extrabold ${text1}`}>
+              Acompañamiento Paso a Paso
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {pasos.map((p, i) => (
+              <div key={p.title} className={`rounded-3xl p-6 border ${border} ${bgCard}`}>
+                <div className="text-xs font-bold text-[#C41E24] mb-2">PASO {String(i + 1).padStart(2, '0')}</div>
+                <h3 className={`font-serif-prestige text-lg font-bold mb-1.5 ${text1}`}>{p.title}</h3>
+                <p className={`text-sm leading-relaxed ${text2}`}>{p.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-14 rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-[#1B3A6B] to-[#0D2240] text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h3 className="font-serif-prestige text-2xl font-bold">¿Tu hijo o hija necesita apoyo?</h3>
+              <p className="text-sm text-white/80 mt-1">
+                Escríbenos o llámanos al {data.phone} y la Coordinación PIE te orientará.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('contacto')}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C41E24] hover:bg-[#a5181d] font-semibold text-sm transition-colors self-start md:self-auto"
+            >
+              Contactar Coordinación PIE <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

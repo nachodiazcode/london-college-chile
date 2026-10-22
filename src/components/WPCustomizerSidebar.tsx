@@ -15,11 +15,11 @@ import { useCustomizer, type CustomizerData } from '../hooks/useCustomizer'
 import { useTheme } from '../hooks/useTheme'
 
 const SECTIONS = [
-  { id: 'info', num: '1', title: 'Identidad, Contacto y Footer', desc: 'Nombre, teléfonos, WhatsApp, sedes, horarios y mapa' },
+  { id: 'info', num: '1', title: 'Identidad, Contacto y Footer', desc: 'Nombre, teléfonos, WhatsApp, dirección, horarios y mapa' },
   { id: 'hero', num: '2', title: 'Hero & Carrusel Principal', desc: 'Badge, botones y los 3 slides con sus fotografías' },
   { id: 'stats', num: '3', title: 'Barra de Estadísticas (Métricas)', desc: 'Los 4 contadores numéricos de autoridad' },
-  { id: 'niveles', num: '4', title: 'Oferta Formativa (Niveles)', desc: 'Básica, Media TP y Adultos (fotos, colores y viñetas)' },
-  { id: 'director', num: '5', title: 'Palabras de Rectoría', desc: 'Foto del rector, cita destacada, mensaje y firma' },
+  { id: 'niveles', num: '4', title: 'Oferta Formativa (Niveles)', desc: 'Pre Básica (NT1 y NT2), Básica, Media TP y Adultos' },
+  { id: 'director', num: '5', title: 'Palabras de Dirección', desc: 'Foto del director, cita destacada, mensaje y firma' },
   { id: 'sellos', num: '6', title: 'Sellos Educativos', desc: 'Los 4 pilares formativos del colegio' },
   { id: 'accesos', num: '7', title: 'Accesos Frecuentes', desc: 'Portales UTP, Estudiantes, Convivencia y Apoderados' },
   { id: 'cta', num: '8', title: 'Admisión (CTA) y Contacto', desc: 'Los 3 pasos de postulación y textos de contacto' },
@@ -315,19 +315,11 @@ export default function WPCustomizerSidebar() {
                     />
                   </div>
                   <div>
-                    <label className={labelCls}>Dirección Sede Central / Básica</label>
+                    <label className={labelCls}>Dirección del Colegio</label>
                     <input
                       className={inputCls}
                       value={data.addressMain}
                       onChange={e => updateData(d => ({ ...d, addressMain: e.target.value }))}
-                    />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Dirección Sede Media y Adultos</label>
-                    <input
-                      className={inputCls}
-                      value={data.addressMed}
-                      onChange={e => updateData(d => ({ ...d, addressMed: e.target.value }))}
                     />
                   </div>
                   <div>
@@ -623,10 +615,10 @@ export default function WPCustomizerSidebar() {
               {activeSection === 'director' && (
                 <div className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-3">
                   <h3 className="text-xs font-bold text-[#2271b1] uppercase tracking-wider border-b pb-2">
-                    5. Palabras de Rectoría
+                    5. Palabras de Dirección
                   </h3>
                   <ImageField
-                    label="Fotografía de Rectoría"
+                    label="Fotografía de Dirección"
                     value={data.dirImg}
                     onChange={val => updateData(d => ({ ...d, dirImg: val }))}
                   />
@@ -674,7 +666,7 @@ export default function WPCustomizerSidebar() {
                     />
                   </div>
                   <div>
-                    <label className={labelCls}>Nombre de Rectoría</label>
+                    <label className={labelCls}>Nombre de Dirección</label>
                     <input
                       className={inputCls}
                       value={data.rectorName}

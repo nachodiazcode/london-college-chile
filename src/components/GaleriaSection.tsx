@@ -21,7 +21,7 @@ import { useCustomizer, type GalleryItem } from '../hooks/useCustomizer'
 const CATEGORIES = [
   'Todas',
   'Vida Escolar',
-  'Especialidades TP',
+  'Modalidades TP',
   'Infraestructura',
   'Deporte & Cultura',
 ]

@@ -1,9 +1,8 @@
 <?php
 /**
- * Sección 4: Palabras de Rectoría + Misión, Visión y Sedes
+ * Sección 4: Palabras de Dirección + Misión, Visión y Sede
  */
-$addr_main  = lc_option( 'lc_address_main', 'Gral. Arriagada #752, La Florida' );
-$addr_med   = lc_option( 'lc_address_med', 'San José De La Estrella #603' );
+$addr_main  = lc_option( 'lc_address_main', 'San José de la Estrella #603, La Florida' );
 $footer_rbd = lc_option( 'lc_footer_rbd', '🏛️ RBD MINEDUC Oficial' );
 $dir_btn    = lc_resolve_url( lc_option( 'lc_dir_btn_url', '' ), 'sellos' );
 ?>
@@ -44,7 +43,7 @@ $dir_btn    = lc_resolve_url( lc_option( 'lc_dir_btn_url', '' ), 'sellos' );
                 </div>
 
                 <h2 class="font-serif-prestige text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight text-[#0D2240] dark:text-white">
-                    <?php echo esc_html( lc_option( 'lc_dir_heading', 'Palabras de Rectoría' ) ); ?>
+                    <?php echo esc_html( lc_option( 'lc_dir_heading', 'Palabras de Dirección' ) ); ?>
                 </h2>
 
                 <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-gray-300">
@@ -66,7 +65,7 @@ $dir_btn    = lc_resolve_url( lc_option( 'lc_dir_btn_url', '' ), 'sellos' );
                             <?php echo esc_html( lc_option( 'lc_rector_name', 'Héctor Valenzuela B.' ) ); ?>
                         </div>
                         <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                            <?php echo esc_html( lc_option( 'lc_rector_role', 'Rector & Sostenedor Institucional' ) ); ?>
+                            <?php echo esc_html( lc_option( 'lc_rector_role', 'Director & Sostenedor Institucional' ) ); ?>
                         </div>
                     </div>
 
@@ -103,7 +102,7 @@ $dir_btn    = lc_resolve_url( lc_option( 'lc_dir_btn_url', '' ), 'sellos' );
                 <div class="rounded-3xl p-8 border shadow-sm border-slate-200 dark:border-white/10 bg-white dark:bg-[#132238]">
                     <h3 class="font-serif-prestige text-xl font-bold mb-3 text-[#0D2240] dark:text-white">Nuestra Visión</h3>
                     <p class="text-sm leading-relaxed text-slate-600 dark:text-gray-300">
-                        Consolidarnos en la comuna de La Florida y la Región Metropolitana como una corporación educacional referente en formación valórica, convivencia acogedora e innovación pedagógica desde Enseñanza Básica hasta la Formación de Adultos.
+                        Consolidarnos en la comuna de La Florida y la Región Metropolitana como una corporación educacional referente en formación valórica, convivencia acogedora e innovación pedagógica desde Pre Básica hasta la Formación de Adultos.
                     </p>
                 </div>
 
@@ -120,29 +119,19 @@ $dir_btn    = lc_resolve_url( lc_option( 'lc_dir_btn_url', '' ), 'sellos' );
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-widest text-[#C41E24]">Infraestructura en La Florida</span>
-                    <h3 class="font-serif-prestige text-2xl sm:text-3xl font-extrabold mt-1 text-[#0D2240] dark:text-white">Nuestras Sedes Educacionales</h3>
+                    <h3 class="font-serif-prestige text-2xl sm:text-3xl font-extrabold mt-1 text-[#0D2240] dark:text-white">Nuestra Sede Educacional</h3>
                 </div>
                 <span class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 self-start">
-                    2 Campus Activos en La Florida
+                    San José de la Estrella · La Florida
                 </span>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">
-                    <h4 class="font-serif-prestige font-bold text-base text-[#0D2240] dark:text-white">Sede Enseñanza Básica</h4>
-                    <p class="text-xs text-[#C41E24] font-semibold mb-2"><?php echo esc_html( $addr_main ); ?></p>
-                    <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-gray-300">
-                        Espacio diseñado especialmente para el ciclo básico (1° a 8° Básico), con aulas seguras, patio exclusivo, apoyo del Programa de Integración Escolar (PIE) y talleres formativos.
-                    </p>
-                </div>
-
-                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">
-                    <h4 class="font-serif-prestige font-bold text-base text-[#0D2240] dark:text-white">Sede Enseñanza Media TP &amp; Adultos</h4>
-                    <p class="text-xs text-[#C41E24] font-semibold mb-2"><?php echo esc_html( $addr_med ); ?></p>
-                    <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-gray-300">
-                        Equipamiento para Enseñanza Media Humanístico-Científica, talleres de las 3 especialidades Técnico-Profesionales (Gastronomía, RRHH y Contabilidad) y jornada vespertina de Adultos.
-                    </p>
-                </div>
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">
+                <h4 class="font-serif-prestige font-bold text-base text-[#0D2240] dark:text-white">Sede Central London College</h4>
+                <p class="text-xs text-[#C41E24] font-semibold mb-2"><?php echo esc_html( $addr_main ); ?></p>
+                <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-gray-300">
+                    Un solo campus para Enseñanza Pre Básica (NT1 y NT2), Básica (1° a 8°), Media Técnico-Profesional (Gastronomía, RRHH y Contabilidad) y jornada vespertina de Adultos (Cuidados del Adulto Mayor y Manipulación de Alimentos), con apoyo del Programa de Integración Escolar (PIE).
+                </p>
             </div>
         </div>
     </div>

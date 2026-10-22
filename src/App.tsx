@@ -27,6 +27,7 @@ import {
   SellosPilaresPEI,
   ComunidadDocumentosEstamentos,
   ContactoSedesGrid,
+  ProgramaIntegracionPIE,
 } from './components/MultiPageSections'
 
 function AppContent() {
@@ -68,7 +69,7 @@ function AppContent() {
       {currentRoute === 'corporacion' && (
         <main>
           <PageBanner
-            breadcrumb="Corporación & Rectoría"
+            breadcrumb="Corporación & Dirección"
             badge="Liderazgo e Identidad Institucional"
             title={`Corporación Educacional ${data.collegeName}`}
             subtitle="Más de tres décadas de vocación pública, humanista y laica formando personas íntegras con valores en la comuna de La Florida."
@@ -87,7 +88,7 @@ function AppContent() {
             breadcrumb={`Admisión ${data.admissionYear} & Niveles`}
             badge={`Proceso de Admisión ${data.admissionYear} Abierto · 100% Gratuito`}
             title="Oferta Formativa & Admisión Escolar"
-            subtitle="Enseñanza Básica, Enseñanza Media Técnico-Profesional (Gastronomía, RRHH y Contabilidad) y Formación de Adultos adscrita a gratuidad MINEDUC."
+            subtitle="Pre Básica (NT1 y NT2), Enseñanza Básica, Media Técnico-Profesional (3 modalidades) y jornada vespertina con 2 especialidades."
           />
           <NivelesEducativos />
           <AdmisionEspecialidadesSAE />
@@ -106,6 +107,20 @@ function AppContent() {
           />
           <SellosEducativos />
           <SellosPilaresPEI />
+          <CTASection />
+        </main>
+      )}
+
+      {/* PÁGINA PIE (/pie) */}
+      {currentRoute === 'pie' && (
+        <main>
+          <PageBanner
+            breadcrumb="Programa de Integración Escolar (PIE)"
+            badge="Educación Inclusiva · Decreto 170"
+            title="Programa de Integración Escolar"
+            subtitle="Apoyos especializados para estudiantes con Necesidades Educativas Especiales, desde Pre Básica hasta IV° Medio, dentro y fuera del aula."
+          />
+          <ProgramaIntegracionPIE />
           <CTASection />
         </main>
       )}
@@ -143,10 +158,10 @@ function AppContent() {
       {currentRoute === 'contacto' && (
         <main>
           <PageBanner
-            breadcrumb="Contacto & Sedes"
+            breadcrumb="Contacto & Ubicación"
             badge="Atención a Familias y Postulantes"
             title="Canales de Contacto & Ubicación"
-            subtitle="Escríbenos directamente a Secretaría Académica, contáctanos por WhatsApp o visítanos en nuestras dos sedes en La Florida."
+            subtitle="Escríbenos directamente a Secretaría Académica, contáctanos por WhatsApp o visítanos en San José de la Estrella #603, La Florida."
           />
           <ContactSection />
           <ContactoSedesGrid />

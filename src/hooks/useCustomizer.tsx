@@ -79,7 +79,6 @@ export interface CustomizerData {
   email: string
   locationShort: string
   addressMain: string
-  addressMed: string
   schedule: string
   scheduleShort: string
   instagram: string
@@ -103,9 +102,9 @@ export interface CustomizerData {
   // 4. Oferta Formativa (Niveles)
   nivelesKicker: string
   nivelesHeading: string
-  niveles: [NivelConfig, NivelConfig, NivelConfig]
+  niveles: NivelConfig[]
 
-  // 5. Palabras de Rectoría
+  // 5. Palabras de Dirección
   dirKicker: string
   dirHeading: string
   dirImg: string
@@ -155,10 +154,9 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   whatsapp: '56222823235',
   email: 'contacto@londoncollege.cl',
   locationShort: 'La Florida, Santiago',
-  addressMain: 'Gral. Arriagada #752, La Florida',
-  addressMed: 'San José De La Estrella #603',
-  schedule: 'Lunes a Viernes: 08:00 a 17:30 hrs',
-  scheduleShort: 'Lun–Vie: 08:00–18:00',
+  addressMain: 'San José de la Estrella #603, La Florida',
+  schedule: 'Lunes a Jueves: 08:00 a 17:30 hrs · Viernes: 08:00 a 14:00 hrs',
+  scheduleShort: 'Lun–Jue: 08:00–18:00 · Vie: 08:00–14:00',
   instagram: 'https://www.instagram.com/londoncollege_oficial/',
   facebook: '#',
   footerDesc:
@@ -181,26 +179,40 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
     },
     {
       img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80',
-      title: 'Educación\nHumanista Laica',
+      title: 'Educación Científico-Humanista\ny Técnico-Profesional',
       subtitle: 'Contribuimos a la formación integral de estudiantes que optan libremente por la superación.',
     },
     {
       img: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1600&q=80',
       title: 'Admisión\n2027 Abierta',
-      subtitle: 'Institución 100% gratuita. Básica, Media y Educación de Adultos.',
+      subtitle: 'Institución 100% gratuita. Pre Básica (NT1 y NT2), Básica, Media y Educación de Adultos.',
     },
   ],
 
   stats: [
     { n: '550+', label: 'Alumnos' },
-    { n: '3', label: 'Especialidades TP' },
+    { n: '3', label: 'Modalidades TP' },
     { n: '75+', label: 'Profesionales' },
-    { n: '2', label: 'Sedes en La Florida' },
+    { n: '30+', label: 'Años en La Florida' },
   ],
 
-  nivelesKicker: 'Excelencia & Vocación',
+  nivelesKicker: 'Compromiso & Vocación',
   nivelesHeading: 'Nuestra Oferta Formativa',
   niveles: [
+    {
+      title: 'Enseñanza Pre Básica',
+      tag: 'Pre Básica (NT1 y NT2) · 100% Gratuito',
+      desc: 'Educación Parvularia para Nivel de Transición 1 y 2, con juego, lenguaje y un ambiente seguro antes de entrar a 1° Básico.',
+      color: '#0F6E56',
+      img: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&q=80',
+      features: [
+        'NT1 (pre-kínder) y NT2 (kínder)',
+        'Juego, lenguaje y vínculo familiar',
+        'Transición acompañada a Enseñanza Básica',
+      ],
+      btnText: 'Consultar Postulación',
+      btnUrl: '#contacto',
+    },
     {
       title: 'Enseñanza Básica',
       tag: '1° a 8° Básico · 100% Gratuito',
@@ -217,12 +229,12 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
     },
     {
       title: 'Enseñanza Media',
-      tag: 'Técnico-Profesional · 3 Menciones',
-      desc: 'Desarrollo humanístico-científico y técnico profesional: Gastronomía, RRHH y Contabilidad.',
+      tag: 'Técnico-Profesional · 3 Modalidades',
+      desc: 'Formación Técnico-Profesional en 3 modalidades: Gastronomía, Recursos Humanos y Contabilidad.',
       color: '#C41E24',
       img: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&q=80',
       features: [
-        'Gastronomía, RRHH y Contabilidad',
+        'Modalidades: Gastronomía, RRHH y Contabilidad',
         'Convenios de práctica y titulación técnica',
         'Preparación PAES y vocacional continua',
       ],
@@ -231,14 +243,14 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
     },
     {
       title: 'Formación de Adultos',
-      tag: 'Jornada Vespertina Flexible',
-      desc: 'Oportunidades reales de superación y nivelación de estudios en horario vespertino.',
+      tag: 'Jornada Vespertina · 2 Especialidades',
+      desc: 'Nivelación de estudios en horario vespertino, con dos especialidades: Cuidados del Adulto Mayor y Manipulación de Alimentos.',
       color: '#D4A843',
       img: 'https://images.unsplash.com/photo-1513258496099-48168024aec0?w=600&q=80',
       features: [
-        'Nivelación y culminación de estudios',
-        'Horarios diseñados para trabajadores',
-        'Acompañamiento docente cercano y humano',
+        'Especialidad Cuidados del Adulto Mayor',
+        'Especialidad Manipulación de Alimentos',
+        'Horarios pensados para quienes trabajan',
       ],
       btnText: 'Consultar Postulación',
       btnUrl: '#contacto',
@@ -246,7 +258,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   ],
 
   dirKicker: 'Liderazgo Educacional',
-  dirHeading: 'Palabras de Rectoría',
+  dirHeading: 'Palabras de Dirección',
   dirImg: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=700&q=80',
   dirQuote: 'Formar personas íntegras con empatía, disciplina y superación continua.',
   dirP1: 'Estimados padres, apoderados y estudiantes de nuestra querida comunidad:',
@@ -255,7 +267,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   dirP3:
     'Nuestra propuesta pedagógica no se limita a resultados académicos; cultivamos el talento, la empatía y la responsabilidad cívica para que nuestros graduados lideren positivamente sus vidas y el desarrollo del país.',
   rectorName: 'Héctor Valenzuela B.',
-  rectorRole: 'Rector & Sostenedor Institucional',
+  rectorRole: 'Director & Sostenedor Institucional',
   dirBtnText: 'Conocer Ideario Valórico',
   dirBtnUrl: '#sellos',
 
@@ -296,7 +308,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   ctaSteps: [
     {
       title: 'Postulación SAE',
-      desc: 'Inscribe a tu hijo(a) mediante la plataforma oficial del MINEDUC seleccionando nuestras sedes.',
+      desc: 'Inscribe a tu hijo(a) mediante la plataforma oficial del MINEDUC seleccionando nuestro establecimiento.',
     },
     {
       title: 'Recepción & Guía',
@@ -312,7 +324,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   contactKicker: 'Atención a la Comunidad',
   contactHeading: 'Canales de Contacto & Admisión',
   contactSubheading:
-    'Estamos a tu disposición para orientarte sobre vacantes, requisitos y visitas guiadas a nuestras sedes.',
+    'Estamos a tu disposición para orientarte sobre vacantes, requisitos y visitas guiadas a nuestro colegio.',
 
   galeriaKicker: 'Memoria Visual & Comunidad',
   galeriaHeading: 'Galería Institucional de Imágenes',
@@ -325,7 +337,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
       title: 'Aulas Participativas en Enseñanza Básica',
       category: 'Vida Escolar',
       date: 'Marzo 2026',
-      desc: 'Aprendizaje colaborativo en nuestra Sede General Arriagada #752, fomentando la curiosidad, lectura comprensiva y trabajo en equipo desde los primeros niveles.',
+      desc: 'Aprendizaje colaborativo en nuestra sede de San José de la Estrella #603, fomentando la curiosidad, lectura comprensiva y trabajo en equipo desde los primeros niveles.',
       comments: [
         {
           id: 'c-1',
@@ -347,13 +359,13 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
       id: 'gal-2',
       img: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=85',
       title: 'Taller Práctico de Gastronomía TP',
-      category: 'Especialidades TP',
+      category: 'Modalidades TP',
       date: 'Mayo 2026',
       desc: 'Estudiantes de III° y IV° Medio Técnico-Profesional en el laboratorio gastronómico preparando menús de cocina internacional y pastelería de alta estándar.',
       comments: [
         {
           id: 'c-3',
-          author: 'Jefatura Especialidad TP',
+          author: 'Jefatura Modalidad TP',
           role: 'Docente Gastronomía',
           text: 'Muestra gastronómica semestral con equipamiento industrial completo.',
           date: '22 May 2026',
@@ -364,9 +376,9 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
       id: 'gal-3',
       img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&q=85',
       title: 'Laboratorio de Gestión, RRHH y Contabilidad',
-      category: 'Especialidades TP',
+      category: 'Modalidades TP',
       date: 'Junio 2026',
-      desc: 'Práctica en software ERP, remuneraciones y gestión tributaria para las especialidades de Administración en Recursos Humanos y Contabilidad.',
+      desc: 'Práctica en software ERP, remuneraciones y gestión tributaria para las modalidades de Administración en Recursos Humanos y Contabilidad.',
       comments: [
         {
           id: 'c-4',
@@ -422,7 +434,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
         {
           id: 'c-7',
           author: 'Héctor Valenzuela B.',
-          role: 'Rectoría',
+          role: 'Dirección',
           text: 'Orgullosos de cada generación que egresa preparada para liderar su futuro.',
           date: '01 Oct 2026',
         },
@@ -450,12 +462,93 @@ const DEFAULT_MESSAGES: ContactSubmission[] = [
     email: 'criquelme@outlook.cl',
     telefono: '+56 9 5432 1098',
     asunto: 'Agendar visita',
-    mensaje: 'Estimados, nos gustaría agendar una visita guiada a la Sede Básica en Gral. Arriagada #752.',
+    mensaje: 'Estimados, nos gustaría agendar una visita guiada al colegio en San José de la Estrella #603.',
   },
 ]
 
 const STORAGE_KEY = 'lc_wp_customizer_data_v1'
+
+/** Textos por defecto antiguos: si siguen guardados tal cual (nadie los editó), se cambian por los nuevos. */
+const OLD_DEFAULTS: Partial<Record<keyof CustomizerData, string>> = {
+  addressMain: 'Gral. Arriagada #752, La Florida',
+  schedule: 'Lunes a Viernes: 08:00 a 17:30 hrs',
+  scheduleShort: 'Lun–Vie: 08:00–18:00',
+  nivelesKicker: 'Excelencia & Vocación',
+  dirHeading: 'Palabras de Rectoría',
+  rectorRole: 'Rector & Sostenedor Institucional',
+}
 const MESSAGES_KEY = 'lc_wp_messages_v1'
+
+function loadCustomizerData(): CustomizerData {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (!saved) return DEFAULT_CUSTOMIZER_DATA
+
+    const parsed = JSON.parse(saved) as Partial<CustomizerData>
+    for (const [key, oldValue] of Object.entries(OLD_DEFAULTS)) {
+      if (parsed[key as keyof CustomizerData] === oldValue) delete parsed[key as keyof CustomizerData]
+    }
+    const storedNiveles = Array.isArray(parsed.niveles) ? parsed.niveles : []
+    const niveles =
+      storedNiveles.length >= DEFAULT_CUSTOMIZER_DATA.niveles.length
+        ? storedNiveles.map(nivel =>
+            nivel.title === 'Párvulos'
+              ? { ...nivel, title: 'Enseñanza Pre Básica', tag: DEFAULT_CUSTOMIZER_DATA.niveles[0].tag }
+              : nivel,
+          )
+        : DEFAULT_CUSTOMIZER_DATA.niveles
+
+    const stats =
+      Array.isArray(parsed.stats) && parsed.stats.length === DEFAULT_CUSTOMIZER_DATA.stats.length
+        ? (parsed.stats.map(stat =>
+            stat.label === 'Especialidades TP'
+              ? { ...stat, label: 'Modalidades TP' }
+              : stat.label === 'Sedes en La Florida'
+                ? { n: '30+', label: 'Años en La Florida' }
+                : stat,
+          ) as CustomizerData['stats'])
+        : DEFAULT_CUSTOMIZER_DATA.stats
+
+    const galeria =
+      Array.isArray(parsed.galeria) && parsed.galeria.length > 0
+        ? parsed.galeria.map(item => ({
+            ...item,
+            category: item.category === 'Especialidades TP' ? 'Modalidades TP' : item.category,
+          }))
+        : DEFAULT_CUSTOMIZER_DATA.galeria
+
+    const oldSlideSubtitles = [
+      'Institución 100% gratuita. Básica, Media y Educación de Adultos.',
+      'Institución 100% gratuita. Párvulos NT1 y NT2, Básica, Media y Educación de Adultos.',
+    ]
+    const oldSlideTitle = 'Educación\nHumanista Laica'
+    const slides =
+      Array.isArray(parsed.slides) && parsed.slides.length === DEFAULT_CUSTOMIZER_DATA.slides.length
+        ? (parsed.slides.map((slide, i) =>
+            oldSlideSubtitles.includes(slide.subtitle) || slide.title === oldSlideTitle
+              ? {
+                  ...slide,
+                  title: slide.title === oldSlideTitle ? DEFAULT_CUSTOMIZER_DATA.slides[i].title : slide.title,
+                  subtitle: oldSlideSubtitles.includes(slide.subtitle)
+                    ? DEFAULT_CUSTOMIZER_DATA.slides[i].subtitle
+                    : slide.subtitle,
+                }
+              : slide,
+          ) as CustomizerData['slides'])
+        : DEFAULT_CUSTOMIZER_DATA.slides
+
+    return {
+      ...DEFAULT_CUSTOMIZER_DATA,
+      ...parsed,
+      niveles,
+      stats,
+      galeria,
+      slides,
+    }
+  } catch {
+    return DEFAULT_CUSTOMIZER_DATA
+  }
+}
 
 interface CustomizerContextState {
   data: CustomizerData
@@ -474,24 +567,7 @@ interface CustomizerContextState {
 const CustomizerContext = createContext<CustomizerContextState | null>(null)
 
 export function CustomizerProvider({ children }: { children: React.ReactNode }) {
-  const [data, setData] = useState<CustomizerData>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        return {
-          ...DEFAULT_CUSTOMIZER_DATA,
-          ...parsed,
-          galeria: Array.isArray(parsed.galeria) && parsed.galeria.length > 0
-            ? parsed.galeria
-            : DEFAULT_CUSTOMIZER_DATA.galeria,
-        }
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return DEFAULT_CUSTOMIZER_DATA
-  })
+  const [data, setData] = useState<CustomizerData>(loadCustomizerData)
 
   const [messages, setMessages] = useState<ContactSubmission[]>(() => {
     try {

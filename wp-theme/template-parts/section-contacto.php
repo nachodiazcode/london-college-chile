@@ -6,9 +6,8 @@ $phone          = lc_option( 'lc_phone', '+56 2 2282 3235' );
 $phone_link     = lc_option( 'lc_phone_link', '+56222823235' );
 $whatsapp       = lc_option( 'lc_whatsapp', '56222823235' );
 $email          = lc_option( 'lc_email', 'contacto@londoncollege.cl' );
-$addr_main      = lc_option( 'lc_address_main', 'Gral. Arriagada #752, La Florida' );
-$addr_med       = lc_option( 'lc_address_med', 'San José De La Estrella #603' );
-$schedule       = lc_option( 'lc_schedule', 'Lunes a Viernes: 08:00 a 17:30 hrs' );
+$addr_main      = lc_option( 'lc_address_main', 'San José de la Estrella #603, La Florida' );
+$schedule       = lc_option( 'lc_schedule', 'Lunes a Jueves: 08:00 a 17:30 hrs · Viernes: 08:00 a 14:00 hrs' );
 $admission_year = lc_option( 'lc_admission_yr', '2027' );
 $map_url        = lc_option( 'lc_map_url', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3327.7!2d-70.58!3d-33.52!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zLTMzLjUyLC03MC41OA!5e0!3m2!1ses!2scl!4v1' );
 ?>
@@ -23,7 +22,7 @@ $map_url        = lc_option( 'lc_map_url', 'https://www.google.com/maps/embed?pb
             </h2>
             <div class="w-20 h-1 bg-gradient-to-r from-[#C41E24] via-amber-400 to-[#1B3A6B] mx-auto mt-4 rounded-full"></div>
             <p class="mt-4 text-slate-600 dark:text-gray-300 max-w-xl mx-auto text-sm sm:text-base font-light">
-                <?php echo esc_html( lc_option( 'lc_contact_subheading', 'Estamos a tu disposición para orientarte sobre vacantes, requisitos y visitas guiadas a nuestras sedes.' ) ); ?>
+                <?php echo esc_html( lc_option( 'lc_contact_subheading', 'Estamos a tu disposición para orientarte sobre vacantes, requisitos y visitas guiadas a nuestro colegio.' ) ); ?>
             </p>
         </div>
 
@@ -69,9 +68,8 @@ $map_url        = lc_option( 'lc_map_url', 'https://www.google.com/maps/embed?pb
                             <svg class="w-5 h-5 text-[#1B3A6B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
                         </div>
                         <div>
-                            <h4 class="font-serif-prestige font-bold text-sm text-[#0D2240] dark:text-white">Sede Básica &amp; Sede Media</h4>
+                            <h4 class="font-serif-prestige font-bold text-sm text-[#0D2240] dark:text-white">Dirección</h4>
                             <p class="text-sm text-slate-600 dark:text-gray-300 font-medium"><?php echo esc_html( $addr_main ); ?></p>
-                            <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5"><?php echo esc_html( $addr_med ); ?></p>
                         </div>
                     </div>
                 </div>

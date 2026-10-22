@@ -19,13 +19,13 @@ export const SLIDES = [
   },
   {
     img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80',
-    title: 'Educación\nHumanista Laica',
+    title: 'Educación Científico-Humanista\ny Técnico-Profesional',
     subtitle: 'Contribuimos a la formación integral de estudiantes que optan libremente por la superación.',
   },
   {
     img: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1600&q=80',
     title: 'Admisión\n2027 Abierta',
-    subtitle: 'Institución 100% gratuita. Básica, Media y Educación de Adultos.',
+    subtitle: 'Institución 100% gratuita. Pre Básica (NT1 y NT2), Básica, Media y Educación de Adultos.',
   },
 ]
 
@@ -34,6 +34,13 @@ export const SLIDES = [
 /* ------------------------------------------------------------------ */
 
 export const NIVELES = [
+  {
+    icon: Heart,
+    title: 'Enseñanza Pre Básica',
+    desc: 'Educación Parvularia para NT1 y NT2, con juego, lenguaje y un ambiente seguro antes de 1° Básico.',
+    color: '#0F6E56',
+    img: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&q=80',
+  },
   {
     icon: BookOpen,
     title: 'Enseñanza Básica',
@@ -44,14 +51,14 @@ export const NIVELES = [
   {
     icon: GraduationCap,
     title: 'Enseñanza Media',
-    desc: 'Desarrollo humanístico-científico y técnico profesional: Gastronomía, RRHH y Contabilidad.',
+    desc: 'Formación Técnico-Profesional en 3 modalidades: Gastronomía, RRHH y Contabilidad.',
     color: '#C41E24',
     img: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&q=80',
   },
   {
     icon: Users,
     title: 'Formación de Adultos',
-    desc: 'Oportunidades reales de superación y nivelación de estudios en horario vespertino.',
+    desc: 'Jornada vespertina con nivelación de estudios y 2 especialidades: Cuidados del Adulto Mayor y Manipulación de Alimentos.',
     color: '#D4A843',
     img: 'https://images.unsplash.com/photo-1513258496099-48168024aec0?w=600&q=80',
   },
@@ -77,6 +84,7 @@ export const NAV_LINKS = [
   { label: 'Corporación', href: '/corporacion', route: 'corporacion' as const },
   { label: 'Admisión', href: '/admision', route: 'admision' as const },
   { label: 'Sellos', href: '/sellos', route: 'sellos' as const },
+  { label: 'PIE', href: '/pie', route: 'pie' as const },
   { label: 'Comunidad', href: '/comunidad', route: 'comunidad' as const },
   { label: 'Galería', href: '/galeria', route: 'galeria' as const },
   { label: 'Contacto', href: '/contacto', route: 'contacto' as const },
@@ -88,9 +96,9 @@ export const NAV_LINKS = [
 
 export const STATS = [
   { n: '550+', label: 'Alumnos' },
-  { n: '3', label: 'Especialidades TP' },
+  { n: '3', label: 'Modalidades TP' },
   { n: '75+', label: 'Profesionales' },
-  { n: '2', label: 'Sedes en La Florida' },
+  { n: '30+', label: 'Años en La Florida' },
 ]
 
 /* ------------------------------------------------------------------ */

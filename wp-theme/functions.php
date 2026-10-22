@@ -118,6 +118,9 @@ function lc_resolve_url( $raw_url, $default_slug = 'contacto' ) {
     if ( '#accesos' === $clean || '#comunidad' === $clean || '/comunidad' === $clean ) {
         return lc_page_url( 'comunidad' );
     }
+    if ( '#pie' === $clean || '/pie' === $clean ) {
+        return lc_page_url( 'pie' );
+    }
     if ( '#galeria' === $clean || '/galeria' === $clean ) {
         return lc_page_url( 'galeria' );
     }
@@ -128,10 +131,10 @@ function lc_resolve_url( $raw_url, $default_slug = 'contacto' ) {
 }
 
 /**
- * Crea automáticamente las 6 páginas interiores de WordPress al activar o inicializar el tema
+ * Crea automáticamente las 7 páginas interiores de WordPress al activar o inicializar el tema
  */
 function london_college_ensure_multipage_setup() {
-    if ( get_option( 'lc_multipage_seeded_v3' ) ) {
+    if ( get_option( 'lc_multipage_seeded_v4' ) ) {
         return;
     }
 
@@ -147,6 +150,10 @@ function london_college_ensure_multipage_setup() {
         'sellos'      => array(
             'title'    => 'Sellos',
             'template' => 'page-sellos.php',
+        ),
+        'pie'         => array(
+            'title'    => 'Programa de Integración Escolar',
+            'template' => 'page-pie.php',
         ),
         'galeria'     => array(
             'title'    => 'Galería',
@@ -180,7 +187,7 @@ function london_college_ensure_multipage_setup() {
         }
     }
 
-    update_option( 'lc_multipage_seeded_v3', 1 );
+    update_option( 'lc_multipage_seeded_v4', 1 );
 }
 add_action( 'init', 'london_college_ensure_multipage_setup' );
 
@@ -246,10 +253,9 @@ function london_college_customize_register( $wp_customize ) {
     $add_field( 'lc_sec_info', 'lc_whatsapp', 'Número WhatsApp (solo dígitos)', '56222823235' );
     $add_field( 'lc_sec_info', 'lc_email', 'Correo Electrónico', 'contacto@londoncollege.cl' );
     $add_field( 'lc_sec_info', 'lc_location_short', 'Ubicación corta (TopBar)', 'La Florida, Santiago' );
-    $add_field( 'lc_sec_info', 'lc_address_main', 'Dirección Sede Central / Básica', 'Gral. Arriagada #752, La Florida' );
-    $add_field( 'lc_sec_info', 'lc_address_med', 'Dirección Sede Media y Adultos', 'San José De La Estrella #603' );
-    $add_field( 'lc_sec_info', 'lc_schedule', 'Horario de Atención (Contacto)', 'Lunes a Viernes: 08:00 a 17:30 hrs' );
-    $add_field( 'lc_sec_info', 'lc_schedule_short', 'Horario corto (Footer)', 'Lun–Vie: 08:00–18:00' );
+    $add_field( 'lc_sec_info', 'lc_address_main', 'Dirección del Colegio', 'San José de la Estrella #603, La Florida' );
+    $add_field( 'lc_sec_info', 'lc_schedule', 'Horario de Atención (Contacto)', 'Lunes a Jueves: 08:00 a 17:30 hrs · Viernes: 08:00 a 14:00 hrs' );
+    $add_field( 'lc_sec_info', 'lc_schedule_short', 'Horario corto (Footer)', 'Lun–Jue: 08:00–18:00 · Vie: 08:00–14:00' );
     $add_field( 'lc_sec_info', 'lc_instagram', 'URL Instagram', 'https://www.instagram.com/londoncollege_oficial/', 'url' );
     $add_field( 'lc_sec_info', 'lc_facebook', 'URL Facebook', '#' );
     $add_field( 'lc_sec_info', 'lc_footer_desc', 'Descripción en Pie de Página', 'Comunidad educativa laica y humanista, comprometida con el desarrollo integral y técnico de sus estudiantes desde 1990.', 'textarea' );
@@ -277,13 +283,13 @@ function london_college_customize_register( $wp_customize ) {
             'img'      => 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600&q=80',
         ),
         2 => array(
-            'title'    => 'Educación Humanista Laica',
+            'title'    => 'Educación Científico-Humanista y Técnico-Profesional',
             'subtitle' => 'Contribuimos a la formación integral de estudiantes que optan libremente por la superación.',
             'img'      => 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80',
         ),
         3 => array(
             'title'    => 'Admisión 2027 Abierta',
-            'subtitle' => 'Institución 100% gratuita. Básica, Media y Educación de Adultos.',
+            'subtitle' => 'Institución 100% gratuita. Pre Básica (NT1 y NT2), Básica, Media y Educación de Adultos.',
             'img'      => 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1600&q=80',
         ),
     );
@@ -302,9 +308,9 @@ function london_college_customize_register( $wp_customize ) {
     ) );
     $default_stats = array(
         1 => array( '550+', 'Alumnos' ),
-        2 => array( '3', 'Especialidades TP' ),
+        2 => array( '3', 'Modalidades TP' ),
         3 => array( '75+', 'Profesionales' ),
-        4 => array( '2', 'Sedes en La Florida' ),
+        4 => array( '30+', 'Años en La Florida' ),
     );
     foreach ( $default_stats as $i => $st ) {
         $add_field( 'lc_sec_stats', "lc_stat_{$i}_num", "Métrica {$i}: Número", $st[0] );
@@ -318,7 +324,7 @@ function london_college_customize_register( $wp_customize ) {
         'title' => __( '4. Oferta Formativa (Niveles)', 'london-college' ),
         'panel' => 'lc_panel',
     ) );
-    $add_field( 'lc_sec_niveles', 'lc_niveles_kicker', 'Subtítulo Superior', 'Excelencia & Vocación' );
+    $add_field( 'lc_sec_niveles', 'lc_niveles_kicker', 'Subtítulo Superior', 'Compromiso & Vocación' );
     $add_field( 'lc_sec_niveles', 'lc_niveles_heading', 'Título Principal', 'Nuestra Oferta Formativa' );
 
     $default_niveles = array(
@@ -334,23 +340,33 @@ function london_college_customize_register( $wp_customize ) {
         ),
         2 => array(
             'title' => 'Enseñanza Media',
-            'tag'   => 'Técnico-Profesional · 3 Menciones',
-            'desc'  => 'Desarrollo humanístico-científico y técnico profesional: Gastronomía, RRHH y Contabilidad.',
+            'tag'   => 'Técnico-Profesional · 3 Modalidades',
+            'desc'  => 'Formación Técnico-Profesional en 3 modalidades: Gastronomía, Recursos Humanos y Contabilidad.',
             'color' => '#C41E24',
             'img'   => 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&q=80',
-            'f1'    => 'Gastronomía, RRHH y Contabilidad',
+            'f1'    => 'Modalidades: Gastronomía, RRHH y Contabilidad',
             'f2'    => 'Convenios de práctica y titulación técnica',
             'f3'    => 'Preparación PAES y vocacional continua',
         ),
         3 => array(
             'title' => 'Formación de Adultos',
-            'tag'   => 'Jornada Vespertina Flexible',
-            'desc'  => 'Oportunidades reales de superación y nivelación de estudios en horario vespertino.',
+            'tag'   => 'Jornada Vespertina · 2 Especialidades',
+            'desc'  => 'Nivelación de estudios en horario vespertino, con dos especialidades: Cuidados del Adulto Mayor y Manipulación de Alimentos.',
             'color' => '#D4A843',
             'img'   => 'https://images.unsplash.com/photo-1513258496099-48168024aec0?w=600&q=80',
-            'f1'    => 'Nivelación y culminación de estudios',
-            'f2'    => 'Horarios diseñados para trabajadores',
-            'f3'    => 'Acompañamiento docente cercano y humano',
+            'f1'    => 'Especialidad Cuidados del Adulto Mayor',
+            'f2'    => 'Especialidad Manipulación de Alimentos',
+            'f3'    => 'Horarios pensados para quienes trabajan',
+        ),
+        4 => array(
+            'title' => 'Enseñanza Pre Básica',
+            'tag'   => 'Pre Básica (NT1 y NT2) · 100% Gratuito',
+            'desc'  => 'Educación Parvularia para Nivel de Transición 1 y 2, con juego, lenguaje y un ambiente seguro antes de entrar a 1° Básico.',
+            'color' => '#0F6E56',
+            'img'   => 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&q=80',
+            'f1'    => 'NT1 (pre-kínder) y NT2 (kínder)',
+            'f2'    => 'Juego, lenguaje y vínculo familiar',
+            'f3'    => 'Transición acompañada a Enseñanza Básica',
         ),
     );
     foreach ( $default_niveles as $i => $nv ) {
@@ -367,21 +383,21 @@ function london_college_customize_register( $wp_customize ) {
     }
 
     /* ------------------------------------------------------------------ */
-    /* SECCIÓN 5: Palabras de Rectoría                                    */
+    /* SECCIÓN 5: Palabras de Dirección                                    */
     /* ------------------------------------------------------------------ */
     $wp_customize->add_section( 'lc_sec_director', array(
-        'title' => __( '5. Palabras de Rectoría', 'london-college' ),
+        'title' => __( '5. Palabras de Dirección', 'london-college' ),
         'panel' => 'lc_panel',
     ) );
     $add_field( 'lc_sec_director', 'lc_dir_kicker', 'Subtítulo Superior', 'Liderazgo Educacional' );
-    $add_field( 'lc_sec_director', 'lc_dir_heading', 'Título Principal', 'Palabras de Rectoría' );
-    $add_field( 'lc_sec_director', 'lc_dir_img', 'Fotografía de Rectoría', 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=700&q=80', 'image' );
+    $add_field( 'lc_sec_director', 'lc_dir_heading', 'Título Principal', 'Palabras de Dirección' );
+    $add_field( 'lc_sec_director', 'lc_dir_img', 'Fotografía de Dirección', 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=700&q=80', 'image' );
     $add_field( 'lc_sec_director', 'lc_dir_quote', 'Cita Destacada Flotante', 'Formar personas íntegras con empatía, disciplina y superación continua.', 'textarea' );
     $add_field( 'lc_sec_director', 'lc_dir_p1', 'Saludo Inicial', 'Estimados padres, apoderados y estudiantes de nuestra querida comunidad:' );
     $add_field( 'lc_sec_director', 'lc_dir_p2', 'Párrafo 1', 'Es un honor darles la más cálida bienvenida al Centro Educacional London College. Durante más de tres décadas, nuestra vocación ha sido brindar una educación pública de excelencia, formativa, inclusiva y con un profundo sentido de pertenencia.', 'textarea' );
     $add_field( 'lc_sec_director', 'lc_dir_p3', 'Párrafo 2', 'Nuestra propuesta pedagógica no se limita a resultados académicos; cultivamos el talento, la empatía y la responsabilidad cívica para que nuestros graduados lideren positivamente sus vidas y el desarrollo del país.', 'textarea' );
-    $add_field( 'lc_sec_director', 'lc_rector_name', 'Nombre de Rectoría', 'Héctor Valenzuela B.' );
-    $add_field( 'lc_sec_director', 'lc_rector_role', 'Cargo de Rectoría', 'Rector & Sostenedor Institucional' );
+    $add_field( 'lc_sec_director', 'lc_rector_name', 'Nombre de Dirección', 'Héctor Valenzuela B.' );
+    $add_field( 'lc_sec_director', 'lc_rector_role', 'Cargo de Dirección', 'Director & Sostenedor Institucional' );
     $add_field( 'lc_sec_director', 'lc_dir_btn_text', 'Texto Botón', 'Conocer Ideario Valórico' );
     $add_field( 'lc_sec_director', 'lc_dir_btn_url', 'Enlace Botón', '#sellos' );
 
@@ -439,7 +455,7 @@ function london_college_customize_register( $wp_customize ) {
     $add_field( 'lc_sec_cta', 'lc_cta_heading', 'Título CTA', 'Sé Parte de la Familia London College' );
     $add_field( 'lc_sec_cta', 'lc_cta_subheading', 'Subtítulo CTA', 'Educación 100% gratuita, valores sólidos y excelencia técnico-profesional en La Florida. Sigue estos 3 sencillos pasos:', 'textarea' );
     $add_field( 'lc_sec_cta', 'lc_cta_step1_title', 'Paso 01: Título', 'Postulación SAE' );
-    $add_field( 'lc_sec_cta', 'lc_cta_step1_desc', 'Paso 01: Descripción', 'Inscribe a tu hijo(a) mediante la plataforma oficial del MINEDUC seleccionando nuestras sedes.', 'textarea' );
+    $add_field( 'lc_sec_cta', 'lc_cta_step1_desc', 'Paso 01: Descripción', 'Inscribe a tu hijo(a) mediante la plataforma oficial del MINEDUC seleccionando nuestro establecimiento.', 'textarea' );
     $add_field( 'lc_sec_cta', 'lc_cta_step2_title', 'Paso 02: Título', 'Recepción & Guía' );
     $add_field( 'lc_sec_cta', 'lc_cta_step2_desc', 'Paso 02: Descripción', 'Nuestro equipo te contactará para guiarte en los antecedentes y documentación requerida.', 'textarea' );
     $add_field( 'lc_sec_cta', 'lc_cta_step3_title', 'Paso 03: Título', 'Matrícula Gratuita' );
@@ -449,7 +465,7 @@ function london_college_customize_register( $wp_customize ) {
 
     $add_field( 'lc_sec_cta', 'lc_contact_kicker', 'Subtítulo Sección Contacto', 'Atención a la Comunidad' );
     $add_field( 'lc_sec_cta', 'lc_contact_heading', 'Título Sección Contacto', 'Canales de Contacto & Admisión' );
-    $add_field( 'lc_sec_cta', 'lc_contact_subheading', 'Descripción Sección Contacto', 'Estamos a tu disposición para orientarte sobre vacantes, requisitos y visitas guiadas a nuestras sedes.', 'textarea' );
+    $add_field( 'lc_sec_cta', 'lc_contact_subheading', 'Descripción Sección Contacto', 'Estamos a tu disposición para orientarte sobre vacantes, requisitos y visitas guiadas a nuestro colegio.', 'textarea' );
 
     /* ------------------------------------------------------------------ */
     /* SECCIÓN 9: Galería de Imágenes Institucional                       */
@@ -464,14 +480,14 @@ function london_college_customize_register( $wp_customize ) {
 
     $default_galeria = array(
         1 => array(
-            'title' => 'Campus y Patio Central Sede Básica',
+            'title' => 'Campus y Patio Central',
             'cat'   => 'Infraestructura',
             'desc'  => 'Espacios amplios, seguros y áreas de recreación diseñadas para la sana convivencia de nuestros estudiantes de 1° a 8° Básico en La Florida.',
             'img'   => 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1000&q=80',
         ),
         2 => array(
             'title' => 'Taller Práctico de Gastronomía TP',
-            'cat'   => 'Especialidades TP',
+            'cat'   => 'Modalidades TP',
             'desc'  => 'Estudiantes de III y IV Medio desarrollando técnicas de alta cocina y pastelería en cocinas equipadas con estándar profesional.',
             'img'   => 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1000&q=80',
         ),
@@ -483,7 +499,7 @@ function london_college_customize_register( $wp_customize ) {
         ),
         4 => array(
             'title' => 'Laboratorio de Contabilidad y Gestión RRHH',
-            'cat'   => 'Especialidades TP',
+            'cat'   => 'Modalidades TP',
             'desc'  => 'Práctica en software ERP, gestión tributaria y legislación laboral para una inserción laboral y continuidad de estudios exitosa.',
             'img'   => 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=1000&q=80',
         ),
@@ -506,6 +522,19 @@ function london_college_customize_register( $wp_customize ) {
         $add_field( 'lc_sec_galeria', "lc_galeria_{$i}_desc", "Foto {$i}: Descripción", $g['desc'], 'textarea' );
         $add_field( 'lc_sec_galeria', "lc_galeria_{$i}_img", "Foto {$i}: Imagen", $g['img'], 'image' );
     }
+
+    /* ------------------------------------------------------------------ */
+    /* SECCIÓN 10: Programa de Integración Escolar (PIE)                  */
+    /* ------------------------------------------------------------------ */
+    $wp_customize->add_section( 'lc_sec_pie', array(
+        'title' => __( '10. Programa de Integración (PIE)', 'london-college' ),
+        'panel' => 'lc_panel',
+    ) );
+    $add_field( 'lc_sec_pie', 'lc_pie_kicker', 'Subtítulo Superior', 'Educación Inclusiva · Decreto 170' );
+    $add_field( 'lc_sec_pie', 'lc_pie_heading', 'Título Principal', 'Programa de Integración Escolar' );
+    $add_field( 'lc_sec_pie', 'lc_pie_subheading', 'Descripción del Banner', 'Apoyos especializados para estudiantes con Necesidades Educativas Especiales, desde Pre Básica hasta IV° Medio, dentro y fuera del aula.', 'textarea' );
+    $add_field( 'lc_sec_pie', 'lc_pie_intro_1', '¿Qué es el PIE? (Párrafo 1)', 'El Programa de Integración Escolar es una estrategia inclusiva del sistema escolar que entrega apoyos adicionales a estudiantes con Necesidades Educativas Especiales (NEE), para que participen y aprendan en igualdad de oportunidades junto a sus compañeros.', 'textarea' );
+    $add_field( 'lc_sec_pie', 'lc_pie_intro_2', '¿Qué es el PIE? (Párrafo 2)', 'En London College acompañamos a estudiantes desde Pre Básica hasta IV° Medio, trabajando en conjunto con docentes, asistentes de la educación y familias.', 'textarea' );
 }
 add_action( 'customize_register', 'london_college_customize_register' );
 

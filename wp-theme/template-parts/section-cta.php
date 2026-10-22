@@ -34,7 +34,7 @@ $contacto_url   = lc_page_url( 'contacto' );
             <div class="bg-black/20 backdrop-blur-sm border border-white/15 rounded-2xl p-5 hover:bg-black/30 transition-all">
                 <div class="text-amber-300 font-mono text-xs font-bold uppercase tracking-wider mb-1">Paso 01</div>
                 <div class="text-white font-bold text-base mb-1"><?php echo esc_html( lc_option( 'lc_cta_step1_title', 'Postulación SAE' ) ); ?></div>
-                <p class="text-xs text-white/80 leading-relaxed"><?php echo esc_html( lc_option( 'lc_cta_step1_desc', 'Inscribe a tu hijo(a) mediante la plataforma oficial del MINEDUC seleccionando nuestras sedes.' ) ); ?></p>
+                <p class="text-xs text-white/80 leading-relaxed"><?php echo esc_html( lc_option( 'lc_cta_step1_desc', 'Inscribe a tu hijo(a) mediante la plataforma oficial del MINEDUC seleccionando nuestro establecimiento.' ) ); ?></p>
             </div>
 
             <div class="bg-black/20 backdrop-blur-sm border border-white/15 rounded-2xl p-5 hover:bg-black/30 transition-all">

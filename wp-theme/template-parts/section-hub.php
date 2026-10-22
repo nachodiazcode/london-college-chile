@@ -6,16 +6,16 @@ $admission_year = lc_option( 'lc_admission_yr', '2027' );
 $hub_pages = array(
     array(
         'slug'   => 'corporacion',
-        'title'  => 'Corporación & Rectoría',
+        'title'  => 'Corporación & Dirección',
         'tag'    => 'Nuestra Identidad',
-        'desc'   => 'Conoce las palabras de Rectoría, nuestra historia desde 1990, misión, visión y sedes en La Florida.',
+        'desc'   => 'Conoce las palabras de Dirección, nuestra historia desde 1990, misión, visión y nuestra sede en La Florida.',
         'accent' => 'from-[#1B3A6B] to-[#0D2240]',
     ),
     array(
         'slug'   => 'admision',
         'title'  => 'Admisión ' . $admission_year . ' & Niveles',
         'tag'    => '100% Gratuito · SAE',
-        'desc'   => 'Enseñanza Básica, Media Técnico-Profesional (Gastronomía, RRHH y Contabilidad) y Educación de Adultos.',
+        'desc'   => 'Pre Básica (NT1 y NT2), Enseñanza Básica, Media Técnico-Profesional (3 modalidades) y Educación de Adultos vespertina.',
         'accent' => 'from-[#C41E24] to-[#961217]',
     ),
     array(
@@ -24,6 +24,13 @@ $hub_pages = array(
         'tag'    => 'Pilares Formativos',
         'desc'   => 'Descubre los 4 sellos institucionales, el Programa de Integración Escolar (PIE) y formación ciudadana.',
         'accent' => 'from-[#D4A843] to-[#b5892b]',
+    ),
+    array(
+        'slug'   => 'pie',
+        'title'  => 'Programa de Integración (PIE)',
+        'tag'    => 'Educación Inclusiva',
+        'desc'   => 'Apoyo a estudiantes con Necesidades Educativas Especiales desde Pre Básica hasta IV° Medio, con equipo multidisciplinario.',
+        'accent' => 'from-[#0F6E56] to-[#1B3A6B]',
     ),
     array(
         'slug'   => 'galeria',
@@ -41,7 +48,7 @@ $hub_pages = array(
     ),
     array(
         'slug'   => 'contacto',
-        'title'  => 'Contacto & Sedes',
+        'title'  => 'Contacto & Ubicación',
         'tag'    => 'Atención Apoderados',
         'desc'   => 'Formulario directo a Secretaría Académica, teléfonos, WhatsApp institucional, horarios y mapa de ubicación.',
         'accent' => 'from-[#C41E24] to-[#1B3A6B]',

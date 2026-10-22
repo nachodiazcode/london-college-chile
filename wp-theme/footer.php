@@ -6,9 +6,8 @@ $college_name   = lc_option( 'lc_college_name', 'London College' );
 $college_sub    = lc_option( 'lc_college_sub', 'Centro Educacional' );
 $phone          = lc_option( 'lc_phone', '+56 2 2282 3235' );
 $email          = lc_option( 'lc_email', 'contacto@londoncollege.cl' );
-$addr_main      = lc_option( 'lc_address_main', 'Gral. Arriagada #752, La Florida' );
-$addr_med       = lc_option( 'lc_address_med', 'San José De La Estrella #603' );
-$schedule_short = lc_option( 'lc_schedule_short', 'Lun–Vie: 08:00–18:00' );
+$addr_main      = lc_option( 'lc_address_main', 'San José de la Estrella #603, La Florida' );
+$schedule_short = lc_option( 'lc_schedule_short', 'Lun–Jue: 08:00–18:00 · Vie: 08:00–14:00' );
 $admission_year = lc_option( 'lc_admission_yr', '2027' );
 $instagram      = lc_option( 'lc_instagram', 'https://www.instagram.com/londoncollege_oficial/' );
 $facebook       = lc_option( 'lc_facebook', '#' );
@@ -58,21 +57,13 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
                 </div>
             </div>
 
-            <!-- Sedes -->
+            <!-- Sede -->
             <div>
-                <h4 class="font-semibold mb-4 text-sm">Sedes</h4>
+                <h4 class="font-semibold mb-4 text-sm">Nuestra Sede</h4>
                 <div class="space-y-3 text-sm text-gray-400">
                     <div>
-                        <div class="font-medium text-gray-300">Sede Básica</div>
+                        <div class="font-medium text-gray-300">Pre Básica, Básica, Media y Adultos</div>
                         <div><?php echo esc_html( $addr_main ); ?></div>
-                    </div>
-                    <div>
-                        <div class="font-medium text-gray-300">Sede Media</div>
-                        <div><?php echo esc_html( $addr_med ); ?></div>
-                    </div>
-                    <div>
-                        <div class="font-medium text-gray-300">Sede Adultos</div>
-                        <div><?php echo esc_html( $addr_med ); ?></div>
                     </div>
                 </div>
             </div>
@@ -82,12 +73,13 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
                 <h4 class="font-semibold mb-4 text-sm">Páginas Institucionales</h4>
                 <ul class="space-y-2.5 text-sm text-gray-400">
                     <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-white transition-colors">Inicio</a></li>
-                    <li><a href="<?php echo esc_url( lc_page_url( 'corporacion' ) ); ?>" class="hover:text-white transition-colors">Corporación &amp; Rectoría</a></li>
+                    <li><a href="<?php echo esc_url( lc_page_url( 'corporacion' ) ); ?>" class="hover:text-white transition-colors">Corporación &amp; Dirección</a></li>
                     <li><a href="<?php echo esc_url( lc_page_url( 'admision' ) ); ?>" class="hover:text-white transition-colors">Admisión <?php echo esc_html( $admission_year ); ?> &amp; Niveles</a></li>
                     <li><a href="<?php echo esc_url( lc_page_url( 'sellos' ) ); ?>" class="hover:text-white transition-colors">Sellos Educativos (PEI)</a></li>
+                    <li><a href="<?php echo esc_url( lc_page_url( 'pie' ) ); ?>" class="hover:text-white transition-colors">Programa de Integración (PIE)</a></li>
                     <li><a href="<?php echo esc_url( lc_page_url( 'galeria' ) ); ?>" class="hover:text-white transition-colors">Galería de Imágenes</a></li>
                     <li><a href="<?php echo esc_url( lc_page_url( 'comunidad' ) ); ?>" class="hover:text-white transition-colors">Comunidad &amp; Portales</a></li>
-                    <li><a href="<?php echo esc_url( lc_page_url( 'contacto' ) ); ?>" class="hover:text-white transition-colors">Contacto &amp; Sedes</a></li>
+                    <li><a href="<?php echo esc_url( lc_page_url( 'contacto' ) ); ?>" class="hover:text-white transition-colors">Contacto &amp; Ubicación</a></li>
                 </ul>
             </div>
 

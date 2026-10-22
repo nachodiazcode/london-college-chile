@@ -13,13 +13,13 @@ $slides = array(
     ),
     array(
         'img'      => lc_option( 'lc_slide_2_img', 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80' ),
-        'title'    => lc_option( 'lc_slide_2_title', 'Educación Humanista Laica' ),
+        'title'    => lc_option( 'lc_slide_2_title', 'Educación Científico-Humanista y Técnico-Profesional' ),
         'subtitle' => lc_option( 'lc_slide_2_subtitle', 'Contribuimos a la formación integral de estudiantes que optan libremente por la superación.' ),
     ),
     array(
         'img'      => lc_option( 'lc_slide_3_img', 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1600&q=80' ),
         'title'    => lc_option( 'lc_slide_3_title', 'Admisión ' . $admission_year . ' Abierta' ),
-        'subtitle' => lc_option( 'lc_slide_3_subtitle', 'Institución 100% gratuita. Básica, Media y Educación de Adultos.' ),
+        'subtitle' => lc_option( 'lc_slide_3_subtitle', 'Institución 100% gratuita. Pre Básica (NT1 y NT2), Básica, Media y Educación de Adultos.' ),
     ),
 );
 

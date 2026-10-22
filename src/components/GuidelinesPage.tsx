@@ -76,9 +76,9 @@ const GUIDELINES_DATA: GuidelineItem[] = [
     id: 'tp-presentation',
     category: 'copy',
     categoryLabel: 'Jerarquía de Contenido',
-    title: 'Presentación de Especialidades Técnico-Profesionales',
+    title: 'Presentación de Modalidades Técnico-Profesionales',
     do: {
-      text: 'Presentar las carreras (Gastronomía, RRHH, Contabilidad) en componentes de tarjeta modular con perfil de egreso resumido y campo laboral.',
+      text: 'Presentar las 3 modalidades diurnas (Gastronomía, RRHH, Contabilidad) y las 2 especialidades de noche en tarjetas, con perfil de egreso y campo laboral.',
       reason: 'Facilita la comparación rápida de la oferta técnica y orienta al usuario hacia la información laboral relevante en menos de 10 segundos.',
       example: 'Card modular con imagen del taller, título de técnico medio, 3 competencias centrales y continuidad universitaria.'
     },
@@ -858,7 +858,7 @@ export default function GuidelinesPage() {
                 <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
                   <div className="text-xs font-mono text-slate-400 mb-1">Heading 1 / Heading 2 · font-bold · 28px / 32px</div>
                   <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-                    Niveles Educativos & Especialidades Técnico-Profesionales
+                    Niveles, Modalidades TP y Especialidades de Noche
                   </h2>
                   <p className="text-xs text-slate-500 mt-1">Uso: Títulos de sección principal con ancla de navegación.</p>
                 </div>
@@ -976,7 +976,7 @@ export default function GuidelinesPage() {
                       <span>Aviso de Temporada</span>
                     </div>
                     <p className="text-amber-800 dark:text-amber-200">
-                      Cupos limitados para 3° Medio Técnico en Especialidad de Gastronomía.
+                      Cupos limitados para 3° Medio en la modalidad de Gastronomía.
                     </p>
                   </div>
 
@@ -1015,18 +1015,20 @@ export default function GuidelinesPage() {
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                      Nivel o Especialidad de Interés
+                      Nivel, modalidad o especialidad de interés
                     </label>
                     <select
                       value={demoSelect}
                       onChange={e => setDemoSelect(e.target.value)}
                       className="w-full px-3.5 py-2 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1B3A6B] focus:border-transparent transition-all"
                     >
+                      <option value="prebasica">Pre Básica (NT1 y NT2)</option>
                       <option value="basica">Enseñanza Básica (1° a 8°)</option>
-                      <option value="gastronomia">Media TP - Gastronomía</option>
-                      <option value="rrhh">Media TP - Recursos Humanos</option>
-                      <option value="contabilidad">Media TP - Contabilidad</option>
-                      <option value="adultos">Educación de Adultos (Vespertina)</option>
+                      <option value="gastronomia">Modalidad TP - Gastronomía</option>
+                      <option value="rrhh">Modalidad TP - Recursos Humanos</option>
+                      <option value="contabilidad">Modalidad TP - Contabilidad</option>
+                      <option value="adulto-mayor">Noche - Cuidados del Adulto Mayor</option>
+                      <option value="alimentos">Noche - Manipulación de Alimentos</option>
                     </select>
                   </div>
                 </div>
@@ -1136,7 +1138,7 @@ export default function GuidelinesPage() {
                     Segmentación Curricular Modular
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Estructuración diferenciada por niveles: Básica, Media Técnico-Profesional (Gastronomía, RRHH, Contabilidad) y Educación de Adultos con fichas resumidas.
+                    Pre Básica (NT1 y NT2), Básica, Media en 3 modalidades TP y jornada vespertina con 2 especialidades, cada una con ficha propia.
                   </p>
                 </div>
 

@@ -100,7 +100,7 @@ export default function DefenseGuideModal() {
                   5. Segmentación de Niveles
                 </div>
                 <p className="text-xs text-slate-600">
-                  Diferenciación clara de Enseñanza Básica, Media Técnico-Profesional (Gastronomía, RRHH, Contabilidad) y Educación de Adultos vespertina.
+                  Pre Básica (NT1 y NT2), Básica, Media en 3 modalidades TP (Gastronomía, RRHH y Contabilidad) y jornada de noche con 2 especialidades.
                 </p>
               </div>
 

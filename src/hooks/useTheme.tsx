@@ -9,6 +9,7 @@ export type AppRoute =
   | 'corporacion'
   | 'admision'
   | 'sellos'
+  | 'pie'
   | 'comunidad'
   | 'galeria'
   | 'contacto'
@@ -49,6 +50,9 @@ function detectRoute(): AppRoute {
   }
   if (path.startsWith('/admision') || path.startsWith('/niveles') || hash.includes('admision') || hash.includes('niveles')) {
     return 'admision'
+  }
+  if (path.startsWith('/pie') || hash === '#pie') {
+    return 'pie'
   }
   if (path.startsWith('/sellos') || path.startsWith('/pei') || hash.includes('sellos')) {
     return 'sellos'
@@ -149,6 +153,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         corporacion: '/corporacion',
         admision: '/admision',
         sellos: '/sellos',
+        pie: '/pie',
         comunidad: '/comunidad',
         galeria: '/galeria',
         contacto: '/contacto',
@@ -180,6 +185,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } else if (clean.includes('admision') || clean.includes('niveles')) {
       e.preventDefault()
       navigate('admision')
+    } else if (clean === '#pie' || clean === '/pie') {
+      e.preventDefault()
+      navigate('pie')
     } else if (clean.includes('sellos') || clean.includes('pei')) {
       e.preventDefault()
       navigate('sellos')

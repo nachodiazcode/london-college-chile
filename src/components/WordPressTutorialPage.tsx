@@ -86,7 +86,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
   {
     num: 3,
     code: 'PASO 03 · DATOS INSTITUCIONALES',
-    title: 'Cambiar Teléfonos, WhatsApp, Correo, Sedes y Mapa',
+    title: 'Cambiar Teléfonos, WhatsApp, Correo, Dirección y Mapa',
     subtitle: 'Sección 1: Identidad, Contacto y Pie de Página.',
     customizerSection: 'info',
     summary:
@@ -100,7 +100,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
       {
         badge: '2',
         title: 'Edita Teléfono, WhatsApp y Direcciones',
-        detail: 'Cambia el teléfono visible (+56 2 2282 3235), el número de WhatsApp (solo dígitos: 56222823235) y las direcciones de Sede Básica y Media.',
+        detail: 'Cambia el teléfono visible (+56 2 2282 3235), el número de WhatsApp (solo dígitos: 56222823235) y la dirección del colegio.',
       },
       {
         badge: '3',
@@ -141,7 +141,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
     num: 5,
     code: 'PASO 05 · MÉTRICAS Y OFERTA FORMATIVA',
     title: 'Actualizar Cifras Clave y Tarjetas de Niveles Educativos',
-    subtitle: 'Secciones 3 y 4: Estadísticas y Niveles (Básica, Media TP y Adultos).',
+    subtitle: 'Secciones 3 y 4: Estadísticas y Niveles (Pre Básica, Básica, Media TP y Adultos).',
     customizerSection: 'niveles',
     summary:
       'Mantén al día la cantidad de alumnos, profesionales y las características de Enseñanza Básica, Enseñanza Media Técnico-Profesional y Formación de Adultos.',
@@ -154,7 +154,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
       {
         badge: '2',
         title: 'Personaliza cada tarjeta en "4. Oferta Formativa"',
-        detail: 'Puedes editar el título, etiqueta superior (badge), descripción, color del ícono y fotografía de Básica, Media y Adultos.',
+        detail: 'Puedes editar el título, etiqueta superior (badge), descripción, color del ícono y fotografía de Pre Básica, Básica, Media y Adultos.',
       },
       {
         badge: '3',
@@ -166,17 +166,17 @@ const TUTORIAL_STEPS: TutorialStep[] = [
   },
   {
     num: 6,
-    code: 'PASO 06 · RECTORÍA, SELLOS Y PORTALES',
-    title: 'Modificar Palabras de Rectoría, Sellos y Accesos Rápidos',
+    code: 'PASO 06 · DIRECCIÓN, SELLOS Y PORTALES',
+    title: 'Modificar Palabras de Dirección, Sellos y Accesos Rápidos',
     subtitle: 'Secciones 5, 6 y 7 del Personalizador.',
     customizerSection: 'director',
     summary:
-      'Permite renovar el mensaje de bienvenida de Rectoría, su fotografía, los 4 Sellos Educativos y los enlaces directos a plataformas externas (Aula Virtual, UTP, Notas).',
+      'Permite renovar el mensaje de bienvenida de Dirección, su fotografía, los 4 Sellos Educativos y los enlaces directos a plataformas externas (Aula Virtual, UTP, Notas).',
     instructions: [
       {
         badge: '1',
-        title: 'Sección "5. Palabras de Rectoría"',
-        detail: 'Sube la foto oficial del Rector(a), edita la cita flotante entre comillas, los párrafos del saludo, nombre y cargo.',
+        title: 'Sección "5. Palabras de Dirección"',
+        detail: 'Sube la foto oficial del Director(a), edita la cita flotante entre comillas, los párrafos del saludo, nombre y cargo.',
       },
       {
         badge: '2',
@@ -346,7 +346,7 @@ function AnnotatedScreenshot({ step }: { step: number }) {
                 '2. Hero & Carrusel Principal',
                 '3. Barra de Estadísticas (Métricas)',
                 '4. Oferta Formativa (Niveles)',
-                '5. Palabras de Rectoría',
+                '5. Palabras de Dirección',
                 '6. Sellos Educativos',
                 '7. Accesos Frecuentes',
                 '8. Admisión (CTA) y Contacto',
@@ -430,9 +430,9 @@ function AnnotatedScreenshot({ step }: { step: number }) {
               </div>
             </div>
             <div>
-              <label className="block text-[10px] font-bold text-slate-500 uppercase">Dirección Sede Básica</label>
+              <label className="block text-[10px] font-bold text-slate-500 uppercase">Dirección</label>
               <div className="mt-1 px-2.5 py-1.5 border border-slate-300 rounded text-slate-700">
-                Gral. Arriagada #752, La Florida
+                San José de la Estrella #603, La Florida
               </div>
             </div>
           </div>
@@ -529,7 +529,7 @@ function AnnotatedScreenshot({ step }: { step: number }) {
               </div>
               <div className="p-2 border rounded bg-slate-50">
                 <div className="text-[10px] text-slate-400">Métrica 2</div>
-                <div className="font-bold text-slate-800">3 Especialidades</div>
+                <div className="font-bold text-slate-800">3 Modalidades TP</div>
               </div>
             </div>
             <div className="p-2.5 border-2 border-[#2271b1] rounded-lg space-y-1.5">
@@ -539,7 +539,7 @@ function AnnotatedScreenshot({ step }: { step: number }) {
                   2
                 </span>
               </div>
-              <div className="text-[11px] text-slate-600">Tag: Técnico-Profesional · 3 Menciones</div>
+              <div className="text-[11px] text-slate-600">Tag: Técnico-Profesional · 3 Modalidades</div>
               <div className="text-[11px] text-emerald-700 bg-emerald-50 p-1.5 rounded flex items-center justify-between">
                 <span>✓ Gastronomía, RRHH y Contabilidad</span>
                 <span className="w-5 h-5 rounded-full bg-[#C41E24] text-white font-extrabold text-[10px] flex items-center justify-center">
@@ -552,13 +552,13 @@ function AnnotatedScreenshot({ step }: { step: number }) {
           <div className="col-span-7 bg-slate-100 p-5 flex flex-col justify-center gap-3">
             <div className="grid grid-cols-4 gap-2 bg-[#0A192F] p-3 rounded-xl text-center text-white">
               <div><div className="text-amber-400 font-bold text-sm">550+</div><div className="text-[9px]">Alumnos</div></div>
-              <div><div className="text-amber-400 font-bold text-sm">3</div><div className="text-[9px]">Especialidades</div></div>
+              <div><div className="text-amber-400 font-bold text-sm">3</div><div className="text-[9px]">Modalidades TP</div></div>
               <div><div className="text-amber-400 font-bold text-sm">75+</div><div className="text-[9px]">Profesionales</div></div>
-              <div><div className="text-amber-400 font-bold text-sm">2</div><div className="text-[9px]">Sedes</div></div>
+              <div><div className="text-amber-400 font-bold text-sm">30+</div><div className="text-[9px]">Años</div></div>
             </div>
             <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
               <span className="text-[10px] bg-slate-900 text-white px-2.5 py-0.5 rounded-full">
-                Técnico-Profesional · 3 Menciones
+                Técnico-Profesional · 3 Modalidades
               </span>
               <h4 className="font-bold text-slate-900 mt-1.5">Enseñanza Media</h4>
               <ul className="mt-2 space-y-1 text-xs text-slate-600">
@@ -574,13 +574,13 @@ function AnnotatedScreenshot({ step }: { step: number }) {
         <div className="grid grid-cols-12 min-h-[340px]">
           <div className="col-span-5 bg-white border-r border-slate-300 p-4 space-y-2.5 text-xs">
             <div className="font-bold text-[#2271b1] border-b pb-2 flex items-center justify-between">
-              <span>5. Rectoría, 6. Sellos y 7. Accesos</span>
+              <span>5. Dirección, 6. Sellos y 7. Accesos</span>
               <span className="w-6 h-6 rounded-full bg-[#C41E24] text-white font-extrabold text-xs flex items-center justify-center">
                 1
               </span>
             </div>
             <div className="p-2 border rounded bg-slate-50">
-              <div className="text-[10px] font-bold text-slate-500 uppercase">Nombre de Rectoría</div>
+              <div className="text-[10px] font-bold text-slate-500 uppercase">Nombre de Dirección</div>
               <div className="font-bold text-slate-800">Héctor Valenzuela B.</div>
             </div>
             <div className="p-2 border rounded bg-slate-50 flex items-center justify-between">
@@ -606,11 +606,11 @@ function AnnotatedScreenshot({ step }: { step: number }) {
           <div className="col-span-7 bg-slate-100 p-5 flex flex-col justify-center gap-3">
             <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
               <div className="text-[10px] font-bold text-[#C41E24] uppercase">Liderazgo Educacional</div>
-              <div className="font-serif-prestige font-bold text-lg text-[#0D2240]">Palabras de Rectoría</div>
+              <div className="font-serif-prestige font-bold text-lg text-[#0D2240]">Palabras de Dirección</div>
               <p className="text-xs text-slate-600 mt-1 italic">
                 “Formar personas íntegras con empatía, disciplina y superación continua.”
               </p>
-              <div className="text-xs font-bold text-slate-900 mt-2">Héctor Valenzuela B. · Rector</div>
+              <div className="text-xs font-bold text-slate-900 mt-2">Héctor Valenzuela B. · Director</div>
             </div>
             <div className="grid grid-cols-2 gap-2.5">
               <div className="bg-[#1B3A6B] text-white p-3 rounded-xl text-xs">
@@ -678,7 +678,7 @@ function AnnotatedScreenshot({ step }: { step: number }) {
                     <div className="text-[10px] font-normal text-slate-500">criquelme@outlook.cl</div>
                   </div>
                   <div className="col-span-5 text-slate-600 text-[11px]">
-                    Solicitud de visita guiada a Sede Básica...
+                    Solicitud de visita guiada al colegio...
                   </div>
                   <div className="col-span-3 text-right text-[11px] text-slate-500">Hoy, 14:40</div>
                 </div>
@@ -699,7 +699,7 @@ function AnnotatedScreenshot({ step }: { step: number }) {
               </span>
             </div>
             <div className="p-2.5 rounded-lg border border-slate-200 bg-slate-50 space-y-2 text-[11px]">
-              <div className="font-bold text-slate-700">Fotografía 01: Campus Sede Básica</div>
+              <div className="font-bold text-slate-700">Fotografía 01: Campus Central</div>
               <input
                 readOnly
                 value="Infraestructura"

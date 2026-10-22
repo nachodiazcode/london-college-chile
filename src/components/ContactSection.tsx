@@ -109,7 +109,7 @@ export default function ContactSection() {
                   <MapPin className="w-5 h-5 text-[#1B3A6B]" />
                 </div>
                 <div>
-                  <h4 className={`font-serif-prestige font-bold text-sm ${text1}`}>Dirección Sede Central</h4>
+                  <h4 className={`font-serif-prestige font-bold text-sm ${text1}`}>Dirección</h4>
                   <p className={`text-sm ${text2} font-medium`}>{data.addressMain}</p>
                   <p className="text-[11px] text-slate-400 mt-0.5">Región Metropolitana, Santiago de Chile</p>
                 </div>

@@ -4,16 +4,32 @@ Este directorio contiene la conversión completa de la plantilla React de **Lond
 
 ## 100% Personalizable desde WordPress (`Apariencia > Personalizar`)
 
-Al entrar a **Apariencia > Personalizar > 🏛️ London College (Editar Plantilla)** encontrarás **8 secciones organizadas** para editar absolutamente todo el contenido sin tocar código:
+Al entrar a **Apariencia > Personalizar > 🏛️ London College (Editar Plantilla)** encontrarás **10 secciones** para editar el contenido sin tocar código:
 
-1. **1. Identidad, Contacto y Footer**: Nombre y subtítulo del colegio, año de admisión, teléfono, WhatsApp, correo, direcciones de sedes, horarios, redes sociales (Instagram/Facebook), descripción del pie de página, insignia RBD y URL del mapa de Google Maps.
+1. **1. Identidad, Contacto y Footer**: Nombre y subtítulo del colegio, año de admisión, teléfono, WhatsApp, correo, dirección única (San José de la Estrella #603, La Florida), horarios, redes sociales (Instagram/Facebook), descripción del pie de página, insignia RBD y URL del mapa de Google Maps.
 2. **2. Hero & Carrusel Principal**: Textos del badge superior, botones de acción y los **3 slides completos** (Título, Subtítulo e Imagen de fondo desde la Biblioteca de Medios).
-3. **3. Barra de Estadísticas (Métricas)**: Los 4 indicadores numéricos y sus etiquetas (`550+ Alumnos`, `3 Especialidades TP`, `75+ Profesionales`, `2 Sedes en La Florida`).
-4. **4. Oferta Formativa (Niveles)**: Subtítulo, título general y cada una de las **3 tarjetas** (`Enseñanza Básica`, `Enseñanza Media`, `Formación de Adultos`) con su título, etiqueta superior, descripción, selector de color, fotografía, 3 viñetas y botón.
-5. **5. Palabras de Rectoría**: Fotografía del rector, cita destacada flotante, saludo, párrafos del mensaje, nombre, cargo y botón.
+3. **3. Barra de Estadísticas (Métricas)**: Los 4 indicadores y sus etiquetas (`550+ Alumnos`, `3 Modalidades TP`, `75+ Profesionales`, `30+ Años en La Florida`).
+4. **4. Oferta Formativa (Niveles)**: Subtítulo, título general y las **4 tarjetas** (`Enseñanza Pre Básica` NT1 y NT2, `Enseñanza Básica`, `Enseñanza Media`, `Formación de Adultos`) con título, etiqueta, descripción, color, fotografía, 3 viñetas y botón.
+5. **5. Palabras de Dirección**: Fotografía, cita destacada, saludo, párrafos del mensaje, nombre, cargo y botón.
 6. **6. Sellos Educativos**: Títulos y descripciones de los 4 pilares formativos.
-7. **7. Accesos Frecuentes**: Títulos, subtítulos y enlaces URL de los 4 portales (`UTP`, `Estudiantes`, `Convivencia`, `Apoderados`).
-8. **8. Admisión (CTA) y Sección Contacto**: Etiqueta, título, subtítulo, los **3 pasos de postulación** (`Paso 01`, `Paso 02`, `Paso 03`), botones y encabezados de la sección de contacto.
+7. **7. Accesos Frecuentes**: Títulos, subtítulos y enlaces de los 4 portales (`UTP`, `Estudiantes`, `Convivencia`, `Apoderados`).
+8. **8. Admisión (CTA) y Sección Contacto**: Etiqueta, título, subtítulo, los **3 pasos de postulación**, botones y encabezados de contacto.
+9. **9. Galería de Imágenes**: Textos, categorías y fotografías del álbum institucional.
+10. **10. Programa de Integración (PIE)**: Textos del banner y de la página `/pie`.
+
+## Oferta formativa vigente
+
+Estos nombres son los que pidió el colegio. No intercambiarlos:
+
+- **Enseñanza Pre Básica:** NT1 y NT2.
+- **Enseñanza Media Técnico-Profesional:** 3 **modalidades** (Gastronomía, Recursos Humanos y Contabilidad). No se llaman especialidades.
+- **Jornada vespertina:** 2 **especialidades** (Cuidados del Adulto Mayor y Manipulación de Alimentos).
+- **Sede:** una sola, San José de la Estrella #603, La Florida.
+- **Página PIE:** `/pie`, Programa de Integración Escolar desde Pre Básica hasta IV° Medio.
+
+## Páginas del tema
+
+`Inicio`, `Corporación`, `Admisión`, `Sellos`, `PIE` (`page-pie.php`), `Comunidad`, `Galería` y `Contacto`.
 
 ## Bandeja de Entrada de Consultas (`📩 Mensajes Web`)
 

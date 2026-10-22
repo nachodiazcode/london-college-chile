@@ -1,10 +1,10 @@
-import { ArrowRight, CheckCircle2, BookOpen, GraduationCap, Users } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Baby, BookOpen, GraduationCap, Users } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
 import { useCustomizer } from '../hooks/useCustomizer'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import SectionAnnotation from './SectionAnnotation'
 
-const LEVEL_ICONS = [BookOpen, GraduationCap, Users]
+const LEVEL_ICONS = [Baby, BookOpen, GraduationCap, Users]
 
 export default function NivelesEducativos() {
   const { bg, bgCard, text1, text2, border, wireframe, handleSmartLink } = useTheme()
@@ -17,7 +17,7 @@ export default function NivelesEducativos() {
         <SectionAnnotation
           code="ARQ-03"
           title="Segmentación de Oferta Académica"
-          rationale="Filtra y orienta a 3 perfiles distintos de apoderado: Básica, Media Técnico-Profesional (Gastronomía, RRHH, Contabilidad) y Educación de Adultos vespertina."
+          rationale="Orienta a familias de Pre Básica (NT1 y NT2), Enseñanza Básica, Media Técnico-Profesional (3 modalidades: Gastronomía, RRHH y Contabilidad) y jornada vespertina con las especialidades Cuidados del Adulto Mayor y Manipulación de Alimentos."
         />
 
         <div className="text-center mb-16">
@@ -30,7 +30,7 @@ export default function NivelesEducativos() {
           <div className="w-20 h-1 bg-gradient-to-r from-[#C41E24] via-amber-400 to-[#1B3A6B] mx-auto mt-4 rounded-full" />
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
           {data.niveles.map((n, i) => {
             const IconComp = LEVEL_ICONS[i % LEVEL_ICONS.length]
             return (
@@ -55,14 +55,14 @@ export default function NivelesEducativos() {
                       </span>
                     </div>
 
-                    <div className="absolute bottom-4 left-5 flex items-center gap-3">
+                    <div className="absolute bottom-4 left-5 right-4 flex items-center gap-3">
                       <div
                         className="w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-110"
                         style={{ backgroundColor: wireframe ? '#334155' : n.color }}
                       >
                         <IconComp className="w-6 h-6 text-white" />
                       </div>
-                      <h3 className="text-xl font-bold text-white drop-shadow-md">{n.title}</h3>
+                      <h3 className="text-lg sm:text-xl font-bold text-white drop-shadow-md leading-tight">{n.title}</h3>
                     </div>
                   </div>
 

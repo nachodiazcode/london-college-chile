@@ -49,21 +49,13 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Sedes */}
+          {/* Sede */}
           <div>
-            <h4 className="font-semibold mb-4 text-sm">Sedes</h4>
+            <h4 className="font-semibold mb-4 text-sm">Nuestra Sede</h4>
             <div className="space-y-3 text-sm text-gray-400">
               <div>
-                <div className="font-medium text-gray-300">Sede Básica</div>
+                <div className="font-medium text-gray-300">Pre Básica, Básica, Media y Adultos</div>
                 <div>{data.addressMain}</div>
-              </div>
-              <div>
-                <div className="font-medium text-gray-300">Sede Media</div>
-                <div>{data.addressMed}</div>
-              </div>
-              <div>
-                <div className="font-medium text-gray-300">Sede Adultos</div>
-                <div>{data.addressMed}</div>
               </div>
             </div>
           </div>
@@ -74,12 +66,13 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-gray-400">
               {[
                 { label: 'Inicio', href: '/', route: 'home' as const },
-                { label: 'Corporación & Rectoría', href: '/corporacion', route: 'corporacion' as const },
+                { label: 'Corporación & Dirección', href: '/corporacion', route: 'corporacion' as const },
                 { label: `Admisión ${data.admissionYear} & Niveles`, href: '/admision', route: 'admision' as const },
                 { label: 'Sellos Educativos (PEI)', href: '/sellos', route: 'sellos' as const },
+                { label: 'Programa de Integración (PIE)', href: '/pie', route: 'pie' as const },
                 { label: 'Comunidad & Portales', href: '/comunidad', route: 'comunidad' as const },
                 { label: 'Galería de Imágenes', href: '/galeria', route: 'galeria' as const },
-                { label: 'Contacto & Sedes', href: '/contacto', route: 'contacto' as const },
+                { label: 'Contacto & Ubicación', href: '/contacto', route: 'contacto' as const },
               ].map(l => (
                 <li key={l.label}>
                   <a

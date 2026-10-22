@@ -16,7 +16,7 @@ Antes de proyectar la pantalla, ten claro esto:
 
 ## 🎯 2. Apertura de la Reunión (Tu Pitch de 2 Minutos) ⏱️🎙️
 
-> *"Estimado equipo directivo / sostenedores: Hoy no venimos a mostrarles una maqueta estática en PDF o una plantilla genérica. Les traemos una solución digital viva, pensada 100% para resolver las necesidades reales de London College: captar matrículas 2027, visibilizar la excelencia de sus especialidades técnico-profesionales y entregar un canal de comunicación rápido a los apoderados.*
+> *"Estimado equipo directivo / sostenedores: Hoy no venimos a mostrarles una maqueta estática en PDF o una plantilla genérica. Les traemos una solución digital viva, pensada 100% para resolver las necesidades reales de London College: captar matrículas 2027, visibilizar las modalidades técnico-profesionales y las especialidades de la jornada vespertina, y entregar un canal de comunicación rápido a los apoderados.*
 >
 > *Para asegurar que la estructura responda a sus metas, la revisaremos en formato de prototipo funcional. Al final, los colores y fotos finales se ajustan en un click; lo vital hoy es validar que la ruta que hace un apoderado sea impecable."*
 
@@ -32,7 +32,7 @@ Cuando pregunten el *"¿por qué se hizo así?"*, responde siempre apoyándote e
 | **2** | **📊 Prueba Social Cuantitativa** | Genera confianza inmediata | *"Los números (550+ alumnos, 30+ años en La Florida, gratuidad MINEDUC) validan la solidez del colegio en los primeros 3 segundos."* |
 | **3** | **📱 Enfoque Mobile-First** | Se adapta a la realidad del usuario | *"Más del 82% de las visitas al sitio de un colegio se hacen desde teléfonos móviles. Diseñamos primero para el smartphone, luego para el PC."* |
 | **4** | **♿ Accesibilidad e Inclusión (WCAG)** | Cumplimiento normativo y compromiso social | *"Incluimos botones de aumento de letra, modo alto contraste y modo nocturno. Una institución educativa debe predicar con el ejemplo en inclusión digital."* |
-| **5** | **🎓 Segmentación de Oferta Educativa** | Claridad en las especialidades | *"Básica, Media Técnico-Profesional (Gastronomía, RRHH, Contabilidad) y Vespertina Adultos tienen su propio espacio claro sin canibalizarse."* |
+| **5** | **🎓 Segmentación de Oferta Educativa** | Claridad de niveles, modalidades y especialidades | *"Pre Básica (NT1 y NT2), Básica, Media en 3 modalidades TP (Gastronomía, RRHH y Contabilidad) y la jornada de noche con 2 especialidades tienen su propio espacio, sin mezclarse."* |
 | **6** | **⚡ Velocidad y Cero Mantención** | Cero costo de soporte y máxima seguridad | *"Desarrollado en React moderno y alojado en infraestructura global (Netlify/CDN). Carga en menos de 1 segundo, no hackeable por plugins obsoletos."* |
 
 ---
@@ -44,23 +44,26 @@ Cuando pregunten el *"¿por qué se hizo así?"*, responde siempre apoyándote e
 * **El argumento:** *"El apoderado que necesita un trámite urgente encuentra el teléfono en el milisegundo uno sin hacer scroll."*
 
 ### 2️⃣ Hero Section & Carrusel de Impacto 🖼️
-* **Qué mostrar:** Titulares fuertes: *Formando Personas con Valores*, *Educación Humanista Laica*, *Admisión Abierta*.
+* **Qué mostrar:** Titulares fuertes: *Formando Personas con Valores*, *Educación Científico-Humanista y Técnico-Profesional*, *Admisión Abierta*.
 * **El argumento:** *"Proyecta identidad laica y valórica. Los llamados a la acción (CTA) llevan de inmediato a contactar o postular."*
 
 ### 3️⃣ Barra de Estadísticas de Confianza 📈
-* **Qué mostrar:** 550+ Estudiantes, 3 Especialidades TP, 75+ Docentes/Profesionales, 2 Sedes en La Florida.
+* **Qué mostrar:** 550+ Estudiantes, 3 Modalidades TP, 75+ Docentes/Profesionales, 30+ Años en La Florida.
 * **El argumento:** *"Los padres buscan seguridad. Ver que hay una comunidad activa y consolidada elimina dudas de inmediato."*
 
 ### 4️⃣ Carta / Saludo de Dirección 🤝
 * **Qué mostrar:** Espacio institucional para el mensaje del Director/a o Sostenedor.
 * **El argumento:** *"Humaniza el colegio. La educación es un acto de confianza mutua; poner rostro y visión directiva conecta emocionalmente."*
 
-### 5️⃣ Niveles Educativos y Especialidades TP 📚
-* **Qué mostrar:** 
-  - Enseñanza Básica (foco formativo y afectivo).
-  - Enseñanza Media Técnico-Profesional (**Gastronomía, RRHH y Contabilidad**).
-  - Educación de Adultos (nivelación vespertina).
-* **El argumento:** *"London College tiene una oferta formativa muy potente que antes no se lucía. Aquí cada especialidad tiene su tarjeta con perfil de egreso claro."*
+### 5️⃣ Niveles, modalidades TP y especialidades de noche 📚
+* **Qué mostrar:**
+  - Enseñanza Pre Básica (**NT1 y NT2**).
+  - Enseñanza Básica (1° a 8°).
+  - Enseñanza Media Técnico-Profesional en **3 modalidades**: Gastronomía, Recursos Humanos y Contabilidad. No se llaman especialidades.
+  - Jornada vespertina, con **2 especialidades**: Cuidados del Adulto Mayor y Manipulación de Alimentos.
+* **El argumento:** *"La oferta queda separada con el nombre que usa el colegio: modalidades en la media diurna y especialidades solo en la noche. Cada una tiene su tarjeta."*
+* **Sede:** una sola, San José de la Estrella #603, La Florida. Pre Básica, Básica, Media y la jornada de noche conviven en ese campus.
+* **PIE:** la página `/pie` explica el Programa de Integración Escolar, desde Pre Básica hasta IV° Medio.
 
 ### 6️⃣ Sellos Educativos Institucionales 🛡️
 * **Qué mostrar:** Acogedora y familiar, Calidad académica, Acompañamiento, Comunidad participativa.
@@ -140,7 +143,7 @@ Cuando termines el recorrido, **no te quedes en silencio**. Toma el control con 
 2. PRIMER IMPACTO: 30+ años, 550+ alumnos, 100% Gratuito en primer scroll.
 3. MOBILE-FIRST: 8 de cada 10 apoderados entra por celular -> Menú táctil y WhatsApp directo.
 4. INCLUSIÓN REAL: Modo accesibilidad integrado (tamaño letra / contraste alto).
-5. ESPECIALIDADES TP: Destacamos Gastronomía, RRHH y Contabilidad con identidad propia.
+5. OFERTA: Pre Básica NT1 y NT2, 3 modalidades TP (Gastronomía, RRHH, Contabilidad) y 2 especialidades de noche (Adulto Mayor y Manipulación de Alimentos). Una sola sede: San José de la Estrella #603.
 6. TECNOLOGÍA: React + Vite = Carga en 1 seg, ultra seguro, cero costo de hosting/plugins.
 
 Si dicen: "¿Por qué no tiene colores finales?"
