@@ -3,16 +3,17 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import './App.css'
 import App from './App.tsx'
+import { WP_THEME_EDITOR } from './wpAdmin.ts'
 
 const adminPath = window.location.pathname.toLowerCase()
-const goesToWordPressOrg =
+const goesToWordPressAdmin =
   adminPath === '/wp-admin' ||
   adminPath.startsWith('/wp-admin/') ||
   adminPath === '/wp-login.php' ||
   adminPath.startsWith('/wp-login')
 
-if (goesToWordPressOrg) {
-  window.location.replace('https://wordpress.org/')
+if (goesToWordPressAdmin) {
+  window.location.replace(WP_THEME_EDITOR)
 } else {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

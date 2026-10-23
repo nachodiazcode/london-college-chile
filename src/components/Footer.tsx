@@ -3,6 +3,7 @@ import { InstagramIcon, TikTokIcon, YouTubeIcon, XIcon, FacebookIcon, usableSoci
 import { useTheme } from '../hooks/useTheme'
 import { useCustomizer } from '../hooks/useCustomizer'
 import { logoFrameClass } from '../logoSize'
+import { WP_THEME_EDITOR } from '../wpAdmin'
 
 export default function Footer() {
   const { navigate, logoShieldSrc } = useTheme()
@@ -123,13 +124,11 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://wordpress.org/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={WP_THEME_EDITOR}
                   className="hover:text-white text-left text-sky-400 font-semibold flex items-center gap-1.5 transition-colors text-xs sm:text-sm"
                 >
                   <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                  <span>Ir a WordPress.org</span>
+                  <span>Editar tema en WordPress</span>
                 </a>
               </li>
               <li>

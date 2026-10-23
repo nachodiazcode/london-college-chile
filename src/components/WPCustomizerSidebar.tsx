@@ -16,6 +16,7 @@ import {
   Palette,
 } from 'lucide-react'
 import { useCustomizer, type CourseYear, type CustomizerData } from '../hooks/useCustomizer'
+import { WP_THEME_EDITOR } from '../wpAdmin'
 import { useTheme } from '../hooks/useTheme'
 
 const SECTIONS = [
@@ -271,9 +272,7 @@ export default function WPCustomizerSidebar() {
                     </span>
                   </a>
                   <a
-                    href="https://wordpress.org/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={WP_THEME_EDITOR}
                     onClick={closeLauncher}
                     className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-white/10"
                   >
@@ -281,8 +280,8 @@ export default function WPCustomizerSidebar() {
                       <ExternalLink className="h-5 w-5" />
                     </span>
                     <span>
-                      <span className="block text-sm font-bold text-white">Ir a WordPress.org</span>
-                      <span className="block text-[11px] text-slate-300">Sitio oficial de WordPress</span>
+                      <span className="block text-sm font-bold text-white">Editar tema en WordPress</span>
+                      <span className="block text-[11px] text-slate-300">Abre el panel y el personalizador</span>
                     </span>
                   </a>
                 </div>
@@ -435,13 +434,11 @@ export default function WPCustomizerSidebar() {
                   <span>Descargar Tema WordPress (.zip)</span>
                 </a>
                 <a
-                  href="https://wordpress.org/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={WP_THEME_EDITOR}
                   className="w-full py-2.5 px-3 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold flex items-center justify-center gap-2"
                 >
                   <ExternalLink className="w-4 h-4 text-[#3858e9]" />
-                  <span>Ir a WordPress.org</span>
+                  <span>Editar tema en WordPress</span>
                 </a>
               </div>
             </div>

@@ -10,25 +10,25 @@
 
 [[redirects]]
   from = "/wp-admin"
-  to = "https://wordpress.org/"
+  to = "http://127.0.0.1:8080/wp-admin/customize.php?autofocus[panel]=lc_panel"
   status = 302
   force = true
 
 [[redirects]]
   from = "/wp-admin/*"
-  to = "https://wordpress.org/"
+  to = "http://127.0.0.1:8080/wp-admin/customize.php?autofocus[panel]=lc_panel"
   status = 302
   force = true
 
 [[redirects]]
   from = "/wp-login.php"
-  to = "https://wordpress.org/"
+  to = "http://127.0.0.1:8080/wp-admin/customize.php?autofocus[panel]=lc_panel"
   status = 302
   force = true
 
 [[redirects]]
   from = "/wp-login"
-  to = "https://wordpress.org/"
+  to = "http://127.0.0.1:8080/wp-admin/customize.php?autofocus[panel]=lc_panel"
   status = 302
   force = true
 
