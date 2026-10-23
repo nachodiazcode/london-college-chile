@@ -1,6 +1,6 @@
 <?php
 /**
- * Plantilla para páginas interiores de WordPress (page.php) — London College
+ * Plantilla para páginas interiores de WordPress (page.php) — Colegio London
  */
 get_header();
 ?>
@@ -14,7 +14,7 @@ get_header();
             <article <?php post_class( 'bg-white dark:bg-[#132238] border border-slate-200 dark:border-white/10 rounded-3xl p-8 sm:p-12 shadow-sm' ); ?>>
                 <header class="mb-8 pb-6 border-b border-slate-100 dark:border-white/10">
                     <p class="text-xs font-bold tracking-[0.25em] uppercase mb-2 text-[#C41E24]">
-                        London College
+                        Colegio London
                     </p>
                     <h1 class="font-serif-prestige text-3xl sm:text-4xl font-extrabold text-[#0D2240] dark:text-white">
                         <?php the_title(); ?>

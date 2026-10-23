@@ -26,7 +26,7 @@ export default function PalabrasDirector() {
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-white/10 group">
               <img
                 src={data.dirImg}
-                alt="Director del Centro Educacional London College"
+                alt="Director del Centro Educacional Colegio London"
                 className="w-full aspect-[4/5] object-cover group-hover:scale-103 transition-transform duration-700"
                 loading="lazy"
               />

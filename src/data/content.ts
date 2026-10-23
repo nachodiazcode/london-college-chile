@@ -19,7 +19,7 @@ export const SLIDES = [
   },
   {
     img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80',
-    title: 'Educación Científico-Humanista\ny Técnico-Profesional',
+    title: 'Educación Humanística-Científica\ny Técnico-Profesional',
     subtitle: 'Contribuimos a la formación integral de estudiantes que optan libremente por la superación.',
   },
   {

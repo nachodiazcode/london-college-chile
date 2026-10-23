@@ -1,5 +1,5 @@
 /**
- * Script principal para London College WordPress Theme
+ * Script principal para Colegio London WordPress Theme
  */
 document.addEventListener('DOMContentLoaded', () => {
     const htmlEl = document.documentElement;
@@ -147,6 +147,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     if (heroTitle && el.dataset.title) {
                         heroTitle.textContent = el.dataset.title;
+                        const heroCopy = heroTitle.closest('.hero-copy');
+                        if (heroCopy) {
+                            const compact = el.dataset.title.replace(/\s+/g, ' ').trim();
+                            heroCopy.dataset.long = compact.length > 40 ? '1' : '0';
+                        }
                     }
                     if (heroSubtitle && el.dataset.subtitle) {
                         heroSubtitle.textContent = el.dataset.subtitle;

@@ -31,6 +31,14 @@ body {
   letter-spacing: 0.03em;
 }
 
+/* Un título largo baja de 3.75rem a 3rem para no partir Humanística-Científica. */
+@media (width >= 64rem) {
+  .hero-copy[data-long="1"] .hero-title {
+    font-size: 3rem;
+    line-height: 1.1;
+  }
+}
+
 /* Glassmorphism & Visual Glow utilities */
 .glass-panel {
   background: rgba(255, 255, 255, 0.75);

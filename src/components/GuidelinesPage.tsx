@@ -314,7 +314,7 @@ export default function GuidelinesPage() {
                 Guidelines & Design System
               </h1>
               <span className="hidden md:inline-block text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded-full bg-[#1B3A6B]/10 dark:bg-[#1B3A6B]/30 text-[#1B3A6B] dark:text-blue-300 border border-[#1B3A6B]/20">
-                London College v1.0
+                Colegio London v1.0
               </span>
             </div>
           </div>
@@ -407,7 +407,7 @@ export default function GuidelinesPage() {
                   Lineamientos de Interfaz y Estándares de Implementación
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-                  Especificación técnica de componentes, arquitectura de información y patrones visuales para la plataforma web de London College. Establece los criterios normativos de consistencia gráfica, accesibilidad universal (WCAG 2.1) y rendimiento para todas las vistas del sitio.
+                  Especificación técnica de componentes, arquitectura de información y patrones visuales para la plataforma web de Colegio London. Establece los criterios normativos de consistencia gráfica, accesibilidad universal (WCAG 2.1) y rendimiento para todas las vistas del sitio.
                 </p>
               </div>
 
@@ -555,11 +555,11 @@ export default function GuidelinesPage() {
             <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
               <div className="flex items-center gap-4 mb-2">
                 <div className="w-12 h-12 flex items-center justify-center shrink-0">
-                  <img src="/logo-shield.svg" alt="London College" className="w-full h-full object-contain drop-shadow-sm" />
+                  <img src="/logo-shield.svg" alt="Colegio London" className="w-full h-full object-contain drop-shadow-sm" />
                 </div>
                 <div>
                   <h2 className="text-2xl font-black text-slate-900 dark:text-white">
-                    Design System de London College
+                    Design System de Colegio London
                   </h2>
                   <p className="text-xs text-slate-500">Identidad oficial HD, tokens, tipografía, componentes vivos y estados de interacción</p>
                 </div>
@@ -638,7 +638,7 @@ export default function GuidelinesPage() {
                         <img
                           key={`light-${logoShieldSrc}`}
                           src={logoShieldSrc}
-                          alt="Escudo London College Fondo Claro"
+                          alt="Escudo Colegio London Fondo Claro"
                           className="w-24 h-24 object-contain drop-shadow-sm group-hover:scale-105 transition-transform"
                         />
                         <span className="text-[10px] text-slate-400 font-medium mt-3">Fondo Claro</span>
@@ -647,7 +647,7 @@ export default function GuidelinesPage() {
                         <img
                           key={`dark-${logoShieldSrc}`}
                           src={logoShieldSrc}
-                          alt="Escudo London College Fondo Azul"
+                          alt="Escudo Colegio London Fondo Azul"
                           className="w-24 h-24 object-contain drop-shadow-md group-hover:scale-105 transition-transform"
                         />
                         <span className="text-[10px] text-blue-300 font-medium mt-3">Fondo Azul Institucional</span>
@@ -709,7 +709,7 @@ export default function GuidelinesPage() {
                       <img
                         key={`horizontal-${logoHorizontalSrc}`}
                         src={logoHorizontalSrc}
-                        alt="Logotipo Completo London College"
+                        alt="Logotipo Completo Colegio London"
                         className="w-full max-w-[340px] h-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform"
                       />
                       <span className="text-[10px] text-slate-400 font-medium mt-3">Composición Horizontal</span>
@@ -874,7 +874,7 @@ export default function GuidelinesPage() {
                 <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
                   <div className="text-xs font-mono text-slate-400 mb-1">Body Regular · font-normal · 15px / 16px · Line height 1.6</div>
                   <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
-                    Centro Educacional London College entrega formación humanista laica con más de 30 años en la comuna de La Florida, preparando a jóvenes y adultos con herramientas laborales concretas y continuidad hacia la educación superior.
+                    Centro Educacional Colegio London entrega formación humanista laica con más de 30 años en la comuna de La Florida, preparando a jóvenes y adultos con herramientas laborales concretas y continuidad hacia la educación superior.
                   </p>
                   <p className="text-xs text-slate-500 mt-1">Uso: Párrafos de lectura, descripciones y cartas institucionales.</p>
                 </div>
@@ -882,7 +882,7 @@ export default function GuidelinesPage() {
                 <div>
                   <div className="text-xs font-mono text-slate-400 mb-1">Small / Caption · font-medium · 12px / 13px</div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                    © 2026 London College · Gratuidad Escolar Ley 20.845 · San José de La Estrella #603
+                    © 2026 Colegio London · Gratuidad Escolar Ley 20.845 · San José de La Estrella #603
                   </p>
                   <p className="text-xs text-slate-400 mt-1">Uso: Metadatos, pie de foto, textos legales y badges.</p>
                 </div>
@@ -1056,7 +1056,7 @@ export default function GuidelinesPage() {
                   Fundamentos de Arquitectura y Decisiones de Diseño
                 </h2>
                 <p className="text-slate-300 text-sm leading-relaxed">
-                  Justificación técnica de los patrones de interacción, decisiones de infraestructura y criterios de conversión implementados para el proyecto digital de London College.
+                  Justificación técnica de los patrones de interacción, decisiones de infraestructura y criterios de conversión implementados para el proyecto digital de Colegio London.
                 </p>
               </div>
 
@@ -1211,7 +1211,7 @@ export default function GuidelinesPage() {
 
       {/* Footer info */}
       <footer className="border-t border-slate-200 dark:border-slate-800 py-6 mt-12 text-center text-xs text-slate-400">
-        <p>Centro Educacional London College · Sistema de Diseño y Guía de Plantilla 2026</p>
+        <p>Centro Educacional Colegio London · Sistema de Diseño y Guía de Plantilla 2026</p>
       </footer>
 
     </div>

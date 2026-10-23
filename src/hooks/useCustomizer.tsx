@@ -27,6 +27,11 @@ export interface SelloConfig {
   text: string
 }
 
+export interface BotQuestion {
+  question: string
+  answer: string
+}
+
 export interface QuickAccessConfig {
   label: string
   subtitle: string
@@ -72,17 +77,23 @@ export interface CustomizerData {
   // 1. Identidad, Contacto y Footer
   collegeName: string
   collegeSub: string
+  logoSize: 'sm' | 'md' | 'lg'
   admissionYear: string
   phone: string
   phoneLink: string
   whatsapp: string
+  botQuestions: BotQuestion[]
   email: string
   locationShort: string
   addressMain: string
   schedule: string
   scheduleShort: string
   instagram: string
+  tiktok: string
+  youtube: string
+  x: string
   facebook: string
+  socialRailPlace: 'top' | 'center' | 'bottom'
   footerDesc: string
   footerRbd: string
   mapUrl: string
@@ -120,7 +131,7 @@ export interface CustomizerData {
   // 6. Sellos Educativos
   sellosKicker: string
   sellosHeading: string
-  sellos: [SelloConfig, SelloConfig, SelloConfig, SelloConfig]
+  sellos: SelloConfig[]
 
   // 7. Accesos Frecuentes
   accesosKicker: string
@@ -146,19 +157,45 @@ export interface CustomizerData {
 }
 
 export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
-  collegeName: 'London College',
+  collegeName: 'Colegio London',
   collegeSub: 'Centro Educacional',
+  logoSize: 'md',
   admissionYear: '2027',
   phone: '+56 2 2282 3235',
   phoneLink: '+56222823235',
-  whatsapp: '56222823235',
+  whatsapp: '56939042370',
+  botQuestions: [
+    {
+      question: '¿El colegio es gratuito?',
+      answer: 'Sí. Colegio London es 100% gratuito y está reconocido por el MINEDUC.',
+    },
+    {
+      question: '¿Qué niveles tienen?',
+      answer:
+        'Pre Básica (NT1 y NT2), Enseñanza Básica y Media Técnico-Profesional, con las modalidades de Gastronomía, Recursos Humanos y Contabilidad. En la jornada vespertina hay dos especialidades: Cuidados del Adulto Mayor y Manipulación de Alimentos.',
+    },
+    {
+      question: '¿Dónde están y cuál es el horario?',
+      answer:
+        'La sede es San José de la Estrella #603, La Florida. Atendemos de lunes a jueves de 08:00 a 17:30 y los viernes de 08:00 a 14:00.',
+    },
+    {
+      question: '¿Cómo postulo?',
+      answer:
+        'La admisión 2027 está abierta. Puedes escribir por WhatsApp o usar el formulario de contacto, y Secretaría Académica te orienta.',
+    },
+  ],
   email: 'contacto@londoncollege.cl',
   locationShort: 'La Florida, Santiago',
   addressMain: 'San José de la Estrella #603, La Florida',
   schedule: 'Lunes a Jueves: 08:00 a 17:30 hrs · Viernes: 08:00 a 14:00 hrs',
   scheduleShort: 'Lun–Jue: 08:00–18:00 · Vie: 08:00–14:00',
   instagram: 'https://www.instagram.com/londoncollege_oficial/',
-  facebook: '#',
+  tiktok: 'https://www.tiktok.com/@londoncollege_oficial',
+  youtube: 'https://www.youtube.com/@londoncollege_oficial',
+  x: '',
+  facebook: '',
+  socialRailPlace: 'center',
   footerDesc:
     'Comunidad educativa laica y humanista, comprometida con el desarrollo integral y técnico de sus estudiantes desde 1990.',
   footerRbd: '🏛️ RBD MINEDUC Oficial',
@@ -179,7 +216,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
     },
     {
       img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80',
-      title: 'Educación Científico-Humanista\ny Técnico-Profesional',
+      title: 'Educación Humanística-Científica\ny Técnico-Profesional',
       subtitle: 'Contribuimos a la formación integral de estudiantes que optan libremente por la superación.',
     },
     {
@@ -263,7 +300,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   dirQuote: 'Formar personas íntegras con empatía, disciplina y superación continua.',
   dirP1: 'Estimados padres, apoderados y estudiantes de nuestra querida comunidad:',
   dirP2:
-    'Es un honor darles la más cálida bienvenida al Centro Educacional London College. Durante más de tres décadas, nuestra vocación ha sido brindar una educación pública de excelencia, formativa, inclusiva y con un profundo sentido de pertenencia.',
+    'Es un honor darles la más cálida bienvenida al Centro Educacional Colegio London. Durante más de tres décadas, nuestra vocación ha sido brindar una educación pública de excelencia, formativa, inclusiva y con un profundo sentido de pertenencia.',
   dirP3:
     'Nuestra propuesta pedagógica no se limita a resultados académicos; cultivamos el talento, la empatía y la responsabilidad cívica para que nuestros graduados lideren positivamente sus vidas y el desarrollo del país.',
   rectorName: 'Héctor Valenzuela B.',
@@ -302,7 +339,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   ],
 
   ctaBadge: '✨ Proceso de Admisión 2027 Abierto',
-  ctaHeading: 'Sé Parte de la Familia London College',
+  ctaHeading: 'Sé Parte de la Familia Colegio London',
   ctaSubheading:
     'Educación 100% gratuita, valores sólidos y excelencia técnico-profesional en La Florida. Sigue estos 3 sencillos pasos:',
   ctaSteps: [
@@ -392,7 +429,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
     {
       id: 'gal-4',
       img: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&q=85',
-      title: 'Feria Científica y Cultural London College',
+      title: 'Feria Científica y Cultural Colegio London',
       category: 'Deporte & Cultura',
       date: 'Agosto 2026',
       desc: 'Exposición anual de proyectos de ciencias, artes visuales, música y patrimonio cultural abierta a todas las familias de La Florida.',
@@ -476,6 +513,12 @@ const OLD_DEFAULTS: Partial<Record<keyof CustomizerData, string>> = {
   nivelesKicker: 'Excelencia & Vocación',
   dirHeading: 'Palabras de Rectoría',
   rectorRole: 'Rector & Sostenedor Institucional',
+  whatsapp: '56222823235',
+  collegeName: 'London College',
+  facebook: '#',
+  dirP2:
+    'Es un honor darles la más cálida bienvenida al Centro Educacional London College. Durante más de tres décadas, nuestra vocación ha sido brindar una educación pública de excelencia, formativa, inclusiva y con un profundo sentido de pertenencia.',
+  ctaHeading: 'Sé Parte de la Familia London College',
 }
 const MESSAGES_KEY = 'lc_wp_messages_v1'
 
@@ -514,6 +557,15 @@ function loadCustomizerData(): CustomizerData {
         ? parsed.galeria.map(item => ({
             ...item,
             category: item.category === 'Especialidades TP' ? 'Modalidades TP' : item.category,
+            title: item.title.replaceAll('London College', 'Colegio London'),
+            desc: item.desc.replaceAll('London College', 'Colegio London'),
+            comments: Array.isArray(item.comments)
+              ? item.comments.map(comment => ({
+                  ...comment,
+                  role: comment.role.replaceAll('London College', 'Colegio London'),
+                  text: comment.text.replaceAll('London College', 'Colegio London'),
+                }))
+              : item.comments,
           }))
         : DEFAULT_CUSTOMIZER_DATA.galeria
 
@@ -521,14 +573,18 @@ function loadCustomizerData(): CustomizerData {
       'Institución 100% gratuita. Básica, Media y Educación de Adultos.',
       'Institución 100% gratuita. Párvulos NT1 y NT2, Básica, Media y Educación de Adultos.',
     ]
-    const oldSlideTitle = 'Educación\nHumanista Laica'
+    const oldSlideTitles = [
+      'Educación\nHumanista Laica',
+      'Educación Científico-Humanista\ny Técnico-Profesional',
+      'Educación Científico-Humanista y Técnico-Profesional',
+    ]
     const slides =
       Array.isArray(parsed.slides) && parsed.slides.length === DEFAULT_CUSTOMIZER_DATA.slides.length
         ? (parsed.slides.map((slide, i) =>
-            oldSlideSubtitles.includes(slide.subtitle) || slide.title === oldSlideTitle
+            oldSlideSubtitles.includes(slide.subtitle) || oldSlideTitles.includes(slide.title)
               ? {
                   ...slide,
-                  title: slide.title === oldSlideTitle ? DEFAULT_CUSTOMIZER_DATA.slides[i].title : slide.title,
+                  title: oldSlideTitles.includes(slide.title) ? DEFAULT_CUSTOMIZER_DATA.slides[i].title : slide.title,
                   subtitle: oldSlideSubtitles.includes(slide.subtitle)
                     ? DEFAULT_CUSTOMIZER_DATA.slides[i].subtitle
                     : slide.subtitle,
@@ -537,6 +593,25 @@ function loadCustomizerData(): CustomizerData {
           ) as CustomizerData['slides'])
         : DEFAULT_CUSTOMIZER_DATA.slides
 
+    const botQuestions = Array.isArray(parsed.botQuestions)
+      ? parsed.botQuestions
+          .filter(
+            (item): item is BotQuestion =>
+              !!item && typeof item.question === 'string' && typeof item.answer === 'string',
+          )
+          .map(item => ({ question: item.question, answer: item.answer }))
+          .slice(0, 8)
+      : []
+
+    const sellos = Array.isArray(parsed.sellos)
+      ? parsed.sellos
+          .filter(
+            (item): item is SelloConfig =>
+              !!item && typeof item.title === 'string' && typeof item.text === 'string',
+          )
+          .map(item => ({ title: item.title, text: item.text }))
+      : []
+
     return {
       ...DEFAULT_CUSTOMIZER_DATA,
       ...parsed,
@@ -544,6 +619,11 @@ function loadCustomizerData(): CustomizerData {
       stats,
       galeria,
       slides,
+      sellos: sellos.length > 0 ? sellos : DEFAULT_CUSTOMIZER_DATA.sellos,
+      botQuestions: botQuestions.length > 0 ? botQuestions : DEFAULT_CUSTOMIZER_DATA.botQuestions,
+      logoSize: parsed.logoSize === 'sm' || parsed.logoSize === 'lg' ? parsed.logoSize : 'md',
+      socialRailPlace:
+        parsed.socialRailPlace === 'top' || parsed.socialRailPlace === 'bottom' ? parsed.socialRailPlace : 'center',
     }
   } catch {
     return DEFAULT_CUSTOMIZER_DATA

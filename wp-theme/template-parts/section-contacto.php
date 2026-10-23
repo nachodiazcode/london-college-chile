@@ -4,7 +4,7 @@
  */
 $phone          = lc_option( 'lc_phone', '+56 2 2282 3235' );
 $phone_link     = lc_option( 'lc_phone_link', '+56222823235' );
-$whatsapp       = lc_option( 'lc_whatsapp', '56222823235' );
+$whatsapp       = lc_option( 'lc_whatsapp', '56939042370' );
 $email          = lc_option( 'lc_email', 'contacto@londoncollege.cl' );
 $addr_main      = lc_option( 'lc_address_main', 'San José de la Estrella #603, La Florida' );
 $schedule       = lc_option( 'lc_schedule', 'Lunes a Jueves: 08:00 a 17:30 hrs · Viernes: 08:00 a 14:00 hrs' );
@@ -105,7 +105,7 @@ $map_url        = lc_option( 'lc_map_url', 'https://www.google.com/maps/embed?pb
                         allowfullscreen=""
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
-                        title="Ubicación London College"
+                        title="Ubicación Colegio London"
                     ></iframe>
                 </div>
             </div>

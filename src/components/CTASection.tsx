@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
 import { useCustomizer } from '../hooks/useCustomizer'
+import { logoFrameClass } from '../logoSize'
 import SectionAnnotation from './SectionAnnotation'
 
 export default function CTASection() {
@@ -22,7 +23,7 @@ export default function CTASection() {
 
         {/* Crest container */}
         <div className="flex justify-center mb-6">
-          <div className="w-24 h-24 rounded-3xl bg-white/15 backdrop-blur-md border border-white/30 p-3.5 shadow-2xl flex items-center justify-center hover:scale-108 transition-all duration-300">
+          <div className={`${logoFrameClass(data.logoSize, 'cta')} bg-white/15 backdrop-blur-md border border-white/30 shadow-2xl flex items-center justify-center hover:scale-108 transition-all duration-300`}>
             <img src={logoShieldSrc} alt={data.collegeName} className="w-full h-full object-contain drop-shadow-lg" />
           </div>
         </div>

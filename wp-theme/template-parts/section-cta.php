@@ -3,7 +3,7 @@
  * Sección 7: Proceso de Admisión (CTA 3 Pasos)
  */
 $admission_year = lc_option( 'lc_admission_yr', '2027' );
-$whatsapp       = lc_option( 'lc_whatsapp', '56222823235' );
+$whatsapp       = lc_option( 'lc_whatsapp', '56939042370' );
 $logo_url       = get_template_directory_uri() . '/assets/images/logo-shield-prestige.svg';
 $contacto_url   = lc_page_url( 'contacto' );
 ?>
@@ -13,8 +13,8 @@ $contacto_url   = lc_page_url( 'contacto' );
 
     <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
         <div class="flex justify-center mb-6">
-            <div class="w-24 h-24 rounded-3xl bg-white/15 backdrop-blur-md border border-white/30 p-3.5 shadow-2xl flex items-center justify-center hover:scale-105 transition-all duration-300">
-                <img src="<?php echo esc_url( $logo_url ); ?>" alt="London College" class="w-full h-full object-contain drop-shadow-lg" />
+            <div class="<?php echo esc_attr( lc_logo_size_class( 'cta' ) ); ?> bg-white/15 backdrop-blur-md border border-white/30 shadow-2xl flex items-center justify-center hover:scale-105 transition-all duration-300">
+                <img src="<?php echo esc_url( $logo_url ); ?>" alt="Colegio London" class="w-full h-full object-contain drop-shadow-lg" />
             </div>
         </div>
 
@@ -23,7 +23,7 @@ $contacto_url   = lc_page_url( 'contacto' );
         </div>
 
         <h2 class="font-serif-prestige text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight cta-heading drop-shadow-md">
-            <?php echo esc_html( lc_option( 'lc_cta_heading', 'Sé Parte de la Familia London College' ) ); ?>
+            <?php echo esc_html( lc_option( 'lc_cta_heading', 'Sé Parte de la Familia Colegio London' ) ); ?>
         </h2>
         <p class="text-base sm:text-lg text-white/90 mb-10 max-w-2xl mx-auto font-light leading-relaxed cta-subheading">
             <?php echo esc_html( lc_option( 'lc_cta_subheading', 'Educación 100% gratuita, valores sólidos y excelencia técnico-profesional en La Florida. Sigue estos 3 sencillos pasos:' ) ); ?>

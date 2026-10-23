@@ -2,28 +2,33 @@
 /**
  * Sección 5: Sellos Educativos + Pilares PEI
  */
-$sellos = array(
-    array(
-        'title' => lc_option( 'lc_sello_1_title', 'Acogedora y Familiar' ),
-        'text'  => lc_option( 'lc_sello_1_text', 'Comunidad que fomenta el sentimiento de pertenencia, donde todos son bienvenidos.' ),
-        'icon'  => '<svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
-    ),
-    array(
-        'title' => lc_option( 'lc_sello_2_title', 'Calidad Académica' ),
-        'text'  => lc_option( 'lc_sello_2_text', 'Sólida formación con desarrollo de habilidades sociales, afectivas e intelectuales.' ),
-        'icon'  => '<svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-    ),
-    array(
-        'title' => lc_option( 'lc_sello_3_title', 'Compromiso' ),
-        'text'  => lc_option( 'lc_sello_3_text', 'Seguimiento y apoyo continuo en toda la trayectoria escolar de cada estudiante.' ),
-        'icon'  => '<svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>',
-    ),
-    array(
-        'title' => lc_option( 'lc_sello_4_title', 'Comunidad Participativa' ),
-        'text'  => lc_option( 'lc_sello_4_text', 'Protagonismo a través de cultura, arte, deporte, talentos y concursos.' ),
-        'icon'  => '<svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-    ),
+$sello_defaults = array(
+    1 => array( 'Acogedora y Familiar', 'Comunidad que fomenta el sentimiento de pertenencia, donde todos son bienvenidos.' ),
+    2 => array( 'Calidad Académica', 'Sólida formación con desarrollo de habilidades sociales, afectivas e intelectuales.' ),
+    3 => array( 'Compromiso', 'Seguimiento y apoyo continuo en toda la trayectoria escolar de cada estudiante.' ),
+    4 => array( 'Comunidad Participativa', 'Protagonismo a través de cultura, arte, deporte, talentos y concursos.' ),
 );
+$sello_icons = array(
+    '<svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+    '<svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    '<svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>',
+    '<svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+);
+$sellos = array();
+for ( $i = 1; $i <= 12; $i++ ) {
+    $fallback_title = isset( $sello_defaults[ $i ] ) ? $sello_defaults[ $i ][0] : '';
+    $fallback_text  = isset( $sello_defaults[ $i ] ) ? $sello_defaults[ $i ][1] : '';
+    $title          = trim( (string) lc_option( "lc_sello_{$i}_title", $fallback_title ) );
+    if ( '' === $title ) {
+        continue;
+    }
+    $sellos[] = array(
+        'title' => $title,
+        'text'  => lc_option( "lc_sello_{$i}_text", $fallback_text ),
+        'icon'  => $sello_icons[ ( $i - 1 ) % 4 ],
+    );
+}
+$sellos_grid = ( count( $sellos ) % 4 === 0 ) ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3';
 ?>
 <section id="sellos" class="bg-gradient-to-b from-[#0A192F] via-[#0D2240] to-[#0A192F] py-20 md:py-28 relative overflow-hidden sellos-section border-y border-amber-400/15">
     <div class="absolute top-0 right-0 w-96 h-96 bg-[#C41E24]/10 rounded-full blur-[120px]"></div>
@@ -40,7 +45,7 @@ $sellos = array(
             <div class="w-20 h-1 bg-gradient-to-r from-amber-400 to-[#C41E24] mx-auto mt-4 rounded-full"></div>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid <?php echo esc_attr( $sellos_grid ); ?> gap-6">
             <?php foreach ( $sellos as $idx => $s ) : ?>
                 <div class="bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/40 rounded-3xl p-7 transition-all duration-300 group hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amber-500/5 relative flex flex-col justify-between">
                     <div>
@@ -49,7 +54,7 @@ $sellos = array(
                                 <?php echo $s['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                             </div>
                             <span class="text-[11px] font-mono font-semibold text-slate-400 bg-white/5 px-2.5 py-1 rounded-full border border-white/5">
-                                0<?php echo esc_html( $idx + 1 ); ?>
+                                <?php echo esc_html( str_pad( (string) ( $idx + 1 ), 2, '0', STR_PAD_LEFT ) ); ?>
                             </span>
                         </div>
 

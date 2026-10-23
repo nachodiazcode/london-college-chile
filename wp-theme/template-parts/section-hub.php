@@ -22,7 +22,7 @@ $hub_pages = array(
         'slug'   => 'sellos',
         'title'  => 'Sellos Educativos (PEI)',
         'tag'    => 'Pilares Formativos',
-        'desc'   => 'Descubre los 4 sellos institucionales, el Programa de Integración Escolar (PIE) y formación ciudadana.',
+        'desc'   => 'Descubre los sellos institucionales, el Programa de Integración Escolar (PIE) y formación ciudadana.',
         'accent' => 'from-[#D4A843] to-[#b5892b]',
     ),
     array(
@@ -46,13 +46,6 @@ $hub_pages = array(
         'desc'   => 'Portales de UTP, Estudiantes, Convivencia Escolar, Apoderados y descarga de reglamentos oficiales.',
         'accent' => 'from-[#1B3A6B] to-[#2a5490]',
     ),
-    array(
-        'slug'   => 'contacto',
-        'title'  => 'Contacto & Ubicación',
-        'tag'    => 'Atención Apoderados',
-        'desc'   => 'Formulario directo a Secretaría Académica, teléfonos, WhatsApp institucional, horarios y mapa de ubicación.',
-        'accent' => 'from-[#C41E24] to-[#1B3A6B]',
-    ),
 );
 ?>
 <section class="py-20 transition-colors duration-300 bg-white dark:bg-[#0F2133]">
@@ -65,7 +58,7 @@ $hub_pages = array(
                 Explora Cada Área de Nuestro Colegio
             </h2>
             <p class="mt-3 text-sm sm:text-base max-w-2xl mx-auto font-light text-slate-600 dark:text-gray-300">
-                Navega por nuestras páginas dedicadas para conocer en detalle el proyecto educativo, proceso de admisión, galería fotográfica, portales de la comunidad y canales de atención.
+                Navega por nuestras páginas dedicadas para conocer en detalle el proyecto educativo, proceso de admisión, galería fotográfica y portales de la comunidad.
             </p>
         </div>
 

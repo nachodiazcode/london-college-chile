@@ -13,7 +13,7 @@ $slides = array(
     ),
     array(
         'img'      => lc_option( 'lc_slide_2_img', 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80' ),
-        'title'    => lc_option( 'lc_slide_2_title', 'Educación Científico-Humanista y Técnico-Profesional' ),
+        'title'    => lc_option( 'lc_slide_2_title', 'Educación Humanística-Científica y Técnico-Profesional' ),
         'subtitle' => lc_option( 'lc_slide_2_subtitle', 'Contribuimos a la formación integral de estudiantes que optan libremente por la superación.' ),
     ),
     array(
@@ -47,7 +47,7 @@ $btn2_url = lc_resolve_url( lc_option( 'lc_hero_btn2_url', '' ), 'admision' );
 
         <!-- Content overlay -->
         <div class="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-6 flex items-center pt-8 pb-16 sm:py-0">
-            <div class="max-w-2xl">
+            <div class="hero-copy max-w-2xl" data-long="0">
                 <!-- Accreditation Badge -->
                 <div class="hero-badge inline-flex items-center gap-2 bg-[#0D2240]/85 backdrop-blur-md border border-amber-400/30 rounded-full pl-2 pr-3.5 sm:pr-4 py-1.5 mb-5 sm:mb-6 shadow-lg shadow-black/20 hover:border-amber-400/50 transition-all max-w-full">
                     <img src="<?php echo esc_url( $logo_url ); ?>" alt="" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0 drop-shadow-sm" />
@@ -87,11 +87,13 @@ $btn2_url = lc_resolve_url( lc_option( 'lc_hero_btn2_url', '' ), 'admision' );
             </div>
         </div>
 
+        <?php lc_render_social_rail( 'hero' ); ?>
+
         <!-- Navigation arrows -->
         <button type="button" id="hero-prev" aria-label="Slide anterior" class="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 border border-white/15 backdrop-blur-md items-center justify-center text-white transition-all hover:scale-105 cursor-pointer">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
         </button>
-        <button type="button" id="hero-next" aria-label="Siguiente slide" class="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 border border-white/15 backdrop-blur-md items-center justify-center text-white transition-all hover:scale-105 cursor-pointer">
+        <button type="button" id="hero-next" aria-label="Siguiente slide" class="hidden md:flex absolute right-[4.5rem] top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 border border-white/15 backdrop-blur-md items-center justify-center text-white transition-all hover:scale-105 cursor-pointer">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
         </button>
 

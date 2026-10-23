@@ -3,10 +3,10 @@
  * Cabecera institucional para páginas interiores (Page Banner + Breadcrumb)
  */
 $breadcrumb     = isset( $args['breadcrumb'] ) ? $args['breadcrumb'] : get_the_title();
-$badge          = isset( $args['badge'] ) ? $args['badge'] : 'Centro Educacional London College';
+$badge          = isset( $args['badge'] ) ? $args['badge'] : 'Centro Educacional Colegio London';
 $title          = isset( $args['title'] ) ? $args['title'] : get_the_title();
 $subtitle       = isset( $args['subtitle'] ) ? $args['subtitle'] : '';
-$college_name   = lc_option( 'lc_college_name', 'London College' );
+$college_name   = lc_option( 'lc_college_name', 'Colegio London' );
 $hero_badge_1   = lc_option( 'lc_hero_badge_1', '100% Gratuito' );
 $location_short = lc_option( 'lc_location_short', 'La Florida, Santiago' );
 $logo_url       = get_template_directory_uri() . '/assets/images/logo-shield-prestige.svg';
@@ -39,7 +39,7 @@ $logo_url       = get_template_directory_uri() . '/assets/images/logo-shield-pre
             </div>
 
             <div class="hidden lg:flex items-center gap-4 bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-4 shrink-0">
-                <img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( $college_name ); ?>" class="w-14 h-14 object-contain drop-shadow-md" />
+                <img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( $college_name ); ?>" class="<?php echo esc_attr( lc_logo_size_class( 'banner' ) ); ?> object-contain drop-shadow-md" />
                 <div>
                     <div class="font-serif-prestige font-bold text-sm text-white"><?php echo esc_html( $college_name ); ?></div>
                     <div class="text-[11px] text-amber-300 font-medium"><?php echo esc_html( $hero_badge_1 ); ?></div>
@@ -47,5 +47,6 @@ $logo_url       = get_template_directory_uri() . '/assets/images/logo-shield-pre
                 </div>
             </div>
         </div>
+        <?php lc_render_social_rail( 'inline' ); ?>
     </div>
 </section>

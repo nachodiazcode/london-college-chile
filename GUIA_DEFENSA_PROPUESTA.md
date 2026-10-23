@@ -1,4 +1,4 @@
-# 🛡️ GUÍA MAESTRA: Cómo Defender la Propuesta Web de London College
+# 🛡️ GUÍA MAESTRA: Cómo Defender la Propuesta Web de Colegio London
 > **Para:** Mi socio / compa de equipo 🚀  
 > **Objetivo:** Ganar la reunión con el equipo directivo, sostenedores y rectoría sin enredarnos en opiniones subjetivas.  
 > **Modalidad:** Presentación de Wireframe Interactivo & Prototipo Funcional.
@@ -16,7 +16,7 @@ Antes de proyectar la pantalla, ten claro esto:
 
 ## 🎯 2. Apertura de la Reunión (Tu Pitch de 2 Minutos) ⏱️🎙️
 
-> *"Estimado equipo directivo / sostenedores: Hoy no venimos a mostrarles una maqueta estática en PDF o una plantilla genérica. Les traemos una solución digital viva, pensada 100% para resolver las necesidades reales de London College: captar matrículas 2027, visibilizar las modalidades técnico-profesionales y las especialidades de la jornada vespertina, y entregar un canal de comunicación rápido a los apoderados.*
+> *"Estimado equipo directivo / sostenedores: Hoy no venimos a mostrarles una maqueta estática en PDF o una plantilla genérica. Les traemos una solución digital viva, pensada 100% para resolver las necesidades reales de Colegio London: captar matrículas 2027, visibilizar las modalidades técnico-profesionales y las especialidades de la jornada vespertina, y entregar un canal de comunicación rápido a los apoderados.*
 >
 > *Para asegurar que la estructura responda a sus metas, la revisaremos en formato de prototipo funcional. Al final, los colores y fotos finales se ajustan en un click; lo vital hoy es validar que la ruta que hace un apoderado sea impecable."*
 
@@ -44,7 +44,7 @@ Cuando pregunten el *"¿por qué se hizo así?"*, responde siempre apoyándote e
 * **El argumento:** *"El apoderado que necesita un trámite urgente encuentra el teléfono en el milisegundo uno sin hacer scroll."*
 
 ### 2️⃣ Hero Section & Carrusel de Impacto 🖼️
-* **Qué mostrar:** Titulares fuertes: *Formando Personas con Valores*, *Educación Científico-Humanista y Técnico-Profesional*, *Admisión Abierta*.
+* **Qué mostrar:** Titulares fuertes: *Formando Personas con Valores*, *Educación Humanística-Científica y Técnico-Profesional*, *Admisión Abierta*.
 * **El argumento:** *"Proyecta identidad laica y valórica. Los llamados a la acción (CTA) llevan de inmediato a contactar o postular."*
 
 ### 3️⃣ Barra de Estadísticas de Confianza 📈
@@ -87,7 +87,7 @@ Cuando pregunten el *"¿por qué se hizo así?"*, responde siempre apoyándote e
 
 ### ❓ Objeción 1: *"¿Por qué está en blanco y negro / escala de grises? ¿No se ve muy apagado?"*
 > 💡 **Respuesta ganadora:**  
-> *"Excelente observación. Estamos en la etapa de **Wireframe de Media Fidelidad**. Si hubiésemos venido con colores definitivos y fotos finales, habríamos pasado 40 minutos discutiendo si la foto de la portada le gusta a todos en vez de revisar si el proceso de matrícula está claro. Una vez aprobada esta estructura funcional, aplicamos la paleta de colores institucional del London College y las fotografías oficiales en un abrir y cerrar de ojos."*
+> *"Excelente observación. Estamos en la etapa de **Wireframe de Media Fidelidad**. Si hubiésemos venido con colores definitivos y fotos finales, habríamos pasado 40 minutos discutiendo si la foto de la portada le gusta a todos en vez de revisar si el proceso de matrícula está claro. Una vez aprobada esta estructura funcional, aplicamos la paleta de colores institucional del Colegio London y las fotografías oficiales en un abrir y cerrar de ojos."*
 
 ---
 
@@ -105,7 +105,7 @@ Cuando pregunten el *"¿por qué se hizo así?"*, responde siempre apoyándote e
 
 ### ❓ Objeción 4: *"Nos gustaría poner mucho más texto sobre la historia y fundadores."*
 > 💡 **Respuesta ganadora:**  
-> *"La historia y la tradición son un tesoro de London College. Sin embargo, los estudios demuestran que los usuarios en internet escanean, no leen párrafos largos. Por eso condensamos los 30 años de trayectoria en datos contundentes y destacamos los sellos. Podemos incluir una sección dedicada a la memoria histórica sin sobrecargar la página principal para que no se pierda la agilidad."*
+> *"La historia y la tradición son un tesoro de Colegio London. Sin embargo, los estudios demuestran que los usuarios en internet escanean, no leen párrafos largos. Por eso condensamos los 30 años de trayectoria en datos contundentes y destacamos los sellos. Podemos incluir una sección dedicada a la memoria histórica sin sobrecargar la página principal para que no se pierda la agilidad."*
 
 ---
 

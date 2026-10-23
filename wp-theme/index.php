@@ -1,6 +1,6 @@
 <?php
 /**
- * Plantilla principal de respaldo (index.php) — London College
+ * Plantilla principal de respaldo (index.php) — Colegio London
  * Si se visita la portada del sitio, carga la plantilla completa front-page.php.
  * Para el blog o listados de entradas, muestra el listado con el diseño del colegio.
  */

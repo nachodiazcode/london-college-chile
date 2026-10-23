@@ -145,7 +145,7 @@ export default function ContactSection() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Ubicación London College"
+                title="Ubicación Colegio London"
               />
             </div>
           </div>

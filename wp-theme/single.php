@@ -1,6 +1,6 @@
 <?php
 /**
- * Plantilla para entradas o noticias individuales (single.php) — London College
+ * Plantilla para entradas o noticias individuales (single.php) — Colegio London
  */
 get_header();
 ?>

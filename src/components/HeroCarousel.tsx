@@ -3,6 +3,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
 import { useCustomizer } from '../hooks/useCustomizer'
 import SectionAnnotation from './SectionAnnotation'
+import SocialRail from './SocialRail'
 
 export default function HeroCarousel() {
   const { logoShieldSrc, handleSmartLink } = useTheme()
@@ -17,6 +18,8 @@ export default function HeroCarousel() {
 
   const prev = () => setSlide(s => (s - 1 + slides.length) % slides.length)
   const next = () => setSlide(s => (s + 1) % slides.length)
+  const title = slides[slide]?.title ?? ''
+  const longTitle = title.replace(/\s+/g, ' ').trim().length > 40
 
   return (
     <section id="inicio" className="relative">
@@ -55,7 +58,7 @@ export default function HeroCarousel() {
             </div>
 
             {/* Title */}
-            <h1 className="hero-title font-serif-prestige text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-[1.15] sm:leading-[1.1] mb-4 sm:mb-5 drop-shadow-md whitespace-pre-line">
+            <h1 className={`hero-title font-serif-prestige text-3xl sm:text-4xl md:text-5xl ${longTitle ? 'lg:text-5xl' : 'lg:text-6xl'} font-extrabold text-white leading-[1.15] sm:leading-[1.1] mb-4 sm:mb-5 drop-shadow-md whitespace-pre-line`}>
               {slides[slide]?.title}
             </h1>
 
@@ -85,11 +88,13 @@ export default function HeroCarousel() {
           </div>
         </div>
 
+        <SocialRail placement="hero" />
+
         {/* Navigation arrows (desktop & tablet landscape only) */}
         <button onClick={prev} aria-label="Slide anterior" className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 border border-white/15 backdrop-blur-md items-center justify-center text-white transition-all hover:scale-105">
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <button onClick={next} aria-label="Siguiente slide" className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 border border-white/15 backdrop-blur-md items-center justify-center text-white transition-all hover:scale-105">
+        <button onClick={next} aria-label="Siguiente slide" className="hidden md:flex absolute right-[4.5rem] top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 border border-white/15 backdrop-blur-md items-center justify-center text-white transition-all hover:scale-105">
           <ChevronRight className="w-5 h-5" />
         </button>
 

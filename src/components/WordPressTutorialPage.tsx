@@ -51,7 +51,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
       {
         badge: '3',
         title: 'Presiona "Instalar ahora" y luego "Activar"',
-        detail: 'Una vez activado, la portada de tu sitio mostrará automáticamente el diseño completo de London College.',
+        detail: 'Una vez activado, la portada de tu sitio mostrará automáticamente el diseño completo de Colegio London.',
       },
     ],
     tip: 'También puedes descargar el archivo london-college-theme.zip directamente desde el botón superior de esta guía.',
@@ -59,7 +59,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
   {
     num: 2,
     code: 'PASO 02 · ACCESO AL EDITOR',
-    title: 'Abrir el Personalizador en Vivo de London College',
+    title: 'Abrir el Personalizador en Vivo de Colegio London',
     subtitle: 'Dónde encontrar el panel maestro con las 8 secciones editables del colegio.',
     customizerSection: null,
     summary:
@@ -72,7 +72,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
       },
       {
         badge: '2',
-        title: 'Selecciona "🏛️ London College (Editar Plantilla)"',
+        title: 'Selecciona "🏛️ Colegio London (Editar Plantilla)"',
         detail: 'Verás un panel exclusivo con el escudo del colegio que agrupa las 8 secciones de la página principal.',
       },
       {
@@ -95,12 +95,12 @@ const TUTORIAL_STEPS: TutorialStep[] = [
       {
         badge: '1',
         title: 'Abre "1. Identidad, Contacto y Footer"',
-        detail: 'Dentro del panel de London College, haz clic en la primera sección.',
+        detail: 'Dentro del panel de Colegio London, haz clic en la primera sección.',
       },
       {
         badge: '2',
         title: 'Edita Teléfono, WhatsApp y Direcciones',
-        detail: 'Cambia el teléfono visible (+56 2 2282 3235), el número de WhatsApp (solo dígitos: 56222823235) y la dirección del colegio.',
+        detail: 'Cambia el teléfono visible (+56 2 2282 3235), el número de WhatsApp (solo dígitos: 56939042370), las preguntas del asistente y la dirección del colegio.',
       },
       {
         badge: '3',
@@ -171,7 +171,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
     subtitle: 'Secciones 5, 6 y 7 del Personalizador.',
     customizerSection: 'director',
     summary:
-      'Permite renovar el mensaje de bienvenida de Dirección, su fotografía, los 4 Sellos Educativos y los enlaces directos a plataformas externas (Aula Virtual, UTP, Notas).',
+      'Permite renovar el mensaje de bienvenida de Dirección, su fotografía, los Sellos Educativos y los enlaces directos a plataformas externas (Aula Virtual, UTP, Notas).',
     instructions: [
       {
         badge: '1',
@@ -181,7 +181,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
       {
         badge: '2',
         title: 'Sección "6. Sellos Educativos"',
-        detail: 'Edita el título y descripción de los 4 pilares formativos (Acogedora, Calidad, Compromiso, Participativa).',
+        detail: 'Edita el título y la descripción de cada pilar. En la vista previa puedes agregar o quitar sellos. En WordPress hay campos hasta el sello 12; si el título queda vacío, esa tarjeta no se muestra.',
       },
       {
         badge: '3',
@@ -276,7 +276,7 @@ function AnnotatedScreenshot({ step }: { step: number }) {
           <div className="col-span-3 bg-[#1d2327] text-slate-300 p-3 space-y-2 text-xs">
             <div className="font-bold text-white pb-2 border-b border-white/10 flex items-center gap-2">
               <span className="w-5 h-5 rounded-full bg-[#2271b1] text-white flex items-center justify-center text-[10px]">W</span>
-              <span>London College</span>
+              <span>Colegio London</span>
             </div>
             <div className="px-2 py-1.5 rounded text-slate-400">Escritorio</div>
             <div className="px-2 py-1.5 rounded text-slate-400">Entradas</div>
@@ -334,7 +334,7 @@ function AnnotatedScreenshot({ step }: { step: number }) {
             <div className="p-3 bg-white border-b border-slate-200">
               <div className="text-[10px] text-slate-400 uppercase font-bold">Panel Activo</div>
               <div className="text-xs font-bold text-slate-800 flex items-center justify-between mt-0.5">
-                <span>🏛️ London College (Editar Plantilla)</span>
+                <span>🏛️ Colegio London (Editar Plantilla)</span>
                 <span className="w-6 h-6 rounded-full bg-[#C41E24] text-white font-extrabold text-xs flex items-center justify-center shadow-lg ring-2 ring-white">
                   2
                 </span>
@@ -365,7 +365,7 @@ function AnnotatedScreenshot({ step }: { step: number }) {
               <div className="flex items-center gap-2">
                 <img src="/logo-shield-prestige.svg" alt="" className="w-7 h-7" />
                 <div>
-                  <div className="font-serif-prestige text-xs font-bold">London College</div>
+                  <div className="font-serif-prestige text-xs font-bold">Colegio London</div>
                   <div className="text-[9px] text-amber-400 uppercase tracking-widest">Centro Educacional</div>
                 </div>
               </div>
@@ -417,7 +417,7 @@ function AnnotatedScreenshot({ step }: { step: number }) {
             <div>
               <label className="block text-[10px] font-bold text-slate-500 uppercase">Número WhatsApp</label>
               <div className="mt-1 px-2.5 py-1.5 border border-slate-300 rounded font-mono text-slate-700">
-                56222823235
+                56939042370
               </div>
             </div>
             <div>
@@ -833,7 +833,7 @@ export default function WordPressTutorialPage() {
               <div>
                 <div className="font-serif-prestige text-sm font-bold leading-none">Manual &amp; Tutorial WordPress</div>
                 <div className="text-[10px] text-amber-300 uppercase tracking-widest mt-0.5">
-                  London College · Guía Paso a Paso
+                  Colegio London · Guía Paso a Paso
                 </div>
               </div>
             </div>
@@ -1014,7 +1014,7 @@ export default function WordPressTutorialPage() {
                   Manual Oficial de Administración Web
                 </div>
                 <h1 className="font-serif-prestige text-3xl sm:text-4xl font-extrabold">
-                  Centro Educacional London College
+                  Centro Educacional Colegio London
                 </h1>
               </div>
             </div>

@@ -1,7 +1,8 @@
 import { Phone, Mail, Clock, BookOpen, Sliders, Download } from 'lucide-react'
-import { InstagramIcon, FacebookIcon } from './SocialIcons'
+import { InstagramIcon, TikTokIcon, YouTubeIcon, XIcon, FacebookIcon, usableSocialUrl } from './SocialIcons'
 import { useTheme } from '../hooks/useTheme'
 import { useCustomizer } from '../hooks/useCustomizer'
+import { logoFrameClass } from '../logoSize'
 
 export default function Footer() {
   const { navigate, logoShieldSrc } = useTheme()
@@ -24,7 +25,7 @@ export default function Footer() {
               <img
                 src={logoShieldSrc}
                 alt={`Insignia ${data.collegeName}`}
-                className="w-12 h-12 object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300"
+                className={`${logoFrameClass(data.logoSize, 'footer')} object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300`}
               />
               <div>
                 <div className="font-serif-prestige font-bold text-lg leading-tight tracking-wider">{data.collegeName}</div>
@@ -40,12 +41,17 @@ export default function Footer() {
               </span>
             </div>
             <div className="flex gap-3 mt-5">
-              <a href={data.instagram} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#C41E24] flex items-center justify-center transition-all hover:scale-110" aria-label="Instagram">
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a href={data.facebook} className="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#1B3A6B] flex items-center justify-center transition-all hover:scale-110" aria-label="Facebook">
-                <FacebookIcon className="w-4 h-4" />
-              </a>
+              {[
+                { href: usableSocialUrl(data.instagram), label: 'Instagram', Icon: InstagramIcon, hover: 'hover:bg-[#C41E24]' },
+                { href: usableSocialUrl(data.tiktok), label: 'TikTok', Icon: TikTokIcon, hover: 'hover:bg-black' },
+                { href: usableSocialUrl(data.youtube), label: 'YouTube', Icon: YouTubeIcon, hover: 'hover:bg-[#E10600]' },
+                { href: usableSocialUrl(data.x), label: 'X', Icon: XIcon, hover: 'hover:bg-neutral-800' },
+                { href: usableSocialUrl(data.facebook), label: 'Facebook', Icon: FacebookIcon, hover: 'hover:bg-[#1B3A6B]' },
+              ].filter(item => item.href).map(({ href, label, Icon, hover }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={`w-9 h-9 rounded-xl bg-white/10 ${hover} flex items-center justify-center transition-all hover:scale-110`} aria-label={label}>
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
             </div>
           </div>
 

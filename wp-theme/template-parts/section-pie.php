@@ -2,7 +2,7 @@
 /**
  * Programa de Integración Escolar (PIE): qué es, a quién apoya, equipo y pasos
  */
-$college_name = lc_option( 'lc_college_name', 'London College' );
+$college_name = lc_option( 'lc_college_name', 'Colegio London' );
 $phone        = lc_option( 'lc_phone', '+56 2 2282 3235' );
 
 $necesidades = array(

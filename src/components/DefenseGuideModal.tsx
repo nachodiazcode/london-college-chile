@@ -151,7 +151,7 @@ export default function DefenseGuideModal() {
 
         {/* Modal Footer */}
         <div className="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between">
-          <span className="text-xs text-slate-500">London College · Propuesta Digital 2026</span>
+          <span className="text-xs text-slate-500">Colegio London · Propuesta Digital 2026</span>
           <button
             onClick={() => setShowDefenseGuide(false)}
             className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition-colors"

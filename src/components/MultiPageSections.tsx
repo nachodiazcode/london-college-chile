@@ -4,7 +4,6 @@ import {
   GraduationCap,
   Heart,
   Users,
-  Phone,
   Target,
   Eye,
   Award,
@@ -19,6 +18,8 @@ import {
 } from 'lucide-react'
 import { useTheme, type AppRoute } from '../hooks/useTheme'
 import { useCustomizer } from '../hooks/useCustomizer'
+import SocialRail from './SocialRail'
+import { logoFrameClass } from '../logoSize'
 
 interface PageBannerProps {
   breadcrumb: string
@@ -67,7 +68,7 @@ export function PageBanner({ breadcrumb, badge, title, subtitle }: PageBannerPro
             <img
               src={logoShieldSrc}
               alt={data.collegeName}
-              className={`w-14 h-14 object-contain drop-shadow-md ${wireframe ? 'grayscale' : ''}`}
+              className={`${logoFrameClass(data.logoSize, 'banner')} object-contain drop-shadow-md ${wireframe ? 'grayscale' : ''}`}
             />
             <div>
               <div className="font-serif-prestige font-bold text-sm text-white">{data.collegeName}</div>
@@ -76,6 +77,7 @@ export function PageBanner({ breadcrumb, badge, title, subtitle }: PageBannerPro
             </div>
           </div>
         </div>
+        <SocialRail placement="inline" />
       </div>
     </section>
   )
@@ -117,7 +119,7 @@ export function HomeInstitutionalHub() {
       route: 'sellos',
       title: 'Sellos Educativos (PEI)',
       tag: 'Pilares Formativos',
-      desc: 'Descubre los 4 sellos institucionales, el Programa de Integración Escolar (PIE) y formación ciudadana.',
+      desc: 'Descubre los sellos institucionales, el Programa de Integración Escolar (PIE) y formación ciudadana.',
       icon: Heart,
       accent: 'from-[#D4A843] to-[#b5892b]',
     },
@@ -145,14 +147,6 @@ export function HomeInstitutionalHub() {
       icon: Sparkles,
       accent: 'from-[#D4A843] to-[#C41E24]',
     },
-    {
-      route: 'contacto',
-      title: 'Contacto & Ubicación',
-      tag: 'Atención Apoderados',
-      desc: 'Formulario directo a Secretaría Académica, teléfonos, WhatsApp institucional, horarios y mapa de ubicación.',
-      icon: Phone,
-      accent: 'from-[#C41E24] to-[#1B3A6B]',
-    },
   ]
 
   return (
@@ -166,7 +160,7 @@ export function HomeInstitutionalHub() {
             Explora Cada Área de Nuestro Colegio
           </h2>
           <p className={`mt-3 text-sm sm:text-base max-w-2xl mx-auto font-light ${text2}`}>
-            Navega por nuestras páginas dedicadas para conocer en detalle el proyecto educativo, proceso de admisión, galería visual, portales de la comunidad y canales de atención.
+            Navega por nuestras páginas dedicadas para conocer en detalle el proyecto educativo, proceso de admisión, galería visual y portales de la comunidad.
           </p>
         </div>
 
@@ -284,7 +278,7 @@ export function CorporacionMisionVision() {
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <h4 className={`font-serif-prestige font-bold text-base ${text1}`}>Sede Central London College</h4>
+                <h4 className={`font-serif-prestige font-bold text-base ${text1}`}>Sede Central Colegio London</h4>
                 <p className="text-xs text-[#C41E24] font-semibold">{data.addressMain}</p>
               </div>
             </div>
@@ -625,7 +619,7 @@ export function ContactoSedesGrid() {
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <h3 className={`font-serif-prestige font-bold text-base ${text1}`}>Sede Central London College</h3>
+                <h3 className={`font-serif-prestige font-bold text-base ${text1}`}>Sede Central Colegio London</h3>
                 <p className="text-xs text-[#C41E24] font-semibold">Pre Básica a IV° Medio · Vespertino</p>
               </div>
             </div>

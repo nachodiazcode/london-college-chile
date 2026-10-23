@@ -6,6 +6,7 @@ import {
   ChevronUp,
   RotateCcw,
   Check,
+  Plus,
   Sliders,
   Upload,
   Inbox,
@@ -17,12 +18,12 @@ import { useCustomizer, type CustomizerData } from '../hooks/useCustomizer'
 import { useTheme } from '../hooks/useTheme'
 
 const SECTIONS = [
-  { id: 'info', num: '1', title: 'Identidad, Contacto y Footer', desc: 'Nombre, teléfonos, WhatsApp, dirección, horarios y mapa' },
+  { id: 'info', num: '1', title: 'Identidad, Contacto y Footer', desc: 'Nombre, teléfonos, WhatsApp, preguntas del asistente, dirección y mapa' },
   { id: 'hero', num: '2', title: 'Hero & Carrusel Principal', desc: 'Badge, botones y los 3 slides con sus fotografías' },
   { id: 'stats', num: '3', title: 'Barra de Estadísticas (Métricas)', desc: 'Los 4 contadores numéricos de autoridad' },
   { id: 'niveles', num: '4', title: 'Oferta Formativa (Niveles)', desc: 'Pre Básica (NT1 y NT2), Básica, Media TP y Adultos' },
   { id: 'director', num: '5', title: 'Palabras de Dirección', desc: 'Foto del director, cita destacada, mensaje y firma' },
-  { id: 'sellos', num: '6', title: 'Sellos Educativos', desc: 'Los 4 pilares formativos del colegio' },
+  { id: 'sellos', num: '6', title: 'Sellos Educativos', desc: 'Pilares formativos: se pueden agregar o quitar' },
   { id: 'accesos', num: '7', title: 'Accesos Frecuentes', desc: 'Portales UTP, Estudiantes, Convivencia y Apoderados' },
   { id: 'cta', num: '8', title: 'Admisión (CTA) y Contacto', desc: 'Los 3 pasos de postulación y textos de contacto' },
   { id: 'galeria', num: '9', title: 'Galería de Imágenes', desc: 'Thumbnails redondeados, fotos y descripciones comentables' },
@@ -234,7 +235,7 @@ export default function WPCustomizerSidebar() {
               className="flex items-center gap-1.5 text-xs font-bold text-[#2271b1] hover:underline cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
-              <span>Volver a 🏛️ London College</span>
+              <span>Volver a 🏛️ Colegio London</span>
             </button>
           ) : (
             <div>
@@ -242,7 +243,7 @@ export default function WPCustomizerSidebar() {
                 Estás personalizando
               </div>
               <div className="text-sm font-bold text-slate-800 flex items-center justify-between mt-0.5">
-                <span>🏛️ London College (Editar Plantilla)</span>
+                <span>🏛️ Colegio London (Editar Plantilla)</span>
                 <span className="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-semibold">
                   En Vivo
                 </span>
@@ -327,6 +328,34 @@ export default function WPCustomizerSidebar() {
                     />
                   </div>
                   <div>
+                    <label className={labelCls}>Tamaño del escudo</label>
+                    <div className="grid grid-cols-3 gap-1">
+                      {(
+                        [
+                          ['sm', 'Pequeño'],
+                          ['md', 'Mediano'],
+                          ['lg', 'Grande'],
+                        ] as const
+                      ).map(([size, label]) => (
+                        <button
+                          key={size}
+                          type="button"
+                          onClick={() => updateData(d => ({ ...d, logoSize: size }))}
+                          className={`py-1.5 rounded-md text-[11px] font-semibold border transition-colors ${
+                            data.logoSize === size
+                              ? 'bg-[#2271b1] text-white border-[#2271b1]'
+                              : 'bg-white text-slate-600 border-slate-300 hover:border-[#2271b1]'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="text-[10px] leading-relaxed text-slate-500 mt-1">
+                      El escudo es vectorial: se mantiene nítido y no se deforma.
+                    </p>
+                  </div>
+                  <div>
                     <label className={labelCls}>Subtítulo Institución</label>
                     <input
                       className={inputCls}
@@ -357,6 +386,77 @@ export default function WPCustomizerSidebar() {
                       value={data.whatsapp}
                       onChange={e => updateData(d => ({ ...d, whatsapp: e.target.value }))}
                     />
+                  </div>
+                  <div className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2.5">
+                    <h4 className="text-xs font-bold text-[#2271b1]">Preguntas del asistente</h4>
+                    <p className="text-[10px] leading-relaxed text-slate-500">
+                      Salen en el botón verde. Si escriben la misma pregunta, responde este texto. Las demás consultas las responde la IA usando estas respuestas.
+                    </p>
+                    {data.botQuestions.map((item, idx) => (
+                      <div key={idx} className="space-y-2 border-t border-slate-100 pt-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold text-slate-500">Pregunta {idx + 1}</span>
+                          {data.botQuestions.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateData(d => ({
+                                  ...d,
+                                  botQuestions: d.botQuestions.filter((_, i) => i !== idx),
+                                }))
+                              }
+                              className="text-[11px] font-semibold text-slate-400 hover:text-[#C41E24] cursor-pointer"
+                            >
+                              Quitar
+                            </button>
+                          )}
+                        </div>
+                        <input
+                          className={inputCls}
+                          aria-label={`Pregunta ${idx + 1}`}
+                          value={item.question}
+                          onChange={e => {
+                            const val = e.target.value
+                            updateData(d => {
+                              const next = [...d.botQuestions]
+                              next[idx] = { ...next[idx], question: val }
+                              return { ...d, botQuestions: next }
+                            })
+                          }}
+                        />
+                        <textarea
+                          rows={2}
+                          className={inputCls}
+                          aria-label={`Respuesta ${idx + 1}`}
+                          value={item.answer}
+                          onChange={e => {
+                            const val = e.target.value
+                            updateData(d => {
+                              const next = [...d.botQuestions]
+                              next[idx] = { ...next[idx], answer: val }
+                              return { ...d, botQuestions: next }
+                            })
+                          }}
+                        />
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      disabled={data.botQuestions.length >= 8}
+                      onClick={() =>
+                        updateData(d => ({
+                          ...d,
+                          botQuestions:
+                            d.botQuestions.length >= 8
+                              ? d.botQuestions
+                              : [...d.botQuestions, { question: '', answer: '' }],
+                        }))
+                      }
+                      className="w-full flex items-center justify-center gap-1.5 text-xs font-bold text-white bg-[#2271b1] hover:bg-[#135e96] disabled:opacity-50 disabled:cursor-not-allowed rounded-lg py-2.5 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      Agregar pregunta
+                    </button>
                   </div>
                   <div>
                     <label className={labelCls}>Correo Electrónico</label>
@@ -399,6 +499,79 @@ export default function WPCustomizerSidebar() {
                       onChange={e => updateData(d => ({ ...d, footerDesc: e.target.value }))}
                     />
                   </div>
+                  <div>
+                    <label className={labelCls}>Posición de la barra de redes</label>
+                    <div className="grid grid-cols-3 gap-1">
+                      {(
+                        [
+                          ['top', 'Arriba'],
+                          ['center', 'Al medio'],
+                          ['bottom', 'Abajo'],
+                        ] as const
+                      ).map(([place, label]) => (
+                        <button
+                          key={place}
+                          type="button"
+                          onClick={() => updateData(d => ({ ...d, socialRailPlace: place }))}
+                          className={`py-1.5 rounded-md text-[11px] font-semibold border transition-colors ${
+                            data.socialRailPlace === place
+                              ? 'bg-[#2271b1] text-white border-[#2271b1]'
+                              : 'bg-white text-slate-600 border-slate-300 hover:border-[#2271b1]'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="text-[10px] leading-relaxed text-slate-500 mt-1">
+                      Al medio es la posición actual. Arriba queda bajo el menú y abajo, sobre el asistente.
+                    </p>
+                  </div>
+                  <div>
+                    <label className={labelCls}>URL Instagram</label>
+                    <input
+                      className={inputCls}
+                      value={data.instagram}
+                      onChange={e => updateData(d => ({ ...d, instagram: e.target.value }))}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelCls}>URL TikTok</label>
+                    <input
+                      className={inputCls}
+                      value={data.tiktok}
+                      onChange={e => updateData(d => ({ ...d, tiktok: e.target.value }))}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelCls}>URL YouTube</label>
+                    <input
+                      className={inputCls}
+                      value={data.youtube}
+                      onChange={e => updateData(d => ({ ...d, youtube: e.target.value }))}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelCls}>URL X</label>
+                    <input
+                      className={inputCls}
+                      value={data.x}
+                      placeholder="https://x.com/..."
+                      onChange={e => updateData(d => ({ ...d, x: e.target.value }))}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelCls}>URL Facebook</label>
+                    <input
+                      className={inputCls}
+                      value={data.facebook}
+                      placeholder="https://facebook.com/..."
+                      onChange={e => updateData(d => ({ ...d, facebook: e.target.value }))}
+                    />
+                  </div>
+                  <p className="text-[10px] leading-relaxed text-slate-500">
+                    Si una URL queda vacía, ese botón no aparece en la barra ni en el pie.
+                  </p>
                   <div>
                     <label className={labelCls}>Insignia RBD (Footer)</label>
                     <input
@@ -767,7 +940,23 @@ export default function WPCustomizerSidebar() {
                   </div>
                   {data.sellos.map((s, idx) => (
                     <div key={idx} className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2.5">
-                      <h4 className="text-xs font-bold text-[#2271b1]">Sello 0{idx + 1}</h4>
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-xs font-bold text-[#2271b1]">Sello {String(idx + 1).padStart(2, '0')}</h4>
+                        {data.sellos.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateData(d => ({
+                                ...d,
+                                sellos: d.sellos.filter((_, i) => i !== idx),
+                              }))
+                            }
+                            className="text-[11px] font-semibold text-slate-400 hover:text-[#C41E24] cursor-pointer"
+                          >
+                            Quitar
+                          </button>
+                        )}
+                      </div>
                       <div>
                         <label className={labelCls}>Título</label>
                         <input
@@ -776,7 +965,7 @@ export default function WPCustomizerSidebar() {
                           onChange={e => {
                             const val = e.target.value
                             updateData(d => {
-                              const next = [...d.sellos] as CustomizerData['sellos']
+                              const next = [...d.sellos]
                               next[idx] = { ...next[idx], title: val }
                               return { ...d, sellos: next }
                             })
@@ -792,7 +981,7 @@ export default function WPCustomizerSidebar() {
                           onChange={e => {
                             const val = e.target.value
                             updateData(d => {
-                              const next = [...d.sellos] as CustomizerData['sellos']
+                              const next = [...d.sellos]
                               next[idx] = { ...next[idx], text: val }
                               return { ...d, sellos: next }
                             })
@@ -801,6 +990,23 @@ export default function WPCustomizerSidebar() {
                       </div>
                     </div>
                   ))}
+                  <button
+                    type="button"
+                    disabled={data.sellos.length >= 12}
+                    onClick={() =>
+                      updateData(d => ({
+                        ...d,
+                        sellos:
+                          d.sellos.length >= 12
+                            ? d.sellos
+                            : [...d.sellos, { title: 'Nuevo sello', text: 'Describe este pilar formativo.' }],
+                      }))
+                    }
+                    className="w-full flex items-center justify-center gap-1.5 text-xs font-bold text-white bg-[#2271b1] hover:bg-[#135e96] disabled:opacity-50 disabled:cursor-not-allowed rounded-lg py-2.5 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Agregar sello
+                  </button>
                 </div>
               )}
 

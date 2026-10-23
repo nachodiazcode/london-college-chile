@@ -17,7 +17,7 @@ $dir_btn    = lc_resolve_url( lc_option( 'lc_dir_btn_url', '' ), 'sellos' );
                 <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-white/10 group">
                     <img
                         src="<?php echo esc_url( lc_option( 'lc_dir_img', 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=700&q=80' ) ); ?>"
-                        alt="Dirección del Centro Educacional London College"
+                        alt="Dirección del Centro Educacional Colegio London"
                         class="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-700"
                         loading="lazy"
                     />
@@ -51,7 +51,7 @@ $dir_btn    = lc_resolve_url( lc_option( 'lc_dir_btn_url', '' ), 'sellos' );
                         <?php echo esc_html( lc_option( 'lc_dir_p1', 'Estimados padres, apoderados y estudiantes de nuestra querida comunidad:' ) ); ?>
                     </p>
                     <p>
-                        <?php echo esc_html( lc_option( 'lc_dir_p2', 'Es un honor darles la más cálida bienvenida al Centro Educacional London College. Durante más de tres décadas, nuestra vocación ha sido brindar una educación pública de excelencia, formativa, inclusiva y con un profundo sentido de pertenencia.' ) ); ?>
+                        <?php echo esc_html( lc_option( 'lc_dir_p2', 'Es un honor darles la más cálida bienvenida al Centro Educacional Colegio London. Durante más de tres décadas, nuestra vocación ha sido brindar una educación pública de excelencia, formativa, inclusiva y con un profundo sentido de pertenencia.' ) ); ?>
                     </p>
                     <p>
                         <?php echo esc_html( lc_option( 'lc_dir_p3', 'Nuestra propuesta pedagógica no se limita a resultados académicos; cultivamos el talento, la empatía y la responsabilidad cívica para que nuestros graduados lideren positivamente sus vidas y el desarrollo del país.' ) ); ?>
@@ -127,7 +127,7 @@ $dir_btn    = lc_resolve_url( lc_option( 'lc_dir_btn_url', '' ), 'sellos' );
             </div>
 
             <div class="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">
-                <h4 class="font-serif-prestige font-bold text-base text-[#0D2240] dark:text-white">Sede Central London College</h4>
+                <h4 class="font-serif-prestige font-bold text-base text-[#0D2240] dark:text-white">Sede Central Colegio London</h4>
                 <p class="text-xs text-[#C41E24] font-semibold mb-2"><?php echo esc_html( $addr_main ); ?></p>
                 <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-gray-300">
                     Un solo campus para Enseñanza Pre Básica (NT1 y NT2), Básica (1° a 8°), Media Técnico-Profesional (Gastronomía, RRHH y Contabilidad) y jornada vespertina de Adultos (Cuidados del Adulto Mayor y Manipulación de Alimentos), con apoyo del Programa de Integración Escolar (PIE).

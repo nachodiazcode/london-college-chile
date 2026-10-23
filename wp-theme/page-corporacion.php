@@ -4,7 +4,7 @@
  * Plantilla para la página /corporacion
  */
 get_header();
-$college_name = lc_option( 'lc_college_name', 'London College' );
+$college_name = lc_option( 'lc_college_name', 'Colegio London' );
 ?>
 
 <main>

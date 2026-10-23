@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
 import { useCustomizer } from '../hooks/useCustomizer'
+import { logoFrameClass } from '../logoSize'
 import { NAV_LINKS } from '../data/content'
 
 export default function Navbar() {
@@ -31,7 +32,7 @@ export default function Navbar() {
             <img
               src={logoShieldSrc}
               alt={`Insignia ${data.collegeName}`}
-              className={`w-11 h-11 sm:w-12 sm:h-12 object-contain drop-shadow-md group-hover:scale-110 group-hover:brightness-110 transition-all duration-300 ${
+              className={`${logoFrameClass(data.logoSize, 'nav')} object-contain drop-shadow-md group-hover:scale-110 group-hover:brightness-110 transition-all duration-300 ${
                 wireframe ? 'grayscale contrast-125' : ''
               }`}
             />

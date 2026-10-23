@@ -18,7 +18,7 @@ export default function ScrollToTop() {
     <button
       onClick={scrollUp}
       aria-label="Volver arriba"
-      className={`fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full text-white shadow-lg flex items-center justify-center transition-all duration-300 ${
+      className={`fixed bottom-44 right-6 z-50 w-11 h-11 rounded-full text-white shadow-lg flex items-center justify-center transition-all duration-300 ${
         wireframe
           ? 'bg-slate-800 hover:bg-slate-900 border border-slate-700'
           : 'bg-[#C41E24] hover:bg-[#a81920]'

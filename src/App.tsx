@@ -14,6 +14,8 @@ import CTASection from './components/CTASection'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
+import SocialRail from './components/SocialRail'
+import SchoolBot from './components/SchoolBot'
 import GridOverlay from './components/GridOverlay'
 import GuidelinesPage from './components/GuidelinesPage'
 import WordPressTutorialPage from './components/WordPressTutorialPage'
@@ -131,7 +133,7 @@ function AppContent() {
           <PageBanner
             breadcrumb="Comunidad & Portales"
             badge="Plataformas & Normativa Escolar"
-            title="Comunidad London College & Accesos"
+            title="Comunidad Colegio London & Accesos"
             subtitle="Portales de gestión académica para estudiantes, apoderados y docentes, junto con nuestros reglamentos oficiales."
           />
           <AccesosRapidos />
@@ -169,6 +171,8 @@ function AppContent() {
       )}
 
       <Footer />
+      <SocialRail />
+      <SchoolBot />
       <ScrollToTop />
       <DefenseGuideModal />
     </div>

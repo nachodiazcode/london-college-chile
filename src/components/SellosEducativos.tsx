@@ -18,7 +18,7 @@ export default function SellosEducativos() {
         <SectionAnnotation
           code="ARQ-05"
           title="Diferenciadores Valóricos & Sellos Institucionales"
-          rationale="Comunica los 4 pilares formativos (Acogedora, Calidad, Compromiso, Participativa) que diferencian al colegio en la comuna."
+          rationale="Comunica los pilares formativos que diferencian al colegio en la comuna. Se pueden agregar o quitar desde el personalizador."
         />
 
         <div className="text-center mb-16">
@@ -31,12 +31,12 @@ export default function SellosEducativos() {
           <div className="w-20 h-1 bg-gradient-to-r from-amber-400 to-[#C41E24] mx-auto mt-4 rounded-full" />
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className={`grid sm:grid-cols-2 gap-6 ${data.sellos.length % 4 === 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
           {data.sellos.map((s, idx) => {
             const IconComp = SELLO_ICONS[idx % SELLO_ICONS.length]
             return (
               <div
-                key={idx}
+                key={`${s.title}-${idx}`}
                 className="bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/40 rounded-3xl p-7 transition-all duration-300 group hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amber-500/5 relative flex flex-col justify-between"
               >
                 <div>
@@ -45,7 +45,7 @@ export default function SellosEducativos() {
                       <IconComp className="w-6 h-6 text-amber-300" />
                     </div>
                     <span className="text-[11px] font-mono font-semibold text-slate-400 bg-white/5 px-2.5 py-1 rounded-full border border-white/5">
-                      0{idx + 1}
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
 

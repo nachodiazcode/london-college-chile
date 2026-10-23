@@ -59,7 +59,7 @@ $default_items = array(
         'date'        => 'Diciembre 2025',
         'img'         => 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1000&q=80',
         'author'      => 'Héctor Valenzuela B. (Dirección)',
-        'comment'     => 'Cada generación que egresa lleva consigo el sello valórico de London College.',
+        'comment'     => 'Cada generación que egresa lleva consigo el sello valórico de Colegio London.',
     ),
 );
 
@@ -76,7 +76,7 @@ foreach ( $default_items as $i => $def ) {
             array(
                 'id'     => 'c' . $i,
                 'author' => $def['author'],
-                'role'   => 'Comunidad London College',
+                'role'   => 'Comunidad Colegio London',
                 'text'   => $def['comment'],
                 'date'   => $def['date'],
             ),
@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var list = document.getElementById('comments-' + id);
             if (!commentInput || !commentInput.value.trim() || !list) return;
 
-            var author = (authorInput && authorInput.value.trim()) ? authorInput.value.trim() : 'Comunidad London College';
+            var author = (authorInput && authorInput.value.trim()) ? authorInput.value.trim() : 'Comunidad Colegio London';
             var text = commentInput.value.trim();
             var item = document.createElement('div');
             item.className = 'p-3 rounded-2xl text-xs bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10';

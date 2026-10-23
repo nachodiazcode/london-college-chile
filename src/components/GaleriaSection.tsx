@@ -173,7 +173,7 @@ export default function GaleriaSection() {
       date: new Date().toLocaleDateString('es-CL', { month: 'long', year: 'numeric' }),
       desc:
         newDesc.trim() ||
-        'Fotografía registrada en la Galería Institucional del Centro Educacional London College.',
+        'Fotografía registrada en la Galería Institucional del Centro Educacional Colegio London.',
       comments: [],
     }
 
