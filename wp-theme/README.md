@@ -42,6 +42,18 @@ Cada vez que un apoderado o estudiante envía el formulario de contacto:
 
 El botón verde abre el asistente. En la sección 1 se editan hasta 8 preguntas. Si el visitante escribe una igual, responde el texto guardado. Las otras consultas las responde la IA. Para eso hay que definir `XAI_API_KEY` en `wp-config.php` y, en el sitio de Netlify, la misma variable de entorno. Sin esa clave, el asistente sigue respondiendo las preguntas guardadas y ofrece WhatsApp para el resto.
 
+## WordPress en esta máquina
+
+El tema de esta carpeta es el tema del colegio. WordPress se instala al lado, en `wordpress/` (esa carpeta no se sube a git), y el tema queda enlazado como `london-college`.
+
+```bash
+brew install php mariadb wp-cli
+bash scripts/setup-local-wordpress.sh
+php -S 127.0.0.1:8080 -t wordpress scripts/wordpress-router.php
+```
+
+El sitio queda en http://127.0.0.1:8080 y el panel en http://127.0.0.1:8080/wp-admin. El usuario y la contraseña se escriben en `wordpress/LOCAL-ADMIN.txt` la primera vez. Desde **Apariencia → Personalizar → Colegio London** se editan las 11 secciones.
+
 ## Cómo instalar en WordPress
 
 1. Si aún no tienes WordPress, descárgalo en [WordPress.org](https://wordpress.org/).
