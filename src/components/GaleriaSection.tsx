@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
 import { useCustomizer, type GalleryItem } from '../hooks/useCustomizer'
+import CourseYearsSection from './CourseYearsSection'
 
 const CATEGORIES = [
   'Todas',
@@ -651,6 +652,8 @@ export default function GaleriaSection() {
           })}
         </div>
       </div>
+
+      <CourseYearsSection />
 
       {/* Fullscreen Lightbox Modal with Custom Rounded Thumbnails & Commenting */}
       {activeLightboxItem && lightboxIndex !== null && (

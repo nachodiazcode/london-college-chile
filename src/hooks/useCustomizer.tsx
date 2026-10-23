@@ -62,6 +62,16 @@ export interface GalleryItem {
   comments: GalleryComment[]
 }
 
+export interface CoursePhoto {
+  name: string
+  tutor: string
+}
+
+export interface CourseYear {
+  year: string
+  courses: CoursePhoto[]
+}
+
 export interface ContactSubmission {
   id: string
   date: string
@@ -154,6 +164,62 @@ export interface CustomizerData {
   galeriaHeading: string
   galeriaSubheading: string
   galeria: GalleryItem[]
+
+  // 11. Fotografías por año
+  courseYearsHeading: string
+  courseYearsLabel: string
+  courseYears: CourseYear[]
+}
+
+const DEFAULT_COURSE_ROWS: CoursePhoto[] = [
+  { name: 'NT1', tutor: 'Profesor jefe' },
+  { name: 'NT2', tutor: 'Profesor jefe' },
+  { name: '1° Básico', tutor: 'Profesor jefe' },
+  { name: '2° Básico', tutor: 'Profesor jefe' },
+  { name: '3° Básico', tutor: 'Profesor jefe' },
+  { name: '4° Básico', tutor: 'Profesor jefe' },
+  { name: '5° Básico', tutor: 'Profesor jefe' },
+  { name: '6° Básico', tutor: 'Profesor jefe' },
+  { name: '7° Básico', tutor: 'Profesor jefe' },
+  { name: '8° Básico', tutor: 'Profesor jefe' },
+  { name: 'III° Medio · Gastronomía', tutor: 'Profesor jefe' },
+  { name: 'III° Medio · Recursos Humanos', tutor: 'Profesor jefe' },
+  { name: 'III° Medio · Contabilidad', tutor: 'Profesor jefe' },
+  { name: 'IV° Medio · Gastronomía', tutor: 'Profesor jefe' },
+  { name: 'IV° Medio · Recursos Humanos', tutor: 'Profesor jefe' },
+  { name: 'IV° Medio · Contabilidad', tutor: 'Profesor jefe' },
+  { name: 'Vespertino · Cuidados del Adulto Mayor', tutor: 'Profesor jefe' },
+  { name: 'Vespertino · Manipulación de Alimentos', tutor: 'Profesor jefe' },
+]
+
+function defaultCourseYears(): CourseYear[] {
+  return ['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015'].map(
+    year => ({
+      year,
+      courses: DEFAULT_COURSE_ROWS.map(row => ({ ...row })),
+    }),
+  )
+}
+
+function cleanCourseYears(value: unknown): CourseYear[] {
+  if (!Array.isArray(value)) return defaultCourseYears()
+  const years = value
+    .filter((item): item is CourseYear => !!item && typeof item.year === 'string')
+    .map(item => ({
+      year: item.year.trim().slice(0, 12),
+      courses: Array.isArray(item.courses)
+        ? item.courses
+            .filter(
+              (course): course is CoursePhoto =>
+                !!course && typeof course.name === 'string' && typeof course.tutor === 'string',
+            )
+            .map(course => ({ name: course.name, tutor: course.tutor }))
+            .slice(0, 24)
+        : [],
+    }))
+    .filter(item => item.year)
+    .slice(0, 12)
+  return years.length > 0 ? years : defaultCourseYears()
 }
 
 export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
@@ -367,6 +433,9 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   galeriaHeading: 'Galería Institucional de Imágenes',
   galeriaSubheading:
     'Recorre nuestras aulas, talleres técnico-profesionales, ceremonias y actividades formativas. Haz clic en cualquier fotografía para verla en detalle, editar su descripción o dejar un comentario.',
+  courseYearsHeading: 'Fotografías cursos',
+  courseYearsLabel: 'Ver años anteriores',
+  courseYears: defaultCourseYears(),
   galeria: [
     {
       id: 'gal-1',
@@ -624,6 +693,15 @@ function loadCustomizerData(): CustomizerData {
       logoSize: parsed.logoSize === 'sm' || parsed.logoSize === 'lg' ? parsed.logoSize : 'md',
       socialRailPlace:
         parsed.socialRailPlace === 'top' || parsed.socialRailPlace === 'bottom' ? parsed.socialRailPlace : 'center',
+      courseYearsHeading:
+        typeof parsed.courseYearsHeading === 'string' && parsed.courseYearsHeading.trim()
+          ? parsed.courseYearsHeading
+          : DEFAULT_CUSTOMIZER_DATA.courseYearsHeading,
+      courseYearsLabel:
+        typeof parsed.courseYearsLabel === 'string' && parsed.courseYearsLabel.trim()
+          ? parsed.courseYearsLabel
+          : DEFAULT_CUSTOMIZER_DATA.courseYearsLabel,
+      courseYears: cleanCourseYears(parsed.courseYears),
     }
   } catch {
     return DEFAULT_CUSTOMIZER_DATA

@@ -20,6 +20,7 @@ get_header();
     ) );
 
     get_template_part( 'template-parts/section', 'galeria' );
+    get_template_part( 'template-parts/section', 'cursos' );
     get_template_part( 'template-parts/section', 'cta' );
     ?>
 </main>

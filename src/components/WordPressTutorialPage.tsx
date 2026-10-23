@@ -222,7 +222,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
     num: 8,
     code: 'PASO 08 · GALERÍA DE IMÁGENES (/galeria)',
     title: 'Gestionar la Galería con Thumbnails Redondeados y Comentarios',
-    subtitle: 'Sección 9: Subir fotografías, editar descripciones y moderar comentarios.',
+    subtitle: 'Sección 9: fotos y comentarios. Sección 11: cursos por año.',
     customizerSection: 'galeria',
     summary:
       'La página Galería de Imágenes (/galeria) cuenta con tarjetas y miniaturas de bordes redondeados elegantes, visor en pantalla completa (Lightbox) y la opción de editar o comentar la descripción de cada fotografía.',
@@ -240,7 +240,12 @@ const TUTORIAL_STEPS: TutorialStep[] = [
       {
         badge: '3',
         title: 'Edita el pie de foto o comenta en cada tarjeta',
-        detail: 'Cada thumbnail redondeado incluye los botones "✏️ Editar texto" y "💬 Comentar descripción" para enriquecer la historia de cada imagen.',
+        detail: 'Cada thumbnail redondeado incluye los botones "✏️ Editar texto" y "💬 Comentar descripción" para enriquecer la historia de cada imagen. El visor de la foto se mantiene.',
+      },
+      {
+        badge: '4',
+        title: 'Edita los cursos por año en "11. Fotografías por año"',
+        detail: 'Bajo la galería está el listado de cursos. Cambia el título y, en cada año, escribe un curso por línea: Nombre | Profesor jefe. Si dejas el año vacío, ese cupo no se muestra.',
       },
     ],
     tip: 'Haz clic sobre cualquier miniatura redondeada de la barra superior ("Vista rápida") para abrir el visor de alta resolución con carrusel.',

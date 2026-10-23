@@ -463,6 +463,84 @@ function london_college_ensure_multipage_setup() {
 add_action( 'init', 'london_college_ensure_multipage_setup' );
 
 /**
+ * Cursos por año. Una línea es "Nombre | Profesor jefe". Un año vacío no se muestra.
+ */
+function lc_course_row_lines() {
+    return array(
+        'NT1 | Profesor jefe',
+        'NT2 | Profesor jefe',
+        '1° Básico | Profesor jefe',
+        '2° Básico | Profesor jefe',
+        '3° Básico | Profesor jefe',
+        '4° Básico | Profesor jefe',
+        '5° Básico | Profesor jefe',
+        '6° Básico | Profesor jefe',
+        '7° Básico | Profesor jefe',
+        '8° Básico | Profesor jefe',
+        'III° Medio · Gastronomía | Profesor jefe',
+        'III° Medio · Recursos Humanos | Profesor jefe',
+        'III° Medio · Contabilidad | Profesor jefe',
+        'IV° Medio · Gastronomía | Profesor jefe',
+        'IV° Medio · Recursos Humanos | Profesor jefe',
+        'IV° Medio · Contabilidad | Profesor jefe',
+        'Vespertino · Cuidados del Adulto Mayor | Profesor jefe',
+        'Vespertino · Manipulación de Alimentos | Profesor jefe',
+    );
+}
+
+function lc_course_year_defaults() {
+    $rows  = implode( "\n", lc_course_row_lines() );
+    $years = array( '2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015' );
+    $items = array();
+    foreach ( $years as $index => $year ) {
+        $items[ $index + 1 ] = array(
+            'year' => $year,
+            'rows' => $rows,
+        );
+    }
+    return $items;
+}
+
+function lc_course_years() {
+    $defaults = lc_course_year_defaults();
+    $items    = array();
+    for ( $i = 1; $i <= 12; $i++ ) {
+        $fallback_year = isset( $defaults[ $i ] ) ? $defaults[ $i ]['year'] : '';
+        $fallback_rows = isset( $defaults[ $i ] ) ? $defaults[ $i ]['rows'] : '';
+        $year          = get_theme_mod( "lc_cursos_year_{$i}", $fallback_year );
+        $rows          = get_theme_mod( "lc_cursos_rows_{$i}", $fallback_rows );
+        $year          = is_string( $year ) ? trim( $year ) : '';
+        if ( '' === $year ) {
+            continue;
+        }
+        $courses = array();
+        $lines   = preg_split( '/\r\n|\r|\n/', is_string( $rows ) ? $rows : '' );
+        foreach ( $lines as $line ) {
+            $line = trim( $line );
+            if ( '' === $line ) {
+                continue;
+            }
+            $parts = array_map( 'trim', explode( '|', $line, 2 ) );
+            if ( '' === $parts[0] ) {
+                continue;
+            }
+            $courses[] = array(
+                'name'  => $parts[0],
+                'tutor' => isset( $parts[1] ) ? $parts[1] : '',
+            );
+            if ( count( $courses ) >= 24 ) {
+                break;
+            }
+        }
+        $items[] = array(
+            'year'    => $year,
+            'courses' => $courses,
+        );
+    }
+    return $items;
+}
+
+/**
  * 3. Personalizador Completo (Apariencia > Personalizar > Colegio London)
  * Permite editar el 100% de textos, imágenes, enlaces y colores de la plantilla.
  */
@@ -856,6 +934,26 @@ function london_college_customize_register( $wp_customize ) {
     $add_field( 'lc_sec_pie', 'lc_pie_subheading', 'Descripción del Banner', 'Apoyos especializados para estudiantes con Necesidades Educativas Especiales, desde Pre Básica hasta IV° Medio, dentro y fuera del aula.', 'textarea' );
     $add_field( 'lc_sec_pie', 'lc_pie_intro_1', '¿Qué es el PIE? (Párrafo 1)', 'El Programa de Integración Escolar es una estrategia inclusiva del sistema escolar que entrega apoyos adicionales a estudiantes con Necesidades Educativas Especiales (NEE), para que participen y aprendan en igualdad de oportunidades junto a sus compañeros.', 'textarea' );
     $add_field( 'lc_sec_pie', 'lc_pie_intro_2', '¿Qué es el PIE? (Párrafo 2)', 'En Colegio London acompañamos a estudiantes desde Pre Básica hasta IV° Medio, trabajando en conjunto con docentes, asistentes de la educación y familias.', 'textarea' );
+
+    /* ------------------------------------------------------------------ */
+    /* SECCIÓN 11: Fotografías por año                                    */
+    /* ------------------------------------------------------------------ */
+    $wp_customize->add_section( 'lc_sec_cursos', array(
+        'title' => __( '11. Fotografías por año', 'london-college' ),
+        'panel' => 'lc_panel',
+    ) );
+    $add_field( 'lc_sec_cursos', 'lc_cursos_heading', 'Título', 'Fotografías cursos' );
+    $add_field( 'lc_sec_cursos', 'lc_cursos_label', 'Título del recuadro de años', 'Ver años anteriores' );
+    $course_defaults = lc_course_year_defaults();
+    for ( $i = 1; $i <= 12; $i++ ) {
+        $course_year = isset( $course_defaults[ $i ] ) ? $course_defaults[ $i ]['year'] : '';
+        $course_rows = isset( $course_defaults[ $i ] ) ? $course_defaults[ $i ]['rows'] : '';
+        $course_note = 1 === $i
+            ? __( 'Un curso por línea: Nombre | Profesor jefe. Si el año queda vacío, ese cupo no se muestra.', 'london-college' )
+            : '';
+        $add_field( 'lc_sec_cursos', "lc_cursos_year_{$i}", "Año {$i}", $course_year, 'text', $course_note );
+        $add_field( 'lc_sec_cursos', "lc_cursos_rows_{$i}", "Cursos del año {$i}", $course_rows, 'textarea' );
+    }
 }
 add_action( 'customize_register', 'london_college_customize_register' );
 

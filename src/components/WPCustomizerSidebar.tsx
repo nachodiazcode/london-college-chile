@@ -15,7 +15,7 @@ import {
   ExternalLink,
   Palette,
 } from 'lucide-react'
-import { useCustomizer, type CustomizerData } from '../hooks/useCustomizer'
+import { useCustomizer, type CourseYear, type CustomizerData } from '../hooks/useCustomizer'
 import { useTheme } from '../hooks/useTheme'
 
 const SECTIONS = [
@@ -28,8 +28,117 @@ const SECTIONS = [
   { id: 'accesos', num: '7', title: 'Accesos Frecuentes', desc: 'Portales UTP, Estudiantes, Convivencia y Apoderados' },
   { id: 'cta', num: '8', title: 'Admisión (CTA) y Contacto', desc: 'Los 3 pasos de postulación y textos de contacto' },
   { id: 'galeria', num: '9', title: 'Galería de Imágenes', desc: 'Thumbnails redondeados, fotos y descripciones comentables' },
+  { id: 'cursos', num: '11', title: 'Fotografías por año', desc: 'Cursos y profesores jefe, con años anteriores' },
   { id: 'mensajes', num: '📩', title: 'Bandeja: Mensajes Web', desc: 'Consultas recibidas desde el formulario de contacto' },
 ]
+
+function CourseYearFields({
+  year,
+  yIdx,
+  canRemove,
+  inputCls,
+  labelCls,
+  onChange,
+  onRemove,
+}: {
+  year: CourseYear
+  yIdx: number
+  canRemove: boolean
+  inputCls: string
+  labelCls: string
+  onChange: (next: CourseYear) => void
+  onRemove: () => void
+}) {
+  const [open, setOpen] = useState(yIdx === 0)
+
+  return (
+    <details
+      open={open}
+      onToggle={event => setOpen(event.currentTarget.open)}
+      className="bg-white rounded-lg border border-slate-200"
+    >
+      <summary className="cursor-pointer px-3.5 py-3 text-xs font-bold text-[#2271b1]">
+        Año {year.year || yIdx + 1}
+      </summary>
+      <div className="space-y-2.5 border-t border-slate-100 px-3.5 py-3">
+        <div className="flex items-center justify-between gap-2">
+          <label className={labelCls}>Año</label>
+          {canRemove && (
+            <button
+              type="button"
+              onClick={onRemove}
+              className="text-[11px] font-semibold text-slate-400 hover:text-[#C41E24] cursor-pointer"
+            >
+              Quitar año
+            </button>
+          )}
+        </div>
+        <input
+          className={inputCls}
+          value={year.year}
+          aria-label={`Año ${yIdx + 1}`}
+          onChange={event => onChange({ ...year, year: event.target.value })}
+        />
+        {year.courses.map((course, cIdx) => (
+          <div key={cIdx} className="space-y-1.5 border-t border-slate-100 pt-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold text-slate-500">Curso {cIdx + 1}</span>
+              <button
+                type="button"
+                onClick={() =>
+                  onChange({
+                    ...year,
+                    courses: year.courses.filter((_, index) => index !== cIdx),
+                  })
+                }
+                className="text-[11px] font-semibold text-slate-400 hover:text-[#C41E24] cursor-pointer"
+              >
+                Quitar
+              </button>
+            </div>
+            <input
+              className={inputCls}
+              aria-label={`Curso ${cIdx + 1} del año ${year.year}`}
+              value={course.name}
+              placeholder="Nombre del curso"
+              onChange={event => {
+                const courses = [...year.courses]
+                courses[cIdx] = { ...courses[cIdx], name: event.target.value }
+                onChange({ ...year, courses })
+              }}
+            />
+            <input
+              className={inputCls}
+              aria-label={`Profesor jefe ${cIdx + 1} del año ${year.year}`}
+              value={course.tutor}
+              placeholder="Profesor jefe"
+              onChange={event => {
+                const courses = [...year.courses]
+                courses[cIdx] = { ...courses[cIdx], tutor: event.target.value }
+                onChange({ ...year, courses })
+              }}
+            />
+          </div>
+        ))}
+        <button
+          type="button"
+          disabled={year.courses.length >= 24}
+          onClick={() => {
+            if (year.courses.length >= 24) return
+            onChange({
+              ...year,
+              courses: [...year.courses, { name: 'Nuevo curso', tutor: 'Profesor jefe' }],
+            })
+          }}
+          className="w-full flex items-center justify-center gap-1.5 text-xs font-bold text-[#2271b1] border border-[#2271b1] disabled:opacity-50 rounded-lg py-2 cursor-pointer"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          Agregar curso
+        </button>
+      </div>
+    </details>
+  )
+}
 
 function ImageField({
   label,
@@ -283,7 +392,7 @@ export default function WPCustomizerSidebar() {
                     else if (sec.id === 'sellos') navigate('sellos')
                     else if (sec.id === 'accesos') navigate('comunidad')
                     else if (sec.id === 'cta') navigate('contacto')
-                    else if (sec.id === 'galeria') navigate('galeria')
+                    else if (sec.id === 'galeria' || sec.id === 'cursos') navigate('galeria')
                   }}
                   className="w-full bg-white hover:bg-slate-50 px-4 py-3.5 text-left flex items-center justify-between group transition-colors cursor-pointer"
                 >
@@ -1256,6 +1365,73 @@ export default function WPCustomizerSidebar() {
                       />
                     </div>
                   ))}
+                </div>
+              )}
+
+              {activeSection === 'cursos' && (
+                <div className="space-y-3">
+                  <div className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2.5">
+                    <h4 className="text-xs font-bold text-[#2271b1]">Fotografías por año</h4>
+                    <p className="text-[10px] leading-relaxed text-slate-500">
+                      El año elegido muestra sus cursos. Un año vacío no aparece. En WordPress cada año es un texto y sus cursos van uno por línea: Nombre | Profesor jefe.
+                    </p>
+                    <div>
+                      <label className={labelCls}>Título</label>
+                      <input
+                        className={inputCls}
+                        value={data.courseYearsHeading}
+                        onChange={e => updateData(d => ({ ...d, courseYearsHeading: e.target.value }))}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelCls}>Título del recuadro de años</label>
+                      <input
+                        className={inputCls}
+                        value={data.courseYearsLabel}
+                        onChange={e => updateData(d => ({ ...d, courseYearsLabel: e.target.value }))}
+                      />
+                    </div>
+                  </div>
+                  {data.courseYears.map((year, yIdx) => (
+                    <CourseYearFields
+                      key={yIdx}
+                      year={year}
+                      yIdx={yIdx}
+                      canRemove={data.courseYears.length > 1}
+                      inputCls={inputCls}
+                      labelCls={labelCls}
+                      onRemove={() =>
+                        updateData(d => ({
+                          ...d,
+                          courseYears: d.courseYears.filter((_, index) => index !== yIdx),
+                        }))
+                      }
+                      onChange={next =>
+                        updateData(d => {
+                          const courseYears = [...d.courseYears]
+                          courseYears[yIdx] = next
+                          return { ...d, courseYears }
+                        })
+                      }
+                    />
+                  ))}
+                  <button
+                    type="button"
+                    disabled={data.courseYears.length >= 12}
+                    onClick={() =>
+                      updateData(d => ({
+                        ...d,
+                        courseYears:
+                          d.courseYears.length >= 12
+                            ? d.courseYears
+                            : [...d.courseYears, { year: '', courses: [{ name: 'Nuevo curso', tutor: 'Profesor jefe' }] }],
+                      }))
+                    }
+                    className="w-full flex items-center justify-center gap-1.5 text-xs font-bold text-white bg-[#2271b1] hover:bg-[#135e96] disabled:opacity-50 disabled:cursor-not-allowed rounded-lg py-2.5 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Agregar año
+                  </button>
                 </div>
               )}
 

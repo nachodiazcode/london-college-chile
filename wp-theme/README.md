@@ -4,7 +4,7 @@ Este directorio contiene la conversión completa de la plantilla React de **Cole
 
 ## 100% Personalizable desde WordPress (`Apariencia > Personalizar`)
 
-Al entrar a **Apariencia > Personalizar > 🏛️ Colegio London (Editar Plantilla)** encontrarás **10 secciones** para editar el contenido sin tocar código:
+Al entrar a **Apariencia > Personalizar > 🏛️ Colegio London (Editar Plantilla)** encontrarás **11 secciones** para editar el contenido sin tocar código:
 
 1. **1. Identidad, Contacto y Footer**: Nombre y subtítulo del colegio, tamaño del escudo (pequeño, mediano o grande; el mediano es el tamaño actual y el archivo vectorial no se deforma), año de admisión, teléfono, WhatsApp, preguntas del asistente (hasta 8; una pregunta vacía oculta ese cupo), correo, dirección única (San José de la Estrella #603, La Florida), horarios, redes sociales (Instagram, TikTok, YouTube, X y Facebook; si la URL queda vacía el botón no se muestra; la barra puede ir arriba, al medio o abajo, y al medio es la posición de partida), descripción del pie de página, insignia RBD y URL del mapa de Google Maps.
 2. **2. Hero & Carrusel Principal**: Textos del badge superior, botones de acción y los **3 slides completos** (Título, Subtítulo e Imagen de fondo desde la Biblioteca de Medios).
@@ -16,6 +16,7 @@ Al entrar a **Apariencia > Personalizar > 🏛️ Colegio London (Editar Plantil
 8. **8. Admisión (CTA) y Sección Contacto**: Etiqueta, título, subtítulo, los **3 pasos de postulación**, botones y encabezados de contacto.
 9. **9. Galería de Imágenes**: Textos, categorías y fotografías del álbum institucional.
 10. **10. Programa de Integración (PIE)**: Textos del banner y de la página `/pie`.
+11. **11. Fotografías por año**: Título, recuadro de años y hasta 12 años. En cada año, un curso por línea con el formato `Nombre | Profesor jefe`. Un año vacío no se muestra. La sección aparece en `/galeria`.
 
 ## Oferta formativa vigente
 
