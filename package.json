@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "wp:serve": "/opt/homebrew/bin/php -d display_errors=0 -S localhost:8088 -t wordpress"
+    "wp:serve": "/opt/homebrew/bin/php -d display_errors=0 -d memory_limit=512M -S 127.0.0.1:8080 -t wordpress scripts/wordpress-router.php"
   },
   "dependencies": {
     "react": "^19.2.8",

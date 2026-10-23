@@ -11,4 +11,12 @@ if ( '/' !== $path && is_file( $file ) ) {
 	return false;
 }
 
+if ( is_dir( $file ) ) {
+	$index = rtrim( $file, '/' ) . '/index.php';
+	if ( is_file( $index ) ) {
+		require $index;
+		return true;
+	}
+}
+
 require $root . '/index.php';
