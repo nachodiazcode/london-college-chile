@@ -9,6 +9,30 @@
   force = true
 
 [[redirects]]
+  from = "/wp-admin"
+  to = "https://wordpress.org/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/wp-admin/*"
+  to = "https://wordpress.org/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/wp-login.php"
+  to = "https://wordpress.org/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/wp-login"
+  to = "https://wordpress.org/"
+  status = 302
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

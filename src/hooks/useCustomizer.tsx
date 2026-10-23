@@ -745,7 +745,6 @@ export function CustomizerProvider({ children }: { children: React.ReactNode }) 
     const h = window.location.hash.toLowerCase()
     return (
       p.startsWith('/personalizar') ||
-      p.startsWith('/wp-admin') ||
       s.includes('customize') ||
       s.includes('personalizar') ||
       h.includes('personalizar')
@@ -813,7 +812,7 @@ export function CustomizerProvider({ children }: { children: React.ReactNode }) 
     const checkUrl = () => {
       const p = window.location.pathname.toLowerCase()
       const s = window.location.search.toLowerCase()
-      if (p.startsWith('/personalizar') || p.startsWith('/wp-admin') || s.includes('customize')) {
+      if (p.startsWith('/personalizar') || s.includes('customize')) {
         setIsCustomizerOpen(true)
       }
     }
