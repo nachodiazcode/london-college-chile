@@ -12,6 +12,7 @@ import {
   Inbox,
   BookOpen,
   Download,
+  ExternalLink,
   Palette,
 } from 'lucide-react'
 import { useCustomizer, type CustomizerData } from '../hooks/useCustomizer'
@@ -158,6 +159,21 @@ export default function WPCustomizerSidebar() {
                     <span>
                       <span className="block text-sm font-bold text-white">Descargar tema</span>
                       <span className="block text-[11px] text-slate-300">Archivo .zip listo para instalar</span>
+                    </span>
+                  </a>
+                  <a
+                    href="https://wordpress.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeLauncher}
+                    className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-white/10"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#3858e9] to-[#1B3A6B] text-white shadow-inner">
+                      <ExternalLink className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-bold text-white">Ir a WordPress.org</span>
+                      <span className="block text-[11px] text-slate-300">Sitio oficial de WordPress</span>
                     </span>
                   </a>
                 </div>
@@ -308,6 +324,15 @@ export default function WPCustomizerSidebar() {
                 >
                   <Download className="w-4 h-4 text-[#2271b1]" />
                   <span>Descargar Tema WordPress (.zip)</span>
+                </a>
+                <a
+                  href="https://wordpress.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 px-3 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold flex items-center justify-center gap-2"
+                >
+                  <ExternalLink className="w-4 h-4 text-[#3858e9]" />
+                  <span>Ir a WordPress.org</span>
                 </a>
               </div>
             </div>

@@ -43,6 +43,7 @@ El botón verde abre el asistente. En la sección 1 se editan hasta 8 preguntas.
 
 ## Cómo instalar en WordPress
 
-1. En el panel de administración de WordPress, ve a **Apariencia > Temas > Añadir nuevo > Subir tema**.
-2. Selecciona el archivo `london-college-theme.zip`.
-3. Haz clic en **Instalar ahora** y luego en **Activar**.
+1. Si aún no tienes WordPress, descárgalo en [WordPress.org](https://wordpress.org/).
+2. En el panel de administración de WordPress, ve a **Apariencia > Temas > Añadir nuevo > Subir tema**.
+3. Selecciona el archivo `london-college-theme.zip`.
+4. Haz clic en **Instalar ahora** y luego en **Activar**.

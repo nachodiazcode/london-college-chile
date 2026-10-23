@@ -1,4 +1,4 @@
-import { Phone, Mail, Clock, BookOpen, Sliders, Download } from 'lucide-react'
+import { Phone, Mail, Clock, BookOpen, Sliders, Download, ExternalLink } from 'lucide-react'
 import { InstagramIcon, TikTokIcon, YouTubeIcon, XIcon, FacebookIcon, usableSocialUrl } from './SocialIcons'
 import { useTheme } from '../hooks/useTheme'
 import { useCustomizer } from '../hooks/useCustomizer'
@@ -119,6 +119,17 @@ export default function Footer() {
                 >
                   <Download className="w-3.5 h-3.5 shrink-0" />
                   <span>📦 Descargar Tema WordPress (.zip)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wordpress.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white text-left text-sky-400 font-semibold flex items-center gap-1.5 transition-colors text-xs sm:text-sm"
+                >
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  <span>Ir a WordPress.org</span>
                 </a>
               </li>
               <li>

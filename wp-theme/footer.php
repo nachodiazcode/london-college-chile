@@ -103,7 +103,10 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
     <div class="border-t border-white/10">
         <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500">
             <span>© <?php echo esc_html( date( 'Y' ) ); ?> <?php echo esc_html( $college_sub . ' ' . $college_name ); ?>. Todos los derechos reservados.</span>
-            <span class="mt-2 md:mt-0">La Florida, Santiago de Chile</span>
+            <span class="mt-2 md:mt-0 flex items-center gap-3">
+                <a href="https://wordpress.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WordPress.org</a>
+                <span>La Florida, Santiago de Chile</span>
+            </span>
         </div>
     </div>
 </footer>
