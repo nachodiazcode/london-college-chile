@@ -1,10 +1,12 @@
 import { Phone, Mail, MapPin, Eye, Moon, Sun, ZoomIn, ZoomOut, Contrast, Sliders, BookOpen } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
 import { useCustomizer } from '../hooks/useCustomizer'
+import { useEditorAuth } from '../editorAuth'
 
 export default function TopBar() {
   const { dark, setDark, showA11y, setShowA11y, setFontSize, highContrast, setHighContrast, navigate } = useTheme()
   const { data, isCustomizerOpen, setIsCustomizerOpen } = useCustomizer()
+  const { isEditor } = useEditorAuth()
 
   return (
     <div className="bg-[#0D2240] text-white text-xs">
@@ -21,32 +23,35 @@ export default function TopBar() {
           </span>
         </div>
         <div className="flex items-center gap-3">
-          {/* Quick access to Tutorial & WP Customizer */}
-          <button
-            onClick={() => navigate('tutorial')}
-            className="flex items-center gap-1.5 bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 px-2.5 py-0.5 rounded-full transition-colors cursor-pointer font-semibold"
-            title="Ver Tutorial Paso a Paso y PDF de WordPress"
-          >
-            <BookOpen className="w-3 h-3" />
-            <span className="hidden sm:inline">Tutorial WP & PDF</span>
-            <span className="sm:hidden">Tutorial</span>
-          </button>
+          {isEditor && (
+            <>
+              <button
+                onClick={() => navigate('tutorial')}
+                className="flex items-center gap-1.5 bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 px-2.5 py-0.5 rounded-full transition-colors cursor-pointer font-semibold"
+                title="Ver Tutorial Paso a Paso y PDF de WordPress"
+              >
+                <BookOpen className="w-3 h-3" />
+                <span className="hidden sm:inline">Tutorial WP & PDF</span>
+                <span className="sm:hidden">Tutorial</span>
+              </button>
 
-          <button
-            onClick={() => setIsCustomizerOpen(!isCustomizerOpen)}
-            className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border transition-colors cursor-pointer font-semibold ${
-              isCustomizerOpen
-                ? 'bg-[#C41E24] border-[#C41E24] text-white'
-                : 'bg-white/10 hover:bg-white/20 border-white/20 text-white'
-            }`}
-            title="Abrir Personalizador de Plantilla WordPress"
-          >
-            <Sliders className="w-3 h-3" />
-            <span className="hidden sm:inline">Personalizar WP</span>
-            <span className="sm:hidden">Editar</span>
-          </button>
+              <button
+                onClick={() => setIsCustomizerOpen(!isCustomizerOpen)}
+                className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border transition-colors cursor-pointer font-semibold ${
+                  isCustomizerOpen
+                    ? 'bg-[#C41E24] border-[#C41E24] text-white'
+                    : 'bg-white/10 hover:bg-white/20 border-white/20 text-white'
+                }`}
+                title="Abrir Personalizador de Plantilla WordPress"
+              >
+                <Sliders className="w-3 h-3" />
+                <span className="hidden sm:inline">Personalizar WP</span>
+                <span className="sm:hidden">Editar</span>
+              </button>
 
-          <span className="w-px h-3 bg-white/20" />
+              <span className="w-px h-3 bg-white/20" />
+            </>
+          )}
 
           {/* Accessibility */}
           <div className="relative">

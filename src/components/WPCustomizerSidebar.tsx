@@ -16,6 +16,7 @@ import {
   Palette,
 } from 'lucide-react'
 import { useCustomizer, type CourseYear, type CustomizerData } from '../hooks/useCustomizer'
+import { useEditorAuth } from '../editorAuth'
 import { WP_THEME_EDITOR } from '../wpAdmin'
 import { useTheme } from '../hooks/useTheme'
 
@@ -28,7 +29,7 @@ const SECTIONS = [
   { id: 'sellos', num: '6', title: 'Sellos Educativos', desc: 'Pilares formativos: se pueden agregar o quitar' },
   { id: 'accesos', num: '7', title: 'Accesos Frecuentes', desc: 'Portales UTP, Estudiantes, Convivencia y Apoderados' },
   { id: 'cta', num: '8', title: 'Admisión (CTA) y Contacto', desc: 'Los 3 pasos de postulación y textos de contacto' },
-  { id: 'galeria', num: '9', title: 'Galería de Imágenes', desc: 'Thumbnails redondeados, fotos y descripciones comentables' },
+  { id: 'galeria', num: '9', title: 'Galería de Imágenes', desc: 'Fotografías, categorías y comentarios' },
   { id: 'cursos', num: '11', title: 'Fotografías por año', desc: 'Cursos y profesores jefe, con años anteriores' },
   { id: 'mensajes', num: '📩', title: 'Bandeja: Mensajes Web', desc: 'Consultas recibidas desde el formulario de contacto' },
 ]
@@ -197,6 +198,7 @@ export default function WPCustomizerSidebar() {
     setActiveSection,
     messages,
   } = useCustomizer()
+  const { isEditor } = useEditorAuth()
   const { navigate } = useTheme()
   const [publishedToast, setPublishedToast] = useState(false)
 
@@ -212,6 +214,8 @@ export default function WPCustomizerSidebar() {
   const labelCls = 'block text-[11px] font-semibold text-slate-700 mb-1'
 
   const closeLauncher = () => setLauncherOpen(false)
+
+  if (!isEditor) return null
 
   return (
     <>
@@ -390,7 +394,7 @@ export default function WPCustomizerSidebar() {
                     else if (sec.id === 'director') navigate('corporacion')
                     else if (sec.id === 'sellos') navigate('sellos')
                     else if (sec.id === 'accesos') navigate('comunidad')
-                    else if (sec.id === 'cta') navigate('contacto')
+                    else if (sec.id === 'cta') navigate('home')
                     else if (sec.id === 'galeria' || sec.id === 'cursos') navigate('galeria')
                   }}
                   className="w-full bg-white hover:bg-slate-50 px-4 py-3.5 text-left flex items-center justify-between group transition-colors cursor-pointer"
@@ -1202,6 +1206,31 @@ export default function WPCustomizerSidebar() {
                 <div className="space-y-3">
                   <div className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2.5">
                     <h4 className="text-xs font-bold text-[#2271b1]">Embudo de Admisión (CTA)</h4>
+                    <div>
+                      <label className={labelCls}>Escudo del bloque rojo</label>
+                      <div className="grid grid-cols-3 gap-1">
+                        {(
+                          [
+                            ['sm', 'Chico'],
+                            ['md', 'Medio'],
+                            ['lg', 'Alto'],
+                          ] as const
+                        ).map(([size, label]) => (
+                          <button
+                            key={size}
+                            type="button"
+                            onClick={() => updateData(d => ({ ...d, ctaLogoSize: size }))}
+                            className={`py-1.5 rounded-md text-[11px] font-semibold border transition-colors ${
+                              data.ctaLogoSize === size
+                                ? 'bg-[#2271b1] text-white border-[#2271b1]'
+                                : 'bg-white text-slate-600 border-slate-300 hover:border-[#2271b1]'
+                            }`}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                     <div>
                       <label className={labelCls}>Etiqueta Superior</label>
                       <input

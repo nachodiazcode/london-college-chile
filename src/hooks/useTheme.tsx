@@ -1,4 +1,5 @@
 import { useState, useEffect, createContext, useContext } from 'react'
+import { applyDocumentSeo } from '../applySeo'
 
 /* ------------------------------------------------------------------ */
 /*  Theme Types                                                        */
@@ -119,6 +120,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [showA11y, setShowA11y] = useState(false)
   
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(detectRoute)
+
+  useEffect(() => {
+    applyDocumentSeo(currentRoute)
+  }, [currentRoute])
 
   // Wireframe state initialized from URL or current route
   const [wireframe, setWireframeState] = useState(() => {

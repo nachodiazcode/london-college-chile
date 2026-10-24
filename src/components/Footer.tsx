@@ -2,12 +2,14 @@ import { Phone, Mail, Clock, BookOpen, Sliders, Download, ExternalLink } from 'l
 import { InstagramIcon, TikTokIcon, YouTubeIcon, XIcon, FacebookIcon, usableSocialUrl } from './SocialIcons'
 import { useTheme } from '../hooks/useTheme'
 import { useCustomizer } from '../hooks/useCustomizer'
+import { useEditorAuth } from '../editorAuth'
 import { logoFrameClass } from '../logoSize'
 import { WP_THEME_EDITOR } from '../wpAdmin'
 
 export default function Footer() {
   const { navigate, logoShieldSrc } = useTheme()
   const { data, setIsCustomizerOpen } = useCustomizer()
+  const { isEditor, openLogin, logout } = useEditorAuth()
 
   return (
     <footer className="bg-gradient-to-b from-[#0A192F] to-[#060D17] text-white border-t border-amber-400/20">
@@ -69,7 +71,7 @@ export default function Footer() {
 
           {/* Links */}
           <div>
-            <h4 className="font-semibold mb-4 text-sm">Páginas &amp; WordPress</h4>
+            <h4 className="font-semibold mb-4 text-sm">Páginas</h4>
             <ul className="space-y-2.5 text-sm text-gray-400">
               {[
                 { label: 'Inicio', href: '/', route: 'home' as const },
@@ -94,51 +96,74 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
-              <li className="pt-2 border-t border-white/10">
-                <button
-                  onClick={() => navigate('tutorial')}
-                  className="hover:text-amber-300 text-left text-amber-400 font-semibold flex items-center gap-1.5 transition-colors text-xs sm:text-sm cursor-pointer"
-                >
-                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                  <span>📘 Tutorial WordPress (Presentación &amp; PDF)</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => setIsCustomizerOpen(true)}
-                  className="hover:text-white text-left text-emerald-400 font-semibold flex items-center gap-1.5 transition-colors text-xs sm:text-sm cursor-pointer"
-                >
-                  <Sliders className="w-3.5 h-3.5 shrink-0" />
-                  <span>✏️ Abrir Personalizador WP en Vivo</span>
-                </button>
-              </li>
-              <li>
-                <a
-                  href="/london-college-theme.zip"
-                  download
-                  className="hover:text-white text-left text-sky-400 font-semibold flex items-center gap-1.5 transition-colors text-xs sm:text-sm"
-                >
-                  <Download className="w-3.5 h-3.5 shrink-0" />
-                  <span>📦 Descargar Tema WordPress (.zip)</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={WP_THEME_EDITOR}
-                  className="hover:text-white text-left text-sky-400 font-semibold flex items-center gap-1.5 transition-colors text-xs sm:text-sm"
-                >
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                  <span>Editar tema en WordPress</span>
-                </a>
-              </li>
-              <li>
-                <button
-                  onClick={() => navigate('guidelines')}
-                  className="hover:text-amber-300 text-left text-slate-400 hover:underline flex items-center gap-1.5 transition-colors font-medium text-xs cursor-pointer"
-                >
-                  <span>✨ Guía de Identidad &amp; Guidelines</span>
-                </button>
-              </li>
+              {isEditor ? (
+                <>
+                  <li className="pt-2 border-t border-white/10">
+                    <button
+                      onClick={() => navigate('tutorial')}
+                      className="hover:text-amber-300 text-left text-amber-400 font-semibold flex items-center gap-1.5 transition-colors text-xs sm:text-sm cursor-pointer"
+                    >
+                      <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                      <span>Tutorial WordPress</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      onClick={() => setIsCustomizerOpen(true)}
+                      className="hover:text-white text-left text-emerald-400 font-semibold flex items-center gap-1.5 transition-colors text-xs sm:text-sm cursor-pointer"
+                    >
+                      <Sliders className="w-3.5 h-3.5 shrink-0" />
+                      <span>Abrir personalizador</span>
+                    </button>
+                  </li>
+                  <li>
+                    <a
+                      href="/london-college-theme.zip"
+                      download
+                      className="hover:text-white text-left text-sky-400 font-semibold flex items-center gap-1.5 transition-colors text-xs sm:text-sm"
+                    >
+                      <Download className="w-3.5 h-3.5 shrink-0" />
+                      <span>Descargar tema WordPress</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={WP_THEME_EDITOR}
+                      className="hover:text-white text-left text-sky-400 font-semibold flex items-center gap-1.5 transition-colors text-xs sm:text-sm"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                      <span>Editar tema en WordPress</span>
+                    </a>
+                  </li>
+                  <li>
+                    <button
+                      onClick={() => navigate('guidelines')}
+                      className="hover:text-amber-300 text-left text-slate-400 hover:underline flex items-center gap-1.5 transition-colors font-medium text-xs cursor-pointer"
+                    >
+                      <span>Guía de identidad</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={logout}
+                      className="text-left text-xs text-slate-500 hover:text-white cursor-pointer"
+                    >
+                      Cerrar sesión de edición
+                    </button>
+                  </li>
+                </>
+              ) : (
+                <li className="pt-2 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={openLogin}
+                    className="text-left text-xs text-slate-500 hover:text-white cursor-pointer"
+                  >
+                    Acceso editor
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -158,6 +183,12 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500">
           <span>© 2026 {data.collegeSub} {data.collegeName}. Todos los derechos reservados.</span>
+          <span className="mt-2 md:mt-0">
+            Sitio web realizado por{' '}
+            <a href="https://braintech.lat" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+              BrainTech
+            </a>
+          </span>
           <span className="mt-2 md:mt-0">La Florida, Santiago de Chile</span>
         </div>
       </div>

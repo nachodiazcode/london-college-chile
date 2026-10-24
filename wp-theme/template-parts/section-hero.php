@@ -33,6 +33,8 @@ $btn2_url = lc_resolve_url( lc_option( 'lc_hero_btn2_url', '' ), 'admision' );
                 data-hero-slide="<?php echo esc_attr( $i ); ?>"
                 data-title="<?php echo esc_attr( $s['title'] ); ?>"
                 data-subtitle="<?php echo esc_attr( $s['subtitle'] ); ?>"
+                data-lc-title="lc_slide_<?php echo esc_attr( $i + 1 ); ?>_title"
+                data-lc-subtitle="lc_slide_<?php echo esc_attr( $i + 1 ); ?>_subtitle"
                 class="absolute inset-0 transition-opacity duration-700 <?php echo 0 === $i ? 'opacity-100' : 'opacity-0 pointer-events-none'; ?>"
             >
                 <img
@@ -53,8 +55,8 @@ $btn2_url = lc_resolve_url( lc_option( 'lc_hero_btn2_url', '' ), 'admision' );
                     <img src="<?php echo esc_url( $logo_url ); ?>" alt="" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0 drop-shadow-sm" />
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
                     <span class="text-[11px] sm:text-xs font-semibold text-white tracking-wide truncate">
-                        <?php echo esc_html( lc_option( 'lc_hero_badge_1', '100% Gratuito' ) ); ?>
-                        <span class="text-amber-300 font-normal"><?php echo esc_html( lc_option( 'lc_hero_badge_2', '· Reconocido MINEDUC' ) ); ?></span>
+                        <span data-lc="lc_hero_badge_1"><?php echo esc_html( lc_option( 'lc_hero_badge_1', '100% Gratuito' ) ); ?></span>
+                        <span class="text-amber-300 font-normal" data-lc="lc_hero_badge_2"><?php echo esc_html( lc_option( 'lc_hero_badge_2', '· Reconocido MINEDUC' ) ); ?></span>
                     </span>
                 </div>
 
@@ -74,16 +76,17 @@ $btn2_url = lc_resolve_url( lc_option( 'lc_hero_btn2_url', '' ), 'admision' );
                         href="<?php echo esc_url( $btn1_url ); ?>"
                         class="hero-cta group bg-gradient-to-r from-[#C41E24] via-[#b8181e] to-[#961217] hover:from-[#d62830] hover:to-[#a9171d] text-white px-6 sm:px-7 py-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-red-900/40 hover:shadow-xl hover:scale-[1.02] text-center"
                     >
-                        <span><?php echo esc_html( lc_option( 'lc_hero_btn1_text', 'Postula a Admisión ' . $admission_year ) ); ?></span>
+                        <span data-lc="lc_hero_btn1_text"><?php echo esc_html( lc_option( 'lc_hero_btn1_text', 'Postula a Admisión ' . $admission_year ) ); ?></span>
                         <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                     <a
                         href="<?php echo esc_url( $btn2_url ); ?>"
                         class="hero-cta-sec bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 hover:border-white/40 text-white px-6 py-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all hover:scale-[1.02] text-center justify-center"
                     >
-                        <?php echo esc_html( lc_option( 'lc_hero_btn2_text', 'Explorar Niveles' ) ); ?>
+                        <span data-lc="lc_hero_btn2_text"><?php echo esc_html( lc_option( 'lc_hero_btn2_text', 'Explorar Niveles' ) ); ?></span>
                     </a>
                 </div>
+                <?php lc_render_social_rail( 'flow' ); ?>
             </div>
         </div>
 

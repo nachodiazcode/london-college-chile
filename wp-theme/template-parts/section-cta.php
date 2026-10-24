@@ -13,7 +13,7 @@ $contacto_url   = lc_page_url( 'contacto' );
 
     <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
         <div class="flex justify-center mb-6">
-            <div class="<?php echo esc_attr( lc_logo_size_class( 'cta' ) ); ?> bg-white/15 backdrop-blur-md border border-white/30 shadow-2xl flex items-center justify-center hover:scale-105 transition-all duration-300">
+            <div id="lc-cta-logo" data-size="<?php echo esc_attr( lc_sanitize_logo_size( get_theme_mod( 'lc_cta_logo_size', 'md' ) ) ); ?>" class="<?php echo esc_attr( lc_logo_size_class( 'cta' ) ); ?> bg-white/15 backdrop-blur-md border border-white/30 shadow-2xl flex items-center justify-center hover:scale-105 transition-transform duration-300">
                 <img src="<?php echo esc_url( $logo_url ); ?>" alt="Colegio London" class="w-full h-full object-contain drop-shadow-lg" />
             </div>
         </div>

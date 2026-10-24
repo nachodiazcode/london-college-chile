@@ -17,7 +17,6 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
 <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Centro Educacional Colegio London — Institución 100% gratuita en La Florida, Santiago. Enseñanza Pre Básica, Básica, Media y Formación de Adultos con más de 30 años de experiencia.">
     <meta name="theme-color" content="#0D2240">
     <link rel="icon" type="image/svg+xml" href="<?php echo esc_url( get_template_directory_uri() . '/assets/images/favicon.svg' ); ?>">
     <?php wp_head(); ?>
@@ -31,15 +30,15 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
         <div class="flex items-center gap-5 text-gray-300">
             <a href="tel:<?php echo esc_attr( $phone_link ); ?>" class="flex items-center gap-1.5 hover:text-white transition-colors">
                 <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <span><?php echo esc_html( $phone ); ?></span>
+                <span data-lc="lc_phone"><?php echo esc_html( $phone ); ?></span>
             </a>
             <a href="mailto:<?php echo esc_attr( $email ); ?>" class="hidden md:flex items-center gap-1.5 hover:text-white transition-colors">
                 <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <span><?php echo esc_html( $email ); ?></span>
+                <span data-lc="lc_email"><?php echo esc_html( $email ); ?></span>
             </a>
             <span class="hidden lg:flex items-center gap-1.5">
                 <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-                <span><?php echo esc_html( $location_short ); ?></span>
+                <span data-lc="lc_location_short"><?php echo esc_html( $location_short ); ?></span>
             </span>
         </div>
 
@@ -116,10 +115,10 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
             </div>
             <div>
                 <div class="font-serif-prestige font-bold text-lg sm:text-xl tracking-wider leading-none text-[#0D2240] dark:text-white">
-                    <?php echo esc_html( $college_name ); ?>
+                    <span data-lc="lc_college_name"><?php echo esc_html( $college_name ); ?></span>
                 </div>
                 <div class="text-[10px] font-semibold tracking-[0.2em] uppercase mt-1 text-[#C41E24]">
-                    <?php echo esc_html( $college_sub ); ?>
+                    <span data-lc="lc_college_sub"><?php echo esc_html( $college_sub ); ?></span>
                 </div>
             </div>
         </a>
@@ -168,7 +167,7 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
                 href="<?php echo esc_url( lc_page_url( 'admision' ) ); ?>"
                 class="text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-xl transition-all hidden sm:flex items-center gap-2 shadow-sm hover:shadow-md bg-gradient-to-r from-[#C41E24] to-[#961217] hover:from-[#d62830] hover:to-[#a9171d] text-white"
             >
-                <span>Admisión <?php echo esc_html( $admission_year ); ?></span>
+                <span>Admisión <span data-lc="lc_admission_yr"><?php echo esc_html( $admission_year ); ?></span></span>
             </a>
 
             <button

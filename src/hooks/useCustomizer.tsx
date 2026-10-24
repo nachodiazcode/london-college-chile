@@ -1,4 +1,5 @@
 import { useState, useEffect, createContext, useContext } from 'react'
+import { hasEditorSession } from '../editorSession'
 
 export interface SlideConfig {
   img: string
@@ -150,6 +151,7 @@ export interface CustomizerData {
 
   // 8. Admisión (CTA) y Contacto
   ctaBadge: string
+  ctaLogoSize: 'sm' | 'md' | 'lg'
   ctaHeading: string
   ctaSubheading: string
   ctaSteps: [CTAStepConfig, CTAStepConfig, CTAStepConfig]
@@ -405,6 +407,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   ],
 
   ctaBadge: '✨ Proceso de Admisión 2027 Abierto',
+  ctaLogoSize: 'md',
   ctaHeading: 'Sé Parte de la Familia Colegio London',
   ctaSubheading:
     'Educación 100% gratuita, valores sólidos y excelencia técnico-profesional en La Florida. Sigue estos 3 sencillos pasos:',
@@ -432,7 +435,7 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   galeriaKicker: 'Memoria Visual & Comunidad',
   galeriaHeading: 'Galería Institucional de Imágenes',
   galeriaSubheading:
-    'Recorre nuestras aulas, talleres técnico-profesionales, ceremonias y actividades formativas. Haz clic en cualquier fotografía para verla en detalle, editar su descripción o dejar un comentario.',
+    'Recorre nuestras aulas, talleres técnico-profesionales, ceremonias y actividades formativas.',
   courseYearsHeading: 'Fotografías cursos',
   courseYearsLabel: 'Ver años anteriores',
   courseYears: defaultCourseYears(),
@@ -588,6 +591,8 @@ const OLD_DEFAULTS: Partial<Record<keyof CustomizerData, string>> = {
   dirP2:
     'Es un honor darles la más cálida bienvenida al Centro Educacional London College. Durante más de tres décadas, nuestra vocación ha sido brindar una educación pública de excelencia, formativa, inclusiva y con un profundo sentido de pertenencia.',
   ctaHeading: 'Sé Parte de la Familia London College',
+  galeriaSubheading:
+    'Recorre nuestras aulas, talleres técnico-profesionales, ceremonias y actividades formativas. Haz clic en cualquier fotografía para verla en detalle, editar su descripción o dejar un comentario.',
 }
 const MESSAGES_KEY = 'lc_wp_messages_v1'
 
@@ -691,6 +696,7 @@ function loadCustomizerData(): CustomizerData {
       sellos: sellos.length > 0 ? sellos : DEFAULT_CUSTOMIZER_DATA.sellos,
       botQuestions: botQuestions.length > 0 ? botQuestions : DEFAULT_CUSTOMIZER_DATA.botQuestions,
       logoSize: parsed.logoSize === 'sm' || parsed.logoSize === 'lg' ? parsed.logoSize : 'md',
+      ctaLogoSize: parsed.ctaLogoSize === 'sm' || parsed.ctaLogoSize === 'lg' ? parsed.ctaLogoSize : 'md',
       socialRailPlace:
         parsed.socialRailPlace === 'top' || parsed.socialRailPlace === 'bottom' ? parsed.socialRailPlace : 'center',
       courseYearsHeading:
@@ -744,10 +750,11 @@ export function CustomizerProvider({ children }: { children: React.ReactNode }) 
     const s = window.location.search.toLowerCase()
     const h = window.location.hash.toLowerCase()
     return (
-      p.startsWith('/personalizar') ||
-      s.includes('customize') ||
-      s.includes('personalizar') ||
-      h.includes('personalizar')
+      hasEditorSession() &&
+      (p.startsWith('/personalizar') ||
+        s.includes('customize') ||
+        s.includes('personalizar') ||
+        h.includes('personalizar'))
     )
   })
   const [activeSection, setActiveSection] = useState<string | null>(null)
@@ -812,7 +819,7 @@ export function CustomizerProvider({ children }: { children: React.ReactNode }) 
     const checkUrl = () => {
       const p = window.location.pathname.toLowerCase()
       const s = window.location.search.toLowerCase()
-      if (p.startsWith('/personalizar') || s.includes('customize')) {
+      if (hasEditorSession() && (p.startsWith('/personalizar') || s.includes('customize'))) {
         setIsCustomizerOpen(true)
       }
     }

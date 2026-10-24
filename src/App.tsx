@@ -1,5 +1,7 @@
 import { ThemeProvider, useTheme } from './hooks/useTheme'
 import { CustomizerProvider, useCustomizer } from './hooks/useCustomizer'
+import { EditorAuthProvider, useEditorAuth } from './editorAuth'
+import EditorLogin from './components/EditorLogin'
 import WireframePresenterBar from './components/WireframePresenterBar'
 import DefenseGuideModal from './components/DefenseGuideModal'
 import TopBar from './components/TopBar'
@@ -35,6 +37,15 @@ import {
 function AppContent() {
   const { highContrast, bg, wireframe, currentRoute } = useTheme()
   const { isCustomizerOpen, data } = useCustomizer()
+  const { isEditor } = useEditorAuth()
+
+  if ((currentRoute === 'tutorial' || currentRoute === 'guidelines') && !isEditor) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#0A192F] p-6">
+        <EditorLogin panel />
+      </div>
+    )
+  }
 
   if (currentRoute === 'tutorial') {
     return <WordPressTutorialPage />
@@ -79,7 +90,6 @@ function AppContent() {
           <PalabrasDirector />
           <StatsBar />
           <CorporacionMisionVision />
-          <CTASection />
         </main>
       )}
 
@@ -109,7 +119,6 @@ function AppContent() {
           />
           <SellosEducativos />
           <SellosPilaresPEI />
-          <CTASection />
         </main>
       )}
 
@@ -123,7 +132,6 @@ function AppContent() {
             subtitle="Apoyos especializados para estudiantes con Necesidades Educativas Especiales, desde Pre Básica hasta IV° Medio, dentro y fuera del aula."
           />
           <ProgramaIntegracionPIE />
-          <CTASection />
         </main>
       )}
 
@@ -138,7 +146,6 @@ function AppContent() {
           />
           <AccesosRapidos />
           <ComunidadDocumentosEstamentos />
-          <CTASection />
         </main>
       )}
 
@@ -147,12 +154,11 @@ function AppContent() {
         <main>
           <PageBanner
             breadcrumb="Galería de Imágenes"
-            badge="Memoria Visual & Vida Escolar"
-            title="Galería Institucional de Imágenes"
-            subtitle="Explora nuestras aulas, talleres técnico-profesionales y actividades comunitarias con miniaturas de bordes redondeados, descripciones editables y comentarios."
+            badge={data.galeriaKicker}
+            title={data.galeriaHeading}
+            subtitle={data.galeriaSubheading}
           />
           <GaleriaSection />
-          <CTASection />
         </main>
       )}
 
@@ -171,6 +177,7 @@ function AppContent() {
       )}
 
       <Footer />
+      <EditorLogin />
       <SocialRail />
       <SchoolBot />
       <ScrollToTop />
@@ -183,7 +190,9 @@ export default function App() {
   return (
     <ThemeProvider>
       <CustomizerProvider>
-        <AppContent />
+        <EditorAuthProvider>
+          <AppContent />
+        </EditorAuthProvider>
       </CustomizerProvider>
     </ThemeProvider>
   )

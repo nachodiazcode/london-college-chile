@@ -9,33 +9,139 @@
   force = true
 
 [[redirects]]
+  from = "/api/editor-login"
+  to = "/.netlify/functions/editor-login"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/wp-admin"
-  to = "http://127.0.0.1:8080/wp-admin/customize.php?autofocus[panel]=lc_panel"
+  to = "http://127.0.0.1:8080/wp-login.php?redirect_to=http%3A%2F%2F127.0.0.1%3A8080%2Fwp-admin%2Fcustomize.php%3Fautofocus%5Bpanel%5D%3Dlc_panel"
   status = 302
   force = true
 
 [[redirects]]
   from = "/wp-admin/*"
-  to = "http://127.0.0.1:8080/wp-admin/customize.php?autofocus[panel]=lc_panel"
+  to = "http://127.0.0.1:8080/wp-login.php?redirect_to=http%3A%2F%2F127.0.0.1%3A8080%2Fwp-admin%2Fcustomize.php%3Fautofocus%5Bpanel%5D%3Dlc_panel"
   status = 302
   force = true
 
 [[redirects]]
   from = "/wp-login.php"
-  to = "http://127.0.0.1:8080/wp-admin/customize.php?autofocus[panel]=lc_panel"
+  to = "http://127.0.0.1:8080/wp-login.php?redirect_to=http%3A%2F%2F127.0.0.1%3A8080%2Fwp-admin%2Fcustomize.php%3Fautofocus%5Bpanel%5D%3Dlc_panel"
   status = 302
   force = true
 
 [[redirects]]
   from = "/wp-login"
-  to = "http://127.0.0.1:8080/wp-admin/customize.php?autofocus[panel]=lc_panel"
+  to = "http://127.0.0.1:8080/wp-login.php?redirect_to=http%3A%2F%2F127.0.0.1%3A8080%2Fwp-admin%2Fcustomize.php%3Fautofocus%5Bpanel%5D%3Dlc_panel"
   status = 302
   force = true
+
+[[redirects]]
+  from = "/nosotros"
+  to = "/corporacion"
+  status = 301
+
+[[redirects]]
+  from = "/nosotros/*"
+  to = "/corporacion"
+  status = 301
+
+[[redirects]]
+  from = "/niveles"
+  to = "/admision"
+  status = 301
+
+[[redirects]]
+  from = "/niveles/*"
+  to = "/admision"
+  status = 301
+
+[[redirects]]
+  from = "/pei"
+  to = "/sellos"
+  status = 301
+
+[[redirects]]
+  from = "/pei/*"
+  to = "/sellos"
+  status = 301
+
+[[redirects]]
+  from = "/accesos"
+  to = "/comunidad"
+  status = 301
+
+[[redirects]]
+  from = "/accesos/*"
+  to = "/comunidad"
+  status = 301
+
+[[redirects]]
+  from = "/manual"
+  to = "/tutorial"
+  status = 301
+
+[[redirects]]
+  from = "/manual/*"
+  to = "/tutorial"
+  status = 301
+
+[[redirects]]
+  from = "/guidlines"
+  to = "/guidelines"
+  status = 301
+
+[[redirects]]
+  from = "/guidlines/*"
+  to = "/guidelines"
+  status = 301
 
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/tutorial"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/tutorial/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/guidelines"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/guidelines/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/wireframe"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/wireframe/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/personalizar"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/personalizar/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
   for = "/*"

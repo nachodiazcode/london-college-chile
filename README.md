@@ -1,32 +1,17 @@
-# React + TypeScript + Vite
+# Colegio London
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sitio del Centro Educacional Colegio London, en La Florida.
 
-Currently, two official plugins are available:
+La documentación completa está en [docs/colegio-london.md](docs/colegio-london.md). En el sitio publicado se lee el mismo archivo: [london-college-chile.netlify.app/docs/colegio-london.md](https://london-college-chile.netlify.app/docs/colegio-london.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+El sitio para las familias es [london-college-chile.netlify.app](https://london-college-chile.netlify.app).
 
-## React Compiler
+## Beneficios
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Para las familias, cada tema tiene su página. Admisión 2027, contacto, PIE, galería, corporación, sellos y comunidad ya no comparten un solo título. La oferta usa los nombres del colegio: Pre Básica (NT1 y NT2), tres modalidades técnico-profesionales y dos especialidades vespertinas. Hay una sede, San José de la Estrella #603, La Florida, y la educación se presenta como 100% gratuita y reconocida por el MINEDUC.
 
-## Expanding the Oxlint configuration
+Para el colegio, los textos y las fotos se editan en WordPress, en Apariencia → Personalizar, sin cambiar código. La galería y los cursos por año se actualizan desde ahí. Quien no inicia sesión no ve las herramientas de edición.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+Para Google, las ocho páginas públicas entregan título, descripción, dirección canónica y la ficha del colegio. El mapa está en [sitemap.xml](https://london-college-chile.netlify.app/sitemap.xml). Eso ayuda a que cada página se lea por separado. El primer lugar también depende de un dominio propio, de Google Search Console y de los enlaces que apunten al colegio.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+El detalle, las páginas y el modo de edición están en [docs/colegio-london.md](docs/colegio-london.md).

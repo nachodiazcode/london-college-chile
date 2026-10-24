@@ -142,8 +142,8 @@ export function HomeInstitutionalHub() {
     {
       route: 'galeria',
       title: 'Galería de Imágenes',
-      tag: 'Fotos & Comentarios',
-      desc: 'Miniaturas con bordes redondeados, actividades escolares, talleres TP y opción de comentar cada descripción.',
+      tag: 'Vida escolar',
+      desc: 'Campus, talleres técnico-profesionales, ceremonias y actividades de la comunidad.',
       icon: Sparkles,
       accent: 'from-[#D4A843] to-[#C41E24]',
     },

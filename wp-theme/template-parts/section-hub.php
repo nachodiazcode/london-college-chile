@@ -35,8 +35,8 @@ $hub_pages = array(
     array(
         'slug'   => 'galeria',
         'title'  => 'Galería de Imágenes',
-        'tag'    => 'Thumbnails & Comentarios',
-        'desc'   => 'Álbum fotográfico con thumbnails de bordes redondeados, visor en alta resolución y descripciones comentables.',
+        'tag'    => 'Vida escolar',
+        'desc'   => 'Campus, talleres técnico-profesionales, ceremonias y actividades de la comunidad.',
         'accent' => 'from-[#C41E24] to-[#D4A843]',
     ),
     array(

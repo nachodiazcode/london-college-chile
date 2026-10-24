@@ -17,7 +17,6 @@ $college_name = lc_option( 'lc_college_name', 'Colegio London' );
     ) );
     get_template_part( 'template-parts/section', 'director' );
     get_template_part( 'template-parts/section', 'stats' );
-    get_template_part( 'template-parts/section', 'cta' );
     ?>
 </main>
 

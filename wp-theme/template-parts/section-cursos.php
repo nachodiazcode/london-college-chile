@@ -10,45 +10,84 @@ if ( empty( $years ) ) {
 }
 $first = $years[0]['year'];
 ?>
-<section id="fotografias-cursos" class="pb-20 bg-[#F7F8FA] dark:bg-[#0B1624]">
-    <div class="max-w-7xl mx-auto px-6 mt-4 border-t border-slate-200/80 pt-14 dark:border-white/10">
-        <div class="mb-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+<section id="fotografias-cursos" class="bg-[#F7F8FA] pb-24 dark:bg-[#0B1624]">
+    <div class="mx-auto max-w-7xl px-6">
+        <div class="border-t border-slate-200/80 pt-14 dark:border-white/10">
             <h2 class="font-serif-prestige text-3xl font-bold tracking-tight text-[#0D2240] dark:text-white"><?php echo esc_html( $heading ); ?></h2>
-            <div class="sm:max-w-sm sm:text-right">
-                <button type="button" id="lc-years-toggle" aria-expanded="true" class="mb-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 hover:text-[#0D2240] dark:hover:text-white">
-                    <span><?php echo esc_html( $label ); ?></span>
-                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
-                </button>
-                <div id="lc-years-grid" class="flex flex-wrap gap-x-4 gap-y-1 sm:justify-end">
-                    <?php foreach ( $years as $year ) : ?>
-                        <?php $current = $year['year'] === $first; ?>
-                        <button
-                            type="button"
-                            class="lc-year-btn border-b-2 px-0.5 py-1 text-sm <?php echo $current ? 'border-[#D4A843] font-semibold text-[#0D2240] dark:text-white' : 'border-transparent font-medium text-slate-500 hover:text-[#0D2240] dark:text-slate-400 dark:hover:text-white'; ?>"
-                            data-year="<?php echo esc_attr( $year['year'] ); ?>"
-                            aria-pressed="<?php echo $current ? 'true' : 'false'; ?>"
-                        ><?php echo esc_html( $year['year'] ); ?></button>
-                    <?php endforeach; ?>
-                </div>
+            <button type="button" id="lc-years-toggle" aria-expanded="true" class="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 hover:text-[#0D2240] dark:hover:text-white">
+                <span><?php echo esc_html( $label ); ?></span>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+            </button>
+            <div id="lc-years-grid" class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                <?php foreach ( $years as $year ) : ?>
+                    <?php $current = $year['year'] === $first; ?>
+                    <button
+                        type="button"
+                        class="lc-year-btn border-b-2 px-0.5 py-1 text-sm <?php echo $current ? 'border-[#D4A843] font-semibold text-[#0D2240] dark:text-white' : 'border-transparent font-medium text-slate-500 hover:text-[#0D2240] dark:text-slate-400 dark:hover:text-white'; ?>"
+                        data-year="<?php echo esc_attr( $year['year'] ); ?>"
+                        aria-pressed="<?php echo $current ? 'true' : 'false'; ?>"
+                    ><?php echo esc_html( $year['year'] ); ?></button>
+                <?php endforeach; ?>
+            </div>
+
+            <div class="mt-8 border border-slate-200/80 bg-white px-5 py-7 sm:px-8 sm:py-9 dark:border-white/10 dark:bg-[#132238]">
+                <?php foreach ( $years as $year ) : ?>
+                    <?php
+                    $hidden  = $year['year'] === $first ? '' : ' hidden';
+                    $count   = count( $year['courses'] );
+                    $count_label = 1 === $count ? '1 curso' : $count . ' cursos';
+                    ?>
+                    <div class="lc-year-panel<?php echo esc_attr( $hidden ); ?>" data-year-panel="<?php echo esc_attr( $year['year'] ); ?>">
+                        <div class="border-l-2 border-[#D4A843] pl-4">
+                            <p class="font-serif-prestige text-4xl font-bold tracking-tight text-[#0D2240] sm:text-5xl dark:text-white"><?php echo esc_html( $year['year'] ); ?></p>
+                            <?php if ( $count > 0 ) : ?>
+                                <p class="mt-2 text-sm text-slate-500 dark:text-slate-400"><?php echo esc_html( $count_label ); ?></p>
+                            <?php endif; ?>
+                        </div>
+                        <?php if ( empty( $year['courses'] ) ) : ?>
+                            <p class="mt-8 text-sm text-slate-500">Este año todavía no tiene cursos.</p>
+                        <?php else : ?>
+                            <?php foreach ( lc_course_groups( $year['courses'] ) as $group ) : ?>
+                                <?php
+                                $tutors = array();
+                                foreach ( $group['courses'] as $course ) {
+                                    $tutors[] = trim( $course['tutor'] );
+                                }
+                                $unique       = array_values( array_unique( $tutors ) );
+                                $shared_tutor = 1 === count( $unique ) && '' !== $unique[0] ? $unique[0] : '';
+                                ?>
+                                <div class="mt-9">
+                                    <?php if ( '' !== $group['label'] ) : ?>
+                                        <h3 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400"><?php echo esc_html( $group['label'] ); ?></h3>
+                                    <?php endif; ?>
+                                    <?php if ( '' !== $shared_tutor ) : ?>
+                                        <p class="<?php echo '' !== $group['label'] ? 'mt-1.5 ' : ''; ?>text-sm text-slate-500 dark:text-slate-400">
+                                            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">Prof. Tutor</span>
+                                            <span class="px-1.5 text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                                            <?php echo esc_html( $shared_tutor ); ?>
+                                        </p>
+                                    <?php endif; ?>
+                                    <ul class="mt-3 grid sm:grid-cols-2 sm:gap-x-12">
+                                        <?php foreach ( $group['courses'] as $course ) : ?>
+                                            <li class="border-t border-slate-200/90 py-3.5 dark:border-white/10">
+                                                <p class="text-[15px] font-medium text-[#0D2240] dark:text-slate-100"><?php echo esc_html( $course['name'] ); ?></p>
+                                                <?php if ( '' === $shared_tutor && '' !== trim( $course['tutor'] ) ) : ?>
+                                                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                                                        <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">Prof. Tutor</span>
+                                                        <span class="px-1.5 text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                                                        <?php echo esc_html( $course['tutor'] ); ?>
+                                                    </p>
+                                                <?php endif; ?>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
             </div>
         </div>
-        <?php foreach ( $years as $year ) : ?>
-            <?php $hidden = $year['year'] === $first ? '' : ' hidden'; ?>
-            <ul class="lc-year-panel border-t border-slate-200 dark:border-white/10<?php echo esc_attr( $hidden ); ?>" data-year-panel="<?php echo esc_attr( $year['year'] ); ?>">
-                <?php if ( empty( $year['courses'] ) ) : ?>
-                    <li class="py-8 text-sm text-slate-500">Este año todavía no tiene cursos.</li>
-                <?php else : ?>
-                    <?php foreach ( $year['courses'] as $course ) : ?>
-                        <li class="flex flex-col gap-0.5 border-b border-slate-200/80 py-3.5 dark:border-white/10 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-                            <span class="text-[15px] font-medium text-[#1B3A6B] dark:text-slate-100"><?php echo esc_html( $course['name'] ); ?></span>
-                            <?php if ( '' !== $course['tutor'] ) : ?>
-                                <span class="text-sm text-slate-500 dark:text-slate-400">Prof. Tutor: <?php echo esc_html( $course['tutor'] ); ?></span>
-                            <?php endif; ?>
-                        </li>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </ul>
-        <?php endforeach; ?>
     </div>
 </section>
 <script>
@@ -57,8 +96,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var toggle = document.getElementById('lc-years-toggle');
     if (toggle && grid) {
         toggle.addEventListener('click', function () {
-            var open = grid.classList.toggle('hidden');
-            toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+            var closed = grid.classList.toggle('hidden');
+            toggle.setAttribute('aria-expanded', closed ? 'false' : 'true');
         });
     }
     document.querySelectorAll('.lc-year-btn').forEach(function (button) {

@@ -9,7 +9,7 @@ const LINKS = [
   { key: 'facebook' as const, label: 'Facebook', short: 'FB', Icon: FacebookIcon, hover: 'hover:bg-[#1B3A6B]' },
 ]
 
-type SocialRailPlacement = 'fixed' | 'hero' | 'inline'
+type SocialRailPlacement = 'fixed' | 'hero' | 'inline' | 'flow'
 type SocialRailPlace = 'top' | 'center' | 'bottom'
 
 const FIXED: Record<SocialRailPlace, string> = {
@@ -18,11 +18,15 @@ const FIXED: Record<SocialRailPlace, string> = {
   bottom: 'fixed right-3 bottom-60 z-30 hidden min-[1440px]:block',
 }
 
+const HERO_SHOW = '[@media(min-width:768px)_and_(max-width:1439px)]:block'
+
 const HERO: Record<SocialRailPlace, string> = {
-  top: 'absolute right-3 z-20 bottom-[8rem] md:bottom-auto md:top-8 min-[1440px]:hidden',
-  center: 'absolute right-3 z-20 bottom-[8rem] md:bottom-auto md:top-1/2 md:-translate-y-1/2 min-[1440px]:hidden',
-  bottom: 'absolute right-3 z-20 bottom-[8rem] md:bottom-24 min-[1440px]:hidden',
+  top: `absolute right-3 z-20 hidden md:bottom-auto md:top-8 ${HERO_SHOW}`,
+  center: `absolute right-3 z-20 hidden md:bottom-auto md:top-1/2 md:-translate-y-1/2 ${HERO_SHOW}`,
+  bottom: `absolute right-3 z-20 hidden md:bottom-24 ${HERO_SHOW}`,
 }
+
+const FLOW = 'relative z-20 mt-5 mb-6 ml-auto w-fit md:hidden'
 
 const INLINE = 'mt-6 ml-auto w-fit min-[1440px]:hidden'
 
@@ -43,9 +47,10 @@ export default function SocialRail({ placement = 'fixed' }: { placement?: Social
   if (links.length === 0) return null
 
   const place = railPlace(data.socialRailPlace)
-  const position = placement === 'fixed' ? FIXED[place] : placement === 'hero' ? HERO[place] : INLINE
-  const listClass =
-    placement === 'inline' ? `flex ${CARD}` : placement === 'hero' ? `flex w-auto md:block md:w-11 ${CARD}` : `w-11 ${CARD}`
+  const position =
+    placement === 'fixed' ? FIXED[place] : placement === 'hero' ? HERO[place] : placement === 'flow' ? FLOW : INLINE
+  const horizontal = placement === 'inline' || placement === 'flow'
+  const listClass = horizontal ? `flex ${CARD}` : placement === 'hero' ? `flex w-auto md:block md:w-11 ${CARD}` : `w-11 ${CARD}`
 
   return (
     <nav
@@ -61,7 +66,7 @@ export default function SocialRail({ placement = 'fixed' }: { placement?: Social
             className={
               index === 0
                 ? undefined
-                : placement === 'inline'
+                : horizontal
                   ? 'border-l border-white/10'
                   : placement === 'hero'
                     ? 'border-white/10 max-md:border-l md:border-t'

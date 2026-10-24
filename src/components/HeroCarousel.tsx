@@ -85,6 +85,7 @@ export default function HeroCarousel() {
                 {data.heroBtn2Text}
               </a>
             </div>
+            <SocialRail placement="flow" />
           </div>
         </div>
 

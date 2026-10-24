@@ -92,12 +92,214 @@ function london_college_scripts() {
 add_action( 'wp_enqueue_scripts', 'london_college_scripts' );
 
 /**
+ * SEO público. Los textos coinciden con src/seo.ts.
+ * El canonical usa el sitio publicado para que localhost no compita en Google.
+ */
+function lc_seo_origin() {
+    return 'https://london-college-chile.netlify.app';
+}
+
+function lc_seo_catalog() {
+    return array(
+        'home' => array(
+            'path'        => '/',
+            'crumb'       => 'Inicio',
+            'index'       => true,
+            'title'       => 'Colegio London — Centro Educacional en La Florida',
+            'description' => 'Colegio London es un centro educacional 100% gratuito y reconocido por el MINEDUC en La Florida. Pre Básica (NT1 y NT2), Enseñanza Básica, Media Técnico-Profesional y jornada vespertina.',
+        ),
+        'corporacion' => array(
+            'path'        => '/corporacion',
+            'crumb'       => 'Corporación',
+            'index'       => true,
+            'title'       => 'Corporación y Dirección — Colegio London',
+            'description' => 'Corporación educacional y dirección del Colegio London en La Florida. Más de 30 años de formación humanista y laica en San José de la Estrella #603.',
+        ),
+        'admision' => array(
+            'path'        => '/admision',
+            'crumb'       => 'Admisión',
+            'index'       => true,
+            'title'       => 'Admisión 2027 — Colegio London en La Florida',
+            'description' => 'Admisión 2027 abierta. Pre Básica (NT1 y NT2), Enseñanza Básica, modalidades de Gastronomía, Recursos Humanos y Contabilidad, y jornada vespertina. Educación 100% gratuita.',
+        ),
+        'sellos' => array(
+            'path'        => '/sellos',
+            'crumb'       => 'Sellos',
+            'index'       => true,
+            'title'       => 'Sellos educativos (PEI) — Colegio London',
+            'description' => 'Sellos del Proyecto Educativo Institucional del Colegio London: comunidad acogedora, excelencia académica y acompañamiento de cada trayectoria escolar.',
+        ),
+        'pie' => array(
+            'path'        => '/pie',
+            'crumb'       => 'PIE',
+            'index'       => true,
+            'title'       => 'Programa de Integración Escolar (PIE) — Colegio London',
+            'description' => 'El Programa de Integración Escolar del Colegio London acompaña a los estudiantes desde Pre Básica hasta IV Medio, con educación inclusiva.',
+        ),
+        'comunidad' => array(
+            'path'        => '/comunidad',
+            'crumb'       => 'Comunidad',
+            'index'       => true,
+            'title'       => 'Comunidad y portales — Colegio London',
+            'description' => 'Portales y accesos de la comunidad del Colegio London en La Florida: apoderados, estudiantes, UTP y convivencia escolar.',
+        ),
+        'galeria' => array(
+            'path'        => '/galeria',
+            'crumb'       => 'Galería',
+            'index'       => true,
+            'title'       => 'Galería de imágenes — Colegio London',
+            'description' => 'Fotografías de la vida escolar, las modalidades técnico-profesionales, la infraestructura y el deporte del Colegio London en La Florida.',
+        ),
+        'contacto' => array(
+            'path'        => '/contacto',
+            'crumb'       => 'Contacto',
+            'index'       => true,
+            'title'       => 'Contacto y ubicación — Colegio London',
+            'description' => 'San José de la Estrella #603, La Florida. Teléfono +56 2 2282 3235 y contacto@londoncollege.cl. Lunes a jueves 08:00 a 17:30 y viernes 08:00 a 14:00.',
+        ),
+    );
+}
+
+function lc_current_seo() {
+    $catalog = lc_seo_catalog();
+    if ( is_front_page() ) {
+        return $catalog['home'];
+    }
+    foreach ( array_keys( $catalog ) as $slug ) {
+        if ( 'home' === $slug ) {
+            continue;
+        }
+        if ( is_page( $slug ) || is_page_template( 'page-' . $slug . '.php' ) ) {
+            return $catalog[ $slug ];
+        }
+    }
+    return null;
+}
+
+function lc_seo_public_url( $path ) {
+    $origin = lc_seo_origin();
+    if ( '/' === $path ) {
+        return $origin . '/';
+    }
+    return $origin . $path;
+}
+
+function lc_seo_document_title( $title ) {
+    $page = lc_current_seo();
+    if ( $page ) {
+        return $page['title'];
+    }
+    return $title;
+}
+add_filter( 'pre_get_document_title', 'lc_seo_document_title' );
+
+function lc_seo_robots( $robots ) {
+    $page = lc_current_seo();
+    if ( $page && ! empty( $page['index'] ) ) {
+        unset( $robots['noindex'], $robots['nofollow'] );
+        return $robots;
+    }
+    $robots['noindex']  = true;
+    $robots['nofollow'] = true;
+    return $robots;
+}
+add_filter( 'wp_robots', 'lc_seo_robots' );
+
+function lc_seo_graph( $page ) {
+    $origin = lc_seo_origin();
+    $url    = lc_seo_public_url( $page['path'] );
+    $graph  = array(
+        array(
+            '@type'         => 'EducationalOrganization',
+            '@id'           => $origin . '/#colegio',
+            'name'          => 'Colegio London',
+            'alternateName' => 'Centro Educacional Colegio London',
+            'url'           => $origin . '/',
+            'telephone'     => '+56222823235',
+            'email'         => 'contacto@londoncollege.cl',
+            'image'         => $origin . '/logo-shield-prestige.png',
+            'sameAs'        => array(
+                'https://www.instagram.com/londoncollege_oficial/',
+                'https://www.tiktok.com/@londoncollege_oficial',
+                'https://www.youtube.com/@londoncollege_oficial',
+            ),
+            'address'       => array(
+                '@type'           => 'PostalAddress',
+                'streetAddress'   => 'San José de la Estrella 603',
+                'addressLocality' => 'La Florida',
+                'addressRegion'   => 'Región Metropolitana',
+                'addressCountry'  => 'CL',
+            ),
+        ),
+        array(
+            '@type'       => 'WebPage',
+            '@id'         => $url . '#webpage',
+            'url'         => $url,
+            'name'        => $page['title'],
+            'description' => $page['description'],
+            'inLanguage'  => 'es-CL',
+            'isPartOf'    => array( '@id' => $origin . '/#colegio' ),
+        ),
+    );
+    if ( '/' !== $page['path'] ) {
+        $graph[] = array(
+            '@type'           => 'BreadcrumbList',
+            'itemListElement' => array(
+                array(
+                    '@type'    => 'ListItem',
+                    'position' => 1,
+                    'name'     => 'Inicio',
+                    'item'     => $origin . '/',
+                ),
+                array(
+                    '@type'    => 'ListItem',
+                    'position' => 2,
+                    'name'     => $page['crumb'],
+                    'item'     => $url,
+                ),
+            ),
+        );
+    }
+    return array(
+        '@context' => 'https://schema.org',
+        '@graph'   => $graph,
+    );
+}
+
+function lc_seo_head() {
+    $page = lc_current_seo();
+    if ( ! $page ) {
+        $page          = lc_seo_catalog()['home'];
+        $page['index'] = false;
+        $page['title'] = 'Colegio London';
+    }
+    $url  = lc_seo_public_url( $page['path'] );
+    $json = wp_json_encode( lc_seo_graph( $page ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+    if ( ! is_string( $json ) ) {
+        $json = '{}';
+    }
+    $json = str_replace( '<', '\\u003c', $json );
+    echo '<meta name="description" content="' . esc_attr( $page['description'] ) . '">' . "\n";
+    echo '<link rel="canonical" href="' . esc_url( $url ) . '">' . "\n";
+    echo '<meta property="og:title" content="' . esc_attr( $page['title'] ) . '">' . "\n";
+    echo '<meta property="og:description" content="' . esc_attr( $page['description'] ) . '">' . "\n";
+    echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
+    echo '<meta property="og:type" content="website">' . "\n";
+    echo '<meta property="og:locale" content="es_CL">' . "\n";
+    echo '<meta property="og:image" content="' . esc_url( lc_seo_origin() . '/logo-shield-prestige.png' ) . '">' . "\n";
+    echo '<script type="application/ld+json" id="lc-seo-json">' . $json . '</script>' . "\n";
+}
+remove_action( 'wp_head', 'rel_canonical' );
+add_action( 'wp_head', 'lc_seo_head', 1 );
+
+/**
  * Clases del escudo. md conserva el tamaño actual del diseño.
  *
  * @param string $slot nav|footer|banner|cta
  */
 function lc_logo_size_class( $slot = 'nav' ) {
-    $size = get_theme_mod( 'lc_logo_size', 'md' );
+    $size_mod = 'cta' === $slot ? 'lc_cta_logo_size' : 'lc_logo_size';
+    $size     = get_theme_mod( $size_mod, 'md' );
     if ( 'sm' !== $size && 'lg' !== $size ) {
         $size = 'md';
     }
@@ -146,6 +348,58 @@ function lc_option( $key, $default = '' ) {
     $val = get_theme_mod( $key, $default );
     return ( '' === $val || null === $val ) ? $default : $val;
 }
+
+/**
+ * Textos que el editor en vivo de la portada puede cambiar y guardar.
+ */
+function lc_live_fields() {
+    $year = lc_option( 'lc_admission_yr', '2027' );
+    return array(
+        'lc_college_name'    => array( 'Nombre del colegio', 'Colegio London' ),
+        'lc_college_sub'     => array( 'Subtítulo', 'Centro Educacional' ),
+        'lc_phone'           => array( 'Teléfono', '+56 2 2282 3235' ),
+        'lc_email'           => array( 'Correo', 'contacto@londoncollege.cl' ),
+        'lc_location_short'  => array( 'Comuna', 'La Florida, Santiago' ),
+        'lc_admission_yr'    => array( 'Año de admisión', '2027' ),
+        'lc_hero_badge_1'    => array( 'Etiqueta del hero', '100% Gratuito' ),
+        'lc_hero_badge_2'    => array( 'Etiqueta secundaria', '· Reconocido MINEDUC' ),
+        'lc_hero_btn1_text'  => array( 'Botón principal', 'Postula a Admisión ' . $year ),
+        'lc_hero_btn2_text'  => array( 'Botón secundario', 'Explorar Niveles' ),
+        'lc_slide_1_title'   => array( 'Título del slide 1', 'Formando Personas con Valores' ),
+        'lc_slide_1_subtitle'=> array( 'Texto del slide 1', 'Más de 30 años educando en La Florida con compromiso y excelencia.' ),
+        'lc_slide_2_title'   => array( 'Título del slide 2', 'Educación Humanística-Científica y Técnico-Profesional' ),
+        'lc_slide_2_subtitle'=> array( 'Texto del slide 2', 'Contribuimos a la formación integral de estudiantes que optan libremente por la superación.' ),
+        'lc_slide_3_title'   => array( 'Título del slide 3', 'Admisión ' . $year . ' Abierta' ),
+        'lc_slide_3_subtitle'=> array( 'Texto del slide 3', 'Institución 100% gratuita. Pre Básica (NT1 y NT2), Básica, Media y Educación de Adultos.' ),
+        'lc_stat_1_num'      => array( 'Métrica 1', '550+' ),
+        'lc_stat_1_label'    => array( 'Etiqueta 1', 'Alumnos' ),
+        'lc_stat_2_num'      => array( 'Métrica 2', '3' ),
+        'lc_stat_2_label'    => array( 'Etiqueta 2', 'Modalidades TP' ),
+        'lc_stat_3_num'      => array( 'Métrica 3', '75+' ),
+        'lc_stat_3_label'    => array( 'Etiqueta 3', 'Profesionales' ),
+        'lc_stat_4_num'      => array( 'Métrica 4', '30+' ),
+        'lc_stat_4_label'    => array( 'Etiqueta 4', 'Años en La Florida' ),
+    );
+}
+
+function lc_live_save() {
+    check_ajax_referer( 'lc_live_edit' );
+    if ( ! current_user_can( 'customize' ) ) {
+        wp_send_json_error( array( 'message' => 'Sin permiso' ), 403 );
+    }
+    $posted = isset( $_POST['fields'] ) && is_array( $_POST['fields'] ) ? wp_unslash( $_POST['fields'] ) : array();
+    foreach ( lc_live_fields() as $key => $meta ) {
+        if ( ! array_key_exists( $key, $posted ) ) {
+            continue;
+        }
+        set_theme_mod( $key, sanitize_text_field( $posted[ $key ] ) );
+    }
+    if ( array_key_exists( 'lc_cta_logo_size', $posted ) ) {
+        set_theme_mod( 'lc_cta_logo_size', lc_sanitize_logo_size( $posted['lc_cta_logo_size'] ) );
+    }
+    wp_send_json_success();
+}
+add_action( 'wp_ajax_lc_live_save', 'lc_live_save' );
 
 /**
  * URL de una red social. Vacía o "#" oculta el botón.
@@ -312,9 +566,14 @@ function lc_render_social_rail( $placement = 'fixed' ) {
             'bottom' => 'fixed right-3 bottom-60 z-30 hidden min-[1440px]:block',
         ),
         'hero'   => array(
-            'top'    => 'absolute right-3 z-20 bottom-[8rem] md:bottom-auto md:top-8 min-[1440px]:hidden',
-            'center' => 'absolute right-3 z-20 bottom-[8rem] md:bottom-auto md:top-1/2 md:-translate-y-1/2 min-[1440px]:hidden',
-            'bottom' => 'absolute right-3 z-20 bottom-[8rem] md:bottom-24 min-[1440px]:hidden',
+            'top'    => 'absolute right-3 z-20 hidden md:bottom-auto md:top-8 [@media(min-width:768px)_and_(max-width:1439px)]:block',
+            'center' => 'absolute right-3 z-20 hidden md:bottom-auto md:top-1/2 md:-translate-y-1/2 [@media(min-width:768px)_and_(max-width:1439px)]:block',
+            'bottom' => 'absolute right-3 z-20 hidden md:bottom-24 [@media(min-width:768px)_and_(max-width:1439px)]:block',
+        ),
+        'flow'   => array(
+            'top'    => 'relative z-20 mt-5 mb-6 ml-auto w-fit md:hidden',
+            'center' => 'relative z-20 mt-5 mb-6 ml-auto w-fit md:hidden',
+            'bottom' => 'relative z-20 mt-5 mb-6 ml-auto w-fit md:hidden',
         ),
         'inline' => array(
             'top'    => 'mt-6 ml-auto w-fit min-[1440px]:hidden',
@@ -325,14 +584,14 @@ function lc_render_social_rail( $placement = 'fixed' ) {
     $group    = isset( $positions[ $placement ] ) ? $positions[ $placement ] : $positions['fixed'];
     $position = $group[ $place ];
     $card     = 'overflow-hidden rounded-2xl border border-white/15 bg-[#0D2240]/92 shadow-[0_10px_24px_rgba(6,16,32,0.32)] backdrop-blur-md';
-    if ( 'inline' === $placement ) {
+    if ( 'inline' === $placement || 'flow' === $placement ) {
         $list_class = 'flex ' . $card;
     } elseif ( 'hero' === $placement ) {
         $list_class = 'flex w-auto md:block md:w-11 ' . $card;
     } else {
         $list_class = 'w-11 ' . $card;
     }
-    if ( 'inline' === $placement ) {
+    if ( 'inline' === $placement || 'flow' === $placement ) {
         $divider = 'border-l border-white/10';
     } elseif ( 'hero' === $placement ) {
         $divider = 'border-white/10 max-md:border-l md:border-t';
@@ -538,6 +797,52 @@ function lc_course_years() {
         );
     }
     return $items;
+}
+
+/**
+ * Agrupa un curso por el nombre. Un nombre desconocido queda sin rótulo.
+ */
+function lc_course_group_label( $name ) {
+    $n = function_exists( 'mb_strtolower' ) ? mb_strtolower( $name, 'UTF-8' ) : strtolower( $name );
+    if ( str_starts_with( $n, 'vespertino' ) ) {
+        return 'Jornada vespertina';
+    }
+    if ( preg_match( '/\bnt\s*[12]\b/u', $n ) || str_contains( $n, 'kínder' ) || str_contains( $n, 'kinder' ) || str_contains( $n, 'pre básica' ) || str_contains( $n, 'prek' ) ) {
+        return 'Pre Básica';
+    }
+    if ( str_contains( $n, 'básico' ) || str_contains( $n, 'basico' ) ) {
+        return 'Enseñanza Básica';
+    }
+    if ( str_contains( $n, 'medio' ) ) {
+        return 'Media Técnico-Profesional';
+    }
+    return '';
+}
+
+function lc_course_groups( $courses ) {
+    $order   = array( 'Pre Básica', 'Enseñanza Básica', 'Media Técnico-Profesional', 'Jornada vespertina', '' );
+    $buckets = array();
+    foreach ( $order as $label ) {
+        $buckets[ $label ] = array();
+    }
+    foreach ( $courses as $course ) {
+        $label = lc_course_group_label( isset( $course['name'] ) ? $course['name'] : '' );
+        if ( ! isset( $buckets[ $label ] ) ) {
+            $buckets[ $label ] = array();
+            $order[]           = $label;
+        }
+        $buckets[ $label ][] = $course;
+    }
+    $groups = array();
+    foreach ( $order as $label ) {
+        if ( ! empty( $buckets[ $label ] ) ) {
+            $groups[] = array(
+                'label'   => $label,
+                'courses' => $buckets[ $label ],
+            );
+        }
+    }
+    return $groups;
 }
 
 /**
@@ -850,6 +1155,21 @@ function london_college_customize_register( $wp_customize ) {
         'title' => __( '8. Admisión (CTA) y Sección Contacto', 'london-college' ),
         'panel' => 'lc_panel',
     ) );
+    $wp_customize->add_setting( 'lc_cta_logo_size', array(
+        'default'           => 'md',
+        'sanitize_callback' => 'lc_sanitize_logo_size',
+    ) );
+    $wp_customize->add_control( 'lc_cta_logo_size', array(
+        'label'       => __( 'Tamaño del escudo de admisión', 'london-college' ),
+        'description' => __( 'Chico, medio o alto. Solo cambia el escudo del bloque rojo.', 'london-college' ),
+        'section'     => 'lc_sec_cta',
+        'type'        => 'select',
+        'choices'     => array(
+            'sm' => __( 'Chico', 'london-college' ),
+            'md' => __( 'Medio', 'london-college' ),
+            'lg' => __( 'Alto', 'london-college' ),
+        ),
+    ) );
     $add_field( 'lc_sec_cta', 'lc_cta_badge', 'Etiqueta Superior CTA', '✨ Proceso de Admisión 2027 Abierto' );
     $add_field( 'lc_sec_cta', 'lc_cta_heading', 'Título CTA', 'Sé Parte de la Familia Colegio London' );
     $add_field( 'lc_sec_cta', 'lc_cta_subheading', 'Subtítulo CTA', 'Educación 100% gratuita, valores sólidos y excelencia técnico-profesional en La Florida. Sigue estos 3 sencillos pasos:', 'textarea' );
@@ -875,7 +1195,7 @@ function london_college_customize_register( $wp_customize ) {
     ) );
     $add_field( 'lc_sec_galeria', 'lc_galeria_kicker', 'Subtítulo Superior', 'Memoria Visual & Comunidad' );
     $add_field( 'lc_sec_galeria', 'lc_galeria_heading', 'Título Principal', 'Galería de Imágenes Institucional' );
-    $add_field( 'lc_sec_galeria', 'lc_galeria_subheading', 'Descripción de Galería', 'Recorre los mejores momentos de nuestra vida escolar, laboratorios técnico-profesionales y actividades culturales. Haz clic en cada fotografía para verla en pantalla completa o comentar su descripción.', 'textarea' );
+    $add_field( 'lc_sec_galeria', 'lc_galeria_subheading', 'Descripción de Galería', 'Recorre los mejores momentos de nuestra vida escolar, laboratorios técnico-profesionales y actividades culturales.', 'textarea' );
 
     $default_galeria = array(
         1 => array(

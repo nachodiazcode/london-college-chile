@@ -103,6 +103,7 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
     <div class="border-t border-white/10">
         <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500">
             <span>© <?php echo esc_html( date( 'Y' ) ); ?> <?php echo esc_html( $college_sub . ' ' . $college_name ); ?>. Todos los derechos reservados.</span>
+            <span class="mt-2 md:mt-0">Sitio web realizado por <a href="https://braintech.lat" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">BrainTech</a></span>
             <span class="mt-2 md:mt-0 flex items-center gap-3">
                 <a href="https://wordpress.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WordPress.org</a>
                 <span>La Florida, Santiago de Chile</span>
@@ -177,6 +178,119 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
 </button>
 
+<?php if ( is_user_logged_in() && current_user_can( 'customize' ) && ! is_customize_preview() ) : ?>
+    <aside id="lc-live" hidden style="position:fixed;top:32px;left:0;bottom:0;z-index:60;width:min(22rem,100vw);overflow:auto;background:#f0f0f1;border-right:1px solid #dcdcde;box-shadow:8px 0 30px rgba(15,23,42,.12);padding:1rem 1rem 5rem">
+        <p style="margin:0 0 .25rem;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2271b1">Edición en vivo</p>
+        <h2 style="margin:0 0 1rem;font-size:1.05rem;color:#1d2327">Colegio London</h2>
+        <?php $cta_logo_size = lc_sanitize_logo_size( get_theme_mod( 'lc_cta_logo_size', 'md' ) ); ?>
+        <p style="margin:0 0 .4rem;font-size:12px;font-weight:600;color:#1d2327">Escudo de admisión</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin:0 0 .9rem">
+            <?php foreach ( array( 'sm' => 'Chico', 'md' => 'Medio', 'lg' => 'Alto' ) as $size => $label ) : ?>
+                <button type="button" data-cta-size="<?php echo esc_attr( $size ); ?>" aria-pressed="<?php echo $cta_logo_size === $size ? 'true' : 'false'; ?>" style="border:1px solid <?php echo $cta_logo_size === $size ? '#2271b1' : '#8c8f94'; ?>;border-radius:4px;background:<?php echo $cta_logo_size === $size ? '#2271b1' : '#fff'; ?>;color:<?php echo $cta_logo_size === $size ? '#fff' : '#1d2327'; ?>;font-size:12px;font-weight:700;padding:.45rem .2rem;cursor:pointer"><?php echo esc_html( $label ); ?></button>
+            <?php endforeach; ?>
+        </div>
+        <input type="hidden" data-live="lc_cta_logo_size" value="<?php echo esc_attr( $cta_logo_size ); ?>">
+        <?php foreach ( lc_live_fields() as $key => $meta ) : ?>
+            <label style="display:block;margin:0 0 .75rem;font-size:12px;font-weight:600;color:#1d2327">
+                <?php echo esc_html( $meta[0] ); ?>
+                <input data-live="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( lc_option( $key, $meta[1] ) ); ?>" style="display:block;width:100%;margin-top:.3rem;padding:.45rem .55rem;border:1px solid #8c8f94;border-radius:4px;font-size:13px;font-weight:400">
+            </label>
+        <?php endforeach; ?>
+        <div style="position:sticky;bottom:0;display:flex;gap:.5rem;padding-top:.75rem;background:#f0f0f1">
+            <button type="button" id="lc-live-save" style="border:0;border-radius:4px;background:#2271b1;color:#fff;font-weight:700;padding:.55rem .8rem;cursor:pointer">Publicar</button>
+            <a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[panel]=lc_panel' ) ); ?>" style="align-self:center;font-size:12px;color:#2271b1">Las 11 secciones</a>
+            <span id="lc-live-status" style="align-self:center;font-size:12px;color:#1d2327"></span>
+        </div>
+    </aside>
+    <button
+        type="button"
+        id="lc-live-open"
+        aria-expanded="false"
+        aria-controls="lc-live"
+        style="position:fixed;left:1.5rem;bottom:1.5rem;z-index:70;display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(251,191,36,.35);border-radius:1rem;background:#0D2240;color:#fff;padding:.75rem 1rem;font-size:.875rem;font-weight:700;box-shadow:0 16px 40px rgba(15,23,42,.28);cursor:pointer"
+    >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>
+        Personalizar en vivo
+    </button>
+    <script>
+    (function () {
+        var panel = document.getElementById('lc-live');
+        var open = document.getElementById('lc-live-open');
+        var status = document.getElementById('lc-live-status');
+        function paint(key, value) {
+            document.querySelectorAll('[data-lc="' + key + '"]').forEach(function (node) {
+                node.textContent = value;
+            });
+            document.querySelectorAll('[data-lc-title="' + key + '"]').forEach(function (node) {
+                node.dataset.title = value;
+                if (node.classList.contains('opacity-100')) {
+                    var title = document.getElementById('hero-title');
+                    if (title) title.textContent = value;
+                }
+            });
+            document.querySelectorAll('[data-lc-subtitle="' + key + '"]').forEach(function (node) {
+                node.dataset.subtitle = value;
+                if (node.classList.contains('opacity-100')) {
+                    var subtitle = document.getElementById('hero-subtitle');
+                    if (subtitle) subtitle.textContent = value;
+                }
+            });
+        }
+        open.addEventListener('click', function () {
+            var shown = panel.hasAttribute('hidden');
+            if (shown) panel.removeAttribute('hidden');
+            else panel.setAttribute('hidden', '');
+            open.setAttribute('aria-expanded', shown ? 'true' : 'false');
+        });
+        var logoSizes = {
+            sm: ['w-16', 'h-16', 'rounded-2xl', 'p-2'],
+            md: ['w-24', 'h-24', 'rounded-3xl', 'p-3.5'],
+            lg: ['w-32', 'h-32', 'rounded-[2rem]', 'p-5']
+        };
+        function paintLogo(size) {
+            var crest = document.getElementById('lc-cta-logo');
+            var stored = panel.querySelector('[data-live="lc_cta_logo_size"]');
+            if (stored) stored.value = size;
+            if (crest) {
+                Object.keys(logoSizes).forEach(function (key) {
+                    logoSizes[key].forEach(function (cls) { crest.classList.remove(cls); });
+                });
+                logoSizes[size].forEach(function (cls) { crest.classList.add(cls); });
+            }
+            panel.querySelectorAll('[data-cta-size]').forEach(function (button) {
+                var on = button.getAttribute('data-cta-size') === size;
+                button.setAttribute('aria-pressed', on ? 'true' : 'false');
+                button.style.background = on ? '#2271b1' : '#fff';
+                button.style.color = on ? '#fff' : '#1d2327';
+                button.style.borderColor = on ? '#2271b1' : '#8c8f94';
+            });
+        }
+        panel.querySelectorAll('[data-cta-size]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                paintLogo(button.getAttribute('data-cta-size'));
+            });
+        });
+        panel.addEventListener('input', function (event) {
+            var field = event.target;
+            if (!field.dataset.live) return;
+            paint(field.dataset.live, field.value);
+        });
+        document.getElementById('lc-live-save').addEventListener('click', function () {
+            var body = new FormData();
+            body.append('action', 'lc_live_save');
+            body.append('_ajax_nonce', '<?php echo esc_js( wp_create_nonce( 'lc_live_edit' ) ); ?>');
+            panel.querySelectorAll('[data-live]').forEach(function (field) {
+                body.append('fields[' + field.dataset.live + ']', field.value);
+            });
+            status.textContent = 'Guardando…';
+            fetch('<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>', { method: 'POST', body: body, credentials: 'same-origin' })
+                .then(function (response) { return response.json(); })
+                .then(function (payload) { status.textContent = payload.success ? 'Guardado' : 'No se pudo guardar'; })
+                .catch(function () { status.textContent = 'No se pudo guardar'; });
+        });
+    }());
+    </script>
+<?php endif; ?>
 <?php wp_footer(); ?>
 </body>
 </html>

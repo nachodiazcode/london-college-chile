@@ -1,11 +1,7 @@
 <?php
 /**
- * Sección Galería de Imágenes Institucional — Thumbnails Custom Redondeados + Comentarios
+ * Galería institucional: grilla de fotografías y visor.
  */
-$kicker     = lc_option( 'lc_galeria_kicker', 'Memoria Visual & Comunidad' );
-$heading    = lc_option( 'lc_galeria_heading', 'Galería de Imágenes Institucional' );
-$subheading = lc_option( 'lc_galeria_subheading', 'Recorre los mejores momentos de nuestra vida escolar, laboratorios técnico-profesionales y actividades culturales. Haz clic en cada fotografía para verla en pantalla completa o comentar su descripción.' );
-
 $default_items = array(
     1 => array(
         'title'       => 'Campus y Patio Central',
@@ -74,239 +70,217 @@ foreach ( $default_items as $i => $def ) {
         'img'         => lc_option( "lc_galeria_{$i}_img", $def['img'] ),
         'comments'    => array(
             array(
-                'id'     => 'c' . $i,
                 'author' => $def['author'],
-                'role'   => 'Comunidad Colegio London',
                 'text'   => $def['comment'],
                 'date'   => $def['date'],
             ),
         ),
     );
 }
-?>
-<section id="galeria" class="py-20 transition-colors duration-300 bg-[#F7F8FA] dark:bg-[#0B1624]">
-    <div class="max-w-7xl mx-auto px-6">
-        <!-- Encabezado -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-            <div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C41E24]/10 border border-[#C41E24]/20 text-[#C41E24] text-xs font-bold uppercase tracking-widest mb-3">
-                    <span>✨ <?php echo esc_html( $kicker ); ?></span>
-                </div>
-                <h2 class="font-serif-prestige text-3xl sm:text-4xl font-extrabold text-[#0D2240] dark:text-white">
-                    <?php echo esc_html( $heading ); ?>
-                </h2>
-                <p class="mt-3 text-sm sm:text-base max-w-2xl font-light leading-relaxed text-slate-600 dark:text-gray-300">
-                    <?php echo esc_html( $subheading ); ?>
-                </p>
-            </div>
 
-            <!-- Filtros de Categoría -->
-            <div class="flex flex-wrap items-center gap-2" id="lc-gallery-filters">
-                <?php
-                $cats = array( 'Todas', 'Vida Escolar', 'Modalidades TP', 'Infraestructura', 'Deporte & Cultura' );
-                foreach ( $cats as $idx => $cat ) :
-                    $active_cls = 0 === $idx
-                        ? 'bg-[#C41E24] text-white shadow-md shadow-[#C41E24]/25'
-                        : 'bg-white dark:bg-white/5 text-slate-600 dark:text-gray-300 hover:bg-slate-100 border border-slate-200 dark:border-white/10';
-                    ?>
+$filter_idle = 'lc-filter-btn border-b-2 border-transparent px-0.5 py-1 text-sm font-medium text-slate-500 hover:text-[#0D2240] dark:text-slate-400 dark:hover:text-white';
+$filter_on   = 'lc-filter-btn border-b-2 border-[#D4A843] px-0.5 py-1 text-sm font-semibold text-[#0D2240] dark:text-white';
+$filters     = array( 'Todas', 'Vida Escolar', 'Modalidades TP', 'Infraestructura', 'Deporte & Cultura' );
+?>
+<section id="galeria" class="bg-[#F7F8FA] py-12 dark:bg-[#0B1624] sm:py-16">
+    <div class="mx-auto max-w-7xl px-6">
+        <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <p id="lc-gallery-count" class="text-sm text-slate-500 dark:text-slate-400" aria-live="polite"><?php echo esc_html( count( $gallery_items ) . ' fotografías' ); ?></p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2" id="lc-gallery-filters" role="group" aria-label="Filtrar fotografías">
+                <?php foreach ( $filters as $idx => $cat ) : ?>
                     <button
                         type="button"
                         data-filter="<?php echo esc_attr( $cat ); ?>"
-                        class="lc-filter-btn px-4 py-2 rounded-2xl text-xs font-bold transition-all cursor-pointer <?php echo esc_attr( $active_cls ); ?>"
-                    >
-                        <?php echo esc_html( $cat ); ?>
-                    </button>
+                        aria-pressed="<?php echo 0 === $idx ? 'true' : 'false'; ?>"
+                        class="<?php echo esc_attr( 0 === $idx ? $filter_on : $filter_idle ); ?>"
+                    ><?php echo esc_html( $cat ); ?></button>
                 <?php endforeach; ?>
             </div>
         </div>
 
-        <!-- Grid de Thumbnails Custom con Bordes Redondeados -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="lc-gallery-grid">
-            <?php foreach ( $gallery_items as $idx => $item ) : ?>
-                <article
+        <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" id="lc-gallery-grid">
+            <?php foreach ( $gallery_items as $item ) : ?>
+                <button
+                    type="button"
                     data-category="<?php echo esc_attr( $item['category'] ); ?>"
                     data-id="<?php echo esc_attr( $item['id'] ); ?>"
-                    class="lc-gallery-card group rounded-[32px] p-3.5 border transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl flex flex-col justify-between bg-white dark:bg-[#132238] border-slate-200/90 dark:border-white/10 shadow-lg shadow-slate-900/5"
+                    class="lc-gallery-card group text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3A6B]"
+                    aria-label="<?php echo esc_attr( 'Ver ' . $item['title'] ); ?>"
                 >
-                    <div>
-                        <!-- Custom Rounded Thumbnail Frame -->
-                        <div class="relative h-60 sm:h-64 rounded-[24px] overflow-hidden bg-slate-900 ring-4 ring-slate-100 dark:ring-white/5 shadow-inner">
-                            <img
-                                src="<?php echo esc_url( $item['img'] ); ?>"
-                                alt="<?php echo esc_attr( $item['title'] ); ?>"
-                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0D2240]/85 via-[#0D2240]/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-
-                            <!-- Badge Categoría -->
-                            <div class="absolute top-3.5 left-3.5">
-                                <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/95 text-[#0D2240] shadow-md backdrop-blur-md">
-                                    <?php echo esc_html( $item['category'] ); ?>
-                                </span>
-                            </div>
-
-                            <!-- Fecha -->
-                            <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
-                                <span class="text-[11px] font-medium text-amber-300">
-                                    📅 <?php echo esc_html( $item['date'] ); ?>
-                                </span>
-                                <span class="text-[11px] font-semibold bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/25">
-                                    Thumbnail #0<?php echo esc_html( $idx + 1 ); ?>
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Contenido y Descripción Comentable -->
-                        <div class="px-3 pt-5 pb-2">
-                            <h3 class="font-serif-prestige text-lg font-bold leading-snug text-[#0D2240] dark:text-white group-hover:text-[#C41E24] transition-colors">
-                                <?php echo esc_html( $item['title'] ); ?>
-                            </h3>
-
-                            <div class="mt-2.5">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                                        Descripción de la Fotografía
-                                    </span>
-                                    <button
-                                        type="button"
-                                        class="lc-edit-desc-btn text-[11px] font-semibold text-[#2271b1] hover:underline cursor-pointer"
-                                        data-target="desc-<?php echo esc_attr( $item['id'] ); ?>"
-                                    >
-                                        ✏️ Editar descripción
-                                    </button>
-                                </div>
-                                <p id="desc-text-<?php echo esc_attr( $item['id'] ); ?>" class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-gray-300">
-                                    <?php echo esc_html( $item['description'] ); ?>
-                                </p>
-                                <div id="desc-form-<?php echo esc_attr( $item['id'] ); ?>" class="hidden mt-2 space-y-2">
-                                    <textarea
-                                        rows="3"
-                                        class="w-full px-3 py-2 rounded-xl text-xs border border-[#C41E24] bg-slate-50 dark:bg-[#0D1B2A] text-slate-800 dark:text-white focus:outline-none"
-                                    ><?php echo esc_textarea( $item['description'] ); ?></textarea>
-                                    <button
-                                        type="button"
-                                        class="lc-save-desc-btn px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
-                                        data-id="<?php echo esc_attr( $item['id'] ); ?>"
-                                    >
-                                        Guardar descripción
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Barra de Comentarios de la Comunidad -->
-                    <div class="px-3 pt-3 pb-1 border-t border-slate-100 dark:border-white/10 mt-2">
-                        <div class="space-y-2 mb-3 lc-comments-list" id="comments-<?php echo esc_attr( $item['id'] ); ?>">
-                            <?php foreach ( $item['comments'] as $c ) : ?>
-                                <div class="p-3 rounded-2xl text-xs bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <span class="font-bold text-[#0D2240] dark:text-amber-300"><?php echo esc_html( $c['author'] ); ?></span>
-                                        <span class="text-[10px] text-slate-400"><?php echo esc_html( $c['date'] ); ?></span>
-                                    </div>
-                                    <p class="leading-relaxed text-slate-600 dark:text-gray-300"><?php echo esc_html( $c['text'] ); ?></p>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-
-                        <!-- Formulario rápido para comentar la descripción -->
-                        <form class="lc-comment-form space-y-2" data-id="<?php echo esc_attr( $item['id'] ); ?>">
-                            <input
-                                type="text"
-                                name="author"
-                                placeholder="Tu nombre (ej: Apoderado / Estudiante)"
-                                class="w-full px-3 py-2 rounded-xl text-xs border bg-white dark:bg-[#0D1B2A] border-slate-200 dark:border-white/15 text-slate-800 dark:text-white focus:outline-none focus:border-[#C41E24]"
-                            />
-                            <div class="flex gap-2">
-                                <input
-                                    type="text"
-                                    name="comment"
-                                    required
-                                    placeholder="Comentar una descripción sobre esta foto..."
-                                    class="flex-1 px-3 py-2 rounded-xl text-xs border bg-white dark:bg-[#0D1B2A] border-slate-200 dark:border-white/15 text-slate-800 dark:text-white focus:outline-none focus:border-[#C41E24]"
-                                />
-                                <button
-                                    type="submit"
-                                    class="px-3.5 py-2 rounded-xl bg-[#C41E24] hover:bg-[#a81920] text-white text-xs font-bold transition-all cursor-pointer shrink-0"
-                                >
-                                    Comentar
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </article>
+                    <span class="block aspect-[4/3] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img
+                            src="<?php echo esc_url( $item['img'] ); ?>"
+                            alt=""
+                            class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                            loading="lazy"
+                        />
+                    </span>
+                    <span class="mt-3 block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400"><?php echo esc_html( $item['category'] ); ?></span>
+                    <span class="mt-1 block font-serif-prestige text-lg font-semibold leading-snug text-[#0D2240] dark:text-white"><?php echo esc_html( $item['title'] ); ?></span>
+                    <span class="mt-1 block text-sm text-slate-500 dark:text-slate-400"><?php echo esc_html( $item['date'] ); ?></span>
+                </button>
             <?php endforeach; ?>
         </div>
+        <p id="lc-gallery-empty" class="py-16 text-sm text-slate-500" hidden>No hay fotografías en esta categoría.</p>
     </div>
-</section>
 
+    <dialog id="lc-lightbox" class="m-auto w-[min(68rem,calc(100%-2rem))] max-h-[calc(100%-2rem)] border-0 bg-transparent p-0 backdrop:bg-[#0A192F]/80" aria-labelledby="lc-lb-title">
+        <div class="grid max-h-[calc(100vh-2rem)] overflow-hidden bg-[#0D1B2A] text-white lg:grid-cols-5">
+            <div class="relative min-h-56 bg-black lg:col-span-3">
+                <img id="lc-lb-img" alt="" class="h-64 w-full object-cover lg:absolute lg:inset-0 lg:h-full" />
+                <button type="button" id="lc-lb-prev" class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white" aria-label="Fotografía anterior">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" id="lc-lb-next" class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white" aria-label="Fotografía siguiente">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+            <div class="flex max-h-[42vh] flex-col overflow-y-auto p-5 lg:col-span-2 lg:max-h-[78vh]">
+                <div class="mb-4 flex items-start justify-between gap-3">
+                    <p id="lc-lb-meta" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D4A843]"></p>
+                    <button type="button" id="lc-lb-close" class="shrink-0 text-sm text-slate-300 hover:text-white" aria-label="Cerrar">Cerrar</button>
+                </div>
+                <h2 id="lc-lb-title" class="font-serif-prestige text-2xl font-semibold leading-snug"></h2>
+                <p id="lc-lb-desc" class="mt-3 text-sm leading-relaxed text-slate-300"></p>
+                <h3 class="mb-1 mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Comentarios</h3>
+                <div id="lc-lb-comments" class="mb-4"></div>
+                <form id="lc-lb-form" class="mt-auto space-y-2 border-t border-white/10 pt-4">
+                    <input id="lc-lb-author" type="text" name="author" placeholder="Tu nombre" class="w-full border border-white/15 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-400" />
+                    <div class="flex gap-2">
+                        <input id="lc-lb-text" type="text" name="comment" required placeholder="Escribe un comentario" class="min-w-0 flex-1 border border-white/15 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-400" />
+                        <button type="submit" class="shrink-0 bg-[#C41E24] px-3 py-2 text-sm font-semibold text-white">Publicar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </dialog>
+</section>
+<script type="application/json" id="lc-gallery-data"><?php echo wp_json_encode( $gallery_items ); ?></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    // Filtro por categoría
-    var filterBtns = document.querySelectorAll('.lc-filter-btn');
-    var cards = document.querySelectorAll('.lc-gallery-card');
-    filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var cat = btn.getAttribute('data-filter');
-            filterBtns.forEach(function (b) {
-                b.className = 'lc-filter-btn px-4 py-2 rounded-2xl text-xs font-bold transition-all cursor-pointer bg-white dark:bg-white/5 text-slate-600 dark:text-gray-300 hover:bg-slate-100 border border-slate-200 dark:border-white/10';
-            });
-            btn.className = 'lc-filter-btn px-4 py-2 rounded-2xl text-xs font-bold transition-all cursor-pointer bg-[#C41E24] text-white shadow-md shadow-[#C41E24]/25';
-            cards.forEach(function (card) {
-                if (cat === 'Todas' || card.getAttribute('data-category') === cat) {
-                    card.style.display = '';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+    var dataNode = document.getElementById('lc-gallery-data');
+    var dialog = document.getElementById('lc-lightbox');
+    if (!dataNode || !dialog) return;
+    var photos = JSON.parse(dataNode.textContent || '[]');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.lc-gallery-card'));
+    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.lc-filter-btn'));
+    var count = document.getElementById('lc-gallery-count');
+    var empty = document.getElementById('lc-gallery-empty');
+    var idle = 'lc-filter-btn border-b-2 border-transparent px-0.5 py-1 text-sm font-medium text-slate-500 hover:text-[#0D2240] dark:text-slate-400 dark:hover:text-white';
+    var on = 'lc-filter-btn border-b-2 border-[#D4A843] px-0.5 py-1 text-sm font-semibold text-[#0D2240] dark:text-white';
+    var current = 'Todas';
+    var index = 0;
+
+    function visible() {
+        return photos.filter(function (photo) {
+            return current === 'Todas' || photo.category === current;
+        });
+    }
+
+    function paintCount(list) {
+        if (!count) return;
+        var n = list.length;
+        count.textContent = n === 1 ? '1 fotografía' : n + ' fotografías';
+    }
+
+    function applyFilter(cat) {
+        current = cat;
+        filterButtons.forEach(function (button) {
+            var active = button.getAttribute('data-filter') === cat;
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+            button.className = active ? on : idle;
+        });
+        var shown = 0;
+        cards.forEach(function (card) {
+            var match = cat === 'Todas' || card.getAttribute('data-category') === cat;
+            card.hidden = !match;
+            if (match) shown += 1;
+        });
+        if (empty) empty.hidden = shown !== 0;
+        paintCount(visible());
+    }
+
+    function fillComments(photo) {
+        var list = document.getElementById('lc-lb-comments');
+        list.replaceChildren();
+        if (!photo.comments.length) {
+            var note = document.createElement('p');
+            note.className = 'py-3 text-sm text-slate-400';
+            note.textContent = 'Todavía no hay comentarios.';
+            list.appendChild(note);
+            return;
+        }
+        photo.comments.forEach(function (comment) {
+            var block = document.createElement('div');
+            block.className = 'border-b border-white/10 py-3';
+            var who = document.createElement('p');
+            who.className = 'text-sm font-semibold';
+            who.textContent = comment.author;
+            var when = document.createElement('p');
+            when.className = 'text-[11px] text-slate-400';
+            when.textContent = comment.date;
+            var body = document.createElement('p');
+            body.className = 'mt-1 text-sm leading-relaxed text-slate-300';
+            body.textContent = comment.text;
+            block.append(who, when, body);
+            list.appendChild(block);
+        });
+    }
+
+    function show(at) {
+        var list = visible();
+        if (!list.length) return;
+        index = (at + list.length) % list.length;
+        var photo = list[index];
+        var image = document.getElementById('lc-lb-img');
+        image.src = photo.img;
+        image.alt = photo.title;
+        document.getElementById('lc-lb-meta').textContent = photo.category + ' · ' + photo.date;
+        document.getElementById('lc-lb-title').textContent = photo.title;
+        document.getElementById('lc-lb-desc').textContent = photo.description;
+        fillComments(photo);
+        if (!dialog.open) dialog.showModal();
+    }
+
+    filterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            applyFilter(button.getAttribute('data-filter'));
         });
     });
-
-    // Editar descripción inline
-    document.querySelectorAll('.lc-edit-desc-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var id = btn.getAttribute('data-target').replace('desc-', '');
-            var form = document.getElementById('desc-form-' + id);
-            if (form) form.classList.toggle('hidden');
+    cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+            var id = card.getAttribute('data-id');
+            var at = visible().findIndex(function (photo) { return photo.id === id; });
+            show(at < 0 ? 0 : at);
         });
     });
-
-    document.querySelectorAll('.lc-save-desc-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var id = btn.getAttribute('data-id');
-            var form = document.getElementById('desc-form-' + id);
-            var textEl = document.getElementById('desc-text-' + id);
-            if (form && textEl) {
-                var textarea = form.querySelector('textarea');
-                if (textarea && textarea.value.trim()) {
-                    textEl.textContent = textarea.value.trim();
-                    localStorage.setItem('lc_wp_desc_' + id, textarea.value.trim());
-                }
-                form.classList.add('hidden');
-            }
-        });
+    document.getElementById('lc-lb-prev').addEventListener('click', function () { show(index - 1); });
+    document.getElementById('lc-lb-next').addEventListener('click', function () { show(index + 1); });
+    document.getElementById('lc-lb-close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
     });
-
-    // Comentar descripción
-    document.querySelectorAll('.lc-comment-form').forEach(function (form) {
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var id = form.getAttribute('data-id');
-            var authorInput = form.querySelector('input[name="author"]');
-            var commentInput = form.querySelector('input[name="comment"]');
-            var list = document.getElementById('comments-' + id);
-            if (!commentInput || !commentInput.value.trim() || !list) return;
-
-            var author = (authorInput && authorInput.value.trim()) ? authorInput.value.trim() : 'Comunidad Colegio London';
-            var text = commentInput.value.trim();
-            var item = document.createElement('div');
-            item.className = 'p-3 rounded-2xl text-xs bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10';
-            item.innerHTML = '<div class="flex items-center justify-between mb-1"><span class="font-bold text-[#0D2240] dark:text-amber-300"></span><span class="text-[10px] text-slate-400">Ahora</span></div><p class="leading-relaxed text-slate-600 dark:text-gray-300"></p>';
-            item.querySelector('span').textContent = author;
-            item.querySelector('p').textContent = text;
-            list.appendChild(item);
-            commentInput.value = '';
+    dialog.addEventListener('cancel', function () { dialog.close(); });
+    document.getElementById('lc-lb-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        var list = visible();
+        var photo = list[index];
+        var authorInput = document.getElementById('lc-lb-author');
+        var textInput = document.getElementById('lc-lb-text');
+        if (!photo || !textInput.value.trim()) return;
+        photo.comments.push({
+            author: authorInput.value.trim() || 'Comunidad Colegio London',
+            text: textInput.value.trim(),
+            date: 'Ahora'
         });
+        textInput.value = '';
+        fillComments(photo);
+    });
+    document.addEventListener('keydown', function (event) {
+        if (!dialog.open) return;
+        if (event.target && (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA')) return;
+        if (event.key === 'ArrowRight') show(index + 1);
+        if (event.key === 'ArrowLeft') show(index - 1);
     });
 });
 </script>

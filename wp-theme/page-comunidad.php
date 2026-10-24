@@ -15,7 +15,6 @@ get_header();
         'subtitle'   => 'Portales de gestión académica para estudiantes, apoderados y docentes, junto con nuestros reglamentos oficiales.',
     ) );
     get_template_part( 'template-parts/section', 'accesos' );
-    get_template_part( 'template-parts/section', 'cta' );
     ?>
 </main>
 

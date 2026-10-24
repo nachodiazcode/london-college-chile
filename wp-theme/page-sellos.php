@@ -15,7 +15,6 @@ get_header();
         'subtitle'   => 'Comunidad acogedora, excelencia académica, compromiso con cada trayectoria escolar y participación activa.',
     ) );
     get_template_part( 'template-parts/section', 'sellos' );
-    get_template_part( 'template-parts/section', 'cta' );
     ?>
 </main>
 
