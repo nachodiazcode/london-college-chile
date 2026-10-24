@@ -14,4 +14,6 @@ Para el colegio, los textos y las fotos se editan en WordPress, en Apariencia �
 
 Para Google, las ocho páginas públicas entregan título, descripción, dirección canónica y la ficha del colegio. El mapa está en [sitemap.xml](https://london-college-chile.netlify.app/sitemap.xml). Eso ayuda a que cada página se lea por separado. El primer lugar también depende de un dominio propio, de Google Search Console y de los enlaces que apunten al colegio.
 
+Gatsby no forma parte del sitio. El HTML inicial de cada página ya trae el título y la ficha del colegio, que es la mejora de SEO que Gatsby habría aportado en el encabezado. Cómo probarlo, y qué seguiría faltando frente a Gatsby, está en [docs/colegio-london.md](docs/colegio-london.md), en «Lo último que se hizo».
+
 El detalle, las páginas y el modo de edición están en [docs/colegio-london.md](docs/colegio-london.md).
