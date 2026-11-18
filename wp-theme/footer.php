@@ -21,9 +21,9 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
 
 <footer class="bg-gradient-to-b from-[#0A192F] to-[#060D17] text-white border-t border-amber-400/20">
     <div class="max-w-7xl mx-auto px-6 py-16 sm:py-20">
-        <div class="grid md:grid-cols-4 gap-10">
+        <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 xl:grid-cols-7">
             <!-- Brand -->
-            <div class="md:col-span-1">
+            <div class="xl:col-span-2">
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>#inicio" class="flex items-center gap-3 mb-4 group">
                     <img
                         src="<?php echo esc_url( $logo_url ); ?>"
@@ -78,8 +78,21 @@ $home_prefix    = is_front_page() ? '' : esc_url( home_url( '/' ) );
                 </ul>
             </div>
 
-            <!-- Contacto -->
+            <?php $doc_url = lc_page_url( 'documentacion' ); ?>
             <div>
+                <h4 class="font-semibold mb-4 text-sm">Documentación</h4>
+                <ul class="space-y-2.5 text-sm text-gray-400">
+                    <li><a href="<?php echo esc_url( $doc_url . '#guia' ); ?>" class="hover:text-white transition-colors">Guía del sitio</a></li>
+                    <li><a href="<?php echo esc_url( $doc_url . '#diseno' ); ?>" class="hover:text-white transition-colors">Diseño</a></li>
+                    <li><a href="<?php echo esc_url( $doc_url . '#desarrollo' ); ?>" class="hover:text-white transition-colors">Desarrollo</a></li>
+                    <li><a href="<?php echo esc_url( $doc_url . '#beneficios' ); ?>" class="hover:text-white transition-colors">Beneficios</a></li>
+                    <li><a href="https://london-college-chile.netlify.app/docs/colegio-london.md" class="hover:text-white transition-colors">Guía completa</a></li>
+                    <li><a href="https://london-college-chile.netlify.app/sitemap.xml" class="hover:text-white transition-colors">Mapa del sitio</a></li>
+                </ul>
+            </div>
+
+            <!-- Contacto -->
+            <div class="xl:col-span-2">
                 <h4 class="font-semibold mb-4 text-sm">Contacto</h4>
                 <div class="space-y-3 text-sm text-gray-400">
                     <div class="flex items-center gap-2">

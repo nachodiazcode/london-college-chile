@@ -10,7 +10,7 @@ El sitio para las familias es [london-college-chile.netlify.app](https://london-
 
 Para las familias, cada tema tiene su página. Admisión 2027, contacto, PIE, galería, corporación, sellos y comunidad ya no comparten un solo título. La oferta usa los nombres del colegio: Pre Básica (NT1 y NT2), tres modalidades técnico-profesionales y dos especialidades vespertinas. Hay una sede, San José de la Estrella #603, La Florida, y la educación se presenta como 100% gratuita y reconocida por el MINEDUC.
 
-Para el colegio, los textos y las fotos se editan en WordPress, en Apariencia → Personalizar, sin cambiar código. La galería y los cursos por año se actualizan desde ahí. Quien no inicia sesión no ve las herramientas de edición.
+Para el colegio, los textos y las fotos se editan en `/personalizar`, con acceso protegido y publicación compartida en Netlify Blobs, sin cambiar código. La galería y los cursos por año se actualizan desde ahí. Quien no inicia sesión no ve las herramientas de edición.
 
 Para Google, las ocho páginas públicas entregan título, descripción, dirección canónica y la ficha del colegio. El mapa está en [sitemap.xml](https://london-college-chile.netlify.app/sitemap.xml). Eso ayuda a que cada página se lea por separado. El primer lugar también depende de un dominio propio, de Google Search Console y de los enlaces que apunten al colegio.
 

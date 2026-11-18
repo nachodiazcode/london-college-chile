@@ -30,7 +30,7 @@ $first = $years[0]['year'];
                 <?php endforeach; ?>
             </div>
 
-            <div class="mt-8 border border-slate-200/80 bg-white px-5 py-7 sm:px-8 sm:py-9 dark:border-white/10 dark:bg-[#132238]">
+            <div class="mt-8 overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-slate-200/70 dark:bg-[#132238] dark:shadow-black/40 dark:ring-white/10">
                 <?php foreach ( $years as $year ) : ?>
                     <?php
                     $hidden  = $year['year'] === $first ? '' : ' hidden';
@@ -38,15 +38,18 @@ $first = $years[0]['year'];
                     $count_label = 1 === $count ? '1 curso' : $count . ' cursos';
                     ?>
                     <div class="lc-year-panel<?php echo esc_attr( $hidden ); ?>" data-year-panel="<?php echo esc_attr( $year['year'] ); ?>">
-                        <div class="border-l-2 border-[#D4A843] pl-4">
-                            <p class="font-serif-prestige text-4xl font-bold tracking-tight text-[#0D2240] sm:text-5xl dark:text-white"><?php echo esc_html( $year['year'] ); ?></p>
-                            <?php if ( $count > 0 ) : ?>
-                                <p class="mt-2 text-sm text-slate-500 dark:text-slate-400"><?php echo esc_html( $count_label ); ?></p>
-                            <?php endif; ?>
+                        <div class="px-6 pb-1 pt-8 sm:px-10 sm:pt-10">
+                            <div class="border-l-2 border-[#D4A843] pl-5">
+                                <p class="font-serif-prestige text-4xl font-bold tracking-tight text-[#0D2240] sm:text-5xl dark:text-white"><?php echo esc_html( $year['year'] ); ?></p>
+                                <?php if ( $count > 0 ) : ?>
+                                    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400"><?php echo esc_html( $count_label ); ?></p>
+                                <?php endif; ?>
+                            </div>
                         </div>
                         <?php if ( empty( $year['courses'] ) ) : ?>
-                            <p class="mt-8 text-sm text-slate-500">Este año todavía no tiene cursos.</p>
+                            <p class="px-6 pb-8 pt-6 text-sm text-slate-500 sm:px-10 sm:pb-10">Este año todavía no tiene cursos.</p>
                         <?php else : ?>
+                            <div class="space-y-9 px-6 pb-8 pt-7 sm:px-10 sm:pb-10">
                             <?php foreach ( lc_course_groups( $year['courses'] ) as $group ) : ?>
                                 <?php
                                 $tutors = array();
@@ -55,21 +58,26 @@ $first = $years[0]['year'];
                                 }
                                 $unique       = array_values( array_unique( $tutors ) );
                                 $shared_tutor = 1 === count( $unique ) && '' !== $unique[0] ? $unique[0] : '';
+                                $has_heading  = '' !== $group['label'] || '' !== $shared_tutor;
                                 ?>
-                                <div class="mt-9">
-                                    <?php if ( '' !== $group['label'] ) : ?>
-                                        <h3 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400"><?php echo esc_html( $group['label'] ); ?></h3>
+                                <div>
+                                    <?php if ( $has_heading ) : ?>
+                                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                                            <?php if ( '' !== $group['label'] ) : ?>
+                                                <h3 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400"><?php echo esc_html( $group['label'] ); ?></h3>
+                                            <?php endif; ?>
+                                            <?php if ( '' !== $shared_tutor ) : ?>
+                                                <p class="text-sm text-slate-500 dark:text-slate-400">
+                                                    <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">Prof. Tutor</span>
+                                                    <span class="px-1.5 text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                                                    <?php echo esc_html( $shared_tutor ); ?>
+                                                </p>
+                                            <?php endif; ?>
+                                        </div>
                                     <?php endif; ?>
-                                    <?php if ( '' !== $shared_tutor ) : ?>
-                                        <p class="<?php echo '' !== $group['label'] ? 'mt-1.5 ' : ''; ?>text-sm text-slate-500 dark:text-slate-400">
-                                            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">Prof. Tutor</span>
-                                            <span class="px-1.5 text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
-                                            <?php echo esc_html( $shared_tutor ); ?>
-                                        </p>
-                                    <?php endif; ?>
-                                    <ul class="mt-3 grid sm:grid-cols-2 sm:gap-x-12">
+                                    <ul class="<?php echo $has_heading ? 'mt-4 ' : ''; ?>grid gap-3 sm:grid-cols-2">
                                         <?php foreach ( $group['courses'] as $course ) : ?>
-                                            <li class="border-t border-slate-200/90 py-3.5 dark:border-white/10">
+                                            <li class="rounded-2xl bg-[#F4F6F8] px-4 py-3.5 ring-1 ring-slate-200/80 dark:bg-white/[0.04] dark:ring-white/10">
                                                 <p class="text-[15px] font-medium text-[#0D2240] dark:text-slate-100"><?php echo esc_html( $course['name'] ); ?></p>
                                                 <?php if ( '' === $shared_tutor && '' !== trim( $course['tutor'] ) ) : ?>
                                                     <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -83,6 +91,7 @@ $first = $years[0]['year'];
                                     </ul>
                                 </div>
                             <?php endforeach; ?>
+                            </div>
                         <?php endif; ?>
                     </div>
                 <?php endforeach; ?>

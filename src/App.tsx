@@ -23,6 +23,7 @@ import GuidelinesPage from './components/GuidelinesPage'
 import WordPressTutorialPage from './components/WordPressTutorialPage'
 import WPCustomizerSidebar from './components/WPCustomizerSidebar'
 import GaleriaSection from './components/GaleriaSection'
+import DocumentacionPage from './components/DocumentacionPage'
 import {
   PageBanner,
   HomeInstitutionalHub,
@@ -159,6 +160,18 @@ function AppContent() {
             subtitle={data.galeriaSubheading}
           />
           <GaleriaSection />
+        </main>
+      )}
+
+      {currentRoute === 'documentacion' && (
+        <main>
+          <PageBanner
+            breadcrumb="Documentación del sitio"
+            badge="Diseño, desarrollo y guía"
+            title="Documentación del sitio"
+            subtitle="Cómo está escrito, diseñado y desarrollado el sitio del Colegio London."
+          />
+          <DocumentacionPage />
         </main>
       )}
 

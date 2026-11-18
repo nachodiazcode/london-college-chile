@@ -1,0 +1,26 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://colegiolondon.cl%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.colegiolondon\.cl$ [NC]
+RewriteRule ^ https://colegiolondon.cl%{REQUEST_URI} [R=301,L]
+RewriteRule ^api/media/([^/]+)/?$ api/index.php?route=media&file=$1 [END,QSA]
+RewriteRule ^api/(editor-login|site-content|chat|contact|media)/?$ api/index.php?route=$1 [END,QSA]
+RewriteRule ^(?:wp-admin(?:/.*)?|wp-login(?:\.php)?)/?$ /personalizar [R=302,L]
+RewriteRule ^nosotros(?:/.*)?$ /corporacion [R=301,L]
+RewriteRule ^niveles(?:/.*)?$ /admision [R=301,L]
+RewriteRule ^pei(?:/.*)?$ /sellos [R=301,L]
+RewriteRule ^accesos(?:/.*)?$ /comunidad [R=301,L]
+RewriteRule ^manual(?:/.*)?$ /tutorial [R=301,L]
+RewriteRule ^guidlines(?:/.*)?$ /guidelines [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [END]
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+SetEnvIf Request_URI "^/(personalizar|tutorial|guidelines|wireframe|documentacion)(/|$)" hidden_page
+Header always set X-Robots-Tag "noindex, nofollow" env=hidden_page
+</IfModule>

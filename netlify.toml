@@ -15,6 +15,24 @@
   force = true
 
 [[redirects]]
+  from = "/api/site-content"
+  to = "/.netlify/functions/site-content"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/media/*"
+  to = "/.netlify/functions/media/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/media"
+  to = "/.netlify/functions/media"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/wp-admin"
   to = "http://127.0.0.1:8080/wp-login.php?redirect_to=http%3A%2F%2F127.0.0.1%3A8080%2Fwp-admin%2Fcustomize.php%3Fautofocus%5Bpanel%5D%3Dlc_panel"
   status = 302
@@ -140,6 +158,16 @@
 
 [[headers]]
   for = "/personalizar/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/documentacion"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/documentacion/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 

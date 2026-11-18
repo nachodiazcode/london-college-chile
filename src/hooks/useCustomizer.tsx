@@ -1,4 +1,4 @@
-import { useState, useEffect, createContext, useContext } from 'react'
+import { useState, useEffect, useRef, useCallback, createContext, useContext } from 'react'
 import { hasEditorSession } from '../editorSession'
 
 export interface SlideConfig {
@@ -63,13 +63,24 @@ export interface GalleryItem {
   comments: GalleryComment[]
 }
 
+export interface YearPhoto {
+  id: string
+  img: string
+  title: string
+  caption: string
+  course: string
+  date: string
+}
+
 export interface CoursePhoto {
   name: string
   tutor: string
+  img: string
 }
 
 export interface CourseYear {
   year: string
+  photos: YearPhoto[]
   courses: CoursePhoto[]
 }
 
@@ -82,6 +93,7 @@ export interface ContactSubmission {
   telefono: string
   asunto: string
   mensaje: string
+  mailStatus?: 'pending' | 'queued' | 'failed' | 'not_configured'
 }
 
 export interface CustomizerData {
@@ -173,55 +185,83 @@ export interface CustomizerData {
   courseYears: CourseYear[]
 }
 
-const DEFAULT_COURSE_ROWS: CoursePhoto[] = [
-  { name: 'NT1', tutor: 'Profesor jefe' },
-  { name: 'NT2', tutor: 'Profesor jefe' },
-  { name: '1° Básico', tutor: 'Profesor jefe' },
-  { name: '2° Básico', tutor: 'Profesor jefe' },
-  { name: '3° Básico', tutor: 'Profesor jefe' },
-  { name: '4° Básico', tutor: 'Profesor jefe' },
-  { name: '5° Básico', tutor: 'Profesor jefe' },
-  { name: '6° Básico', tutor: 'Profesor jefe' },
-  { name: '7° Básico', tutor: 'Profesor jefe' },
-  { name: '8° Básico', tutor: 'Profesor jefe' },
-  { name: 'III° Medio · Gastronomía', tutor: 'Profesor jefe' },
-  { name: 'III° Medio · Recursos Humanos', tutor: 'Profesor jefe' },
-  { name: 'III° Medio · Contabilidad', tutor: 'Profesor jefe' },
-  { name: 'IV° Medio · Gastronomía', tutor: 'Profesor jefe' },
-  { name: 'IV° Medio · Recursos Humanos', tutor: 'Profesor jefe' },
-  { name: 'IV° Medio · Contabilidad', tutor: 'Profesor jefe' },
-  { name: 'Vespertino · Cuidados del Adulto Mayor', tutor: 'Profesor jefe' },
-  { name: 'Vespertino · Manipulación de Alimentos', tutor: 'Profesor jefe' },
+export const DEFAULT_COURSE_ROWS: CoursePhoto[] = [
+  { name: 'NT1', tutor: 'Profesor jefe', img: '' },
+  { name: 'NT2', tutor: 'Profesor jefe', img: '' },
+  { name: '1° Básico', tutor: 'Profesor jefe', img: '' },
+  { name: '2° Básico', tutor: 'Profesor jefe', img: '' },
+  { name: '3° Básico', tutor: 'Profesor jefe', img: '' },
+  { name: '4° Básico', tutor: 'Profesor jefe', img: '' },
+  { name: '5° Básico', tutor: 'Profesor jefe', img: '' },
+  { name: '6° Básico', tutor: 'Profesor jefe', img: '' },
+  { name: '7° Básico', tutor: 'Profesor jefe', img: '' },
+  { name: '8° Básico', tutor: 'Profesor jefe', img: '' },
+  { name: 'III° Medio · Gastronomía', tutor: 'Profesor jefe', img: '' },
+  { name: 'III° Medio · Recursos Humanos', tutor: 'Profesor jefe', img: '' },
+  { name: 'III° Medio · Contabilidad', tutor: 'Profesor jefe', img: '' },
+  { name: 'IV° Medio · Gastronomía', tutor: 'Profesor jefe', img: '' },
+  { name: 'IV° Medio · Recursos Humanos', tutor: 'Profesor jefe', img: '' },
+  { name: 'IV° Medio · Contabilidad', tutor: 'Profesor jefe', img: '' },
+  { name: 'Vespertino · Cuidados del Adulto Mayor', tutor: 'Profesor jefe', img: '' },
+  { name: 'Vespertino · Manipulación de Alimentos', tutor: 'Profesor jefe', img: '' },
 ]
 
 function defaultCourseYears(): CourseYear[] {
   return ['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015'].map(
     year => ({
       year,
+      photos: [],
       courses: DEFAULT_COURSE_ROWS.map(row => ({ ...row })),
     }),
   )
 }
 
-function cleanCourseYears(value: unknown): CourseYear[] {
-  if (!Array.isArray(value)) return defaultCourseYears()
-  const years = value
-    .filter((item): item is CourseYear => !!item && typeof item.year === 'string')
-    .map(item => ({
-      year: item.year.trim().slice(0, 12),
-      courses: Array.isArray(item.courses)
-        ? item.courses
-            .filter(
-              (course): course is CoursePhoto =>
-                !!course && typeof course.name === 'string' && typeof course.tutor === 'string',
-            )
-            .map(course => ({ name: course.name, tutor: course.tutor }))
-            .slice(0, 24)
-        : [],
-    }))
-    .filter(item => item.year)
-    .slice(0, 12)
-  return years.length > 0 ? years : defaultCourseYears()
+export function normalizeCourseYears(raw: unknown, fallback: CourseYear[]): CourseYear[] {
+  if (!Array.isArray(raw)) return fallback
+  return raw.map(item => {
+    const obj = item && typeof item === 'object' ? (item as Partial<CourseYear>) : {}
+    const photos = Array.isArray(obj.photos)
+      ? obj.photos
+          .filter(p => p && typeof p === 'object' && typeof (p as YearPhoto).img === 'string')
+          .map((p, idx) => {
+            const ph = p as Partial<YearPhoto>
+            return {
+              id: typeof ph.id === 'string' && ph.id ? ph.id : `yp-${idx}`,
+              img: typeof ph.img === 'string' ? ph.img : '',
+              title: typeof ph.title === 'string' ? ph.title : '',
+              caption: typeof ph.caption === 'string' ? ph.caption : '',
+              course: typeof ph.course === 'string' ? ph.course : '',
+              date: typeof ph.date === 'string' ? ph.date : '',
+            }
+          })
+      : []
+    const courses = Array.isArray(obj.courses)
+      ? obj.courses
+          .filter(c => c && typeof c === 'object')
+          .map(c => {
+            const co = c as Partial<CoursePhoto>
+            return {
+              name: typeof co.name === 'string' ? co.name : '',
+              tutor: typeof co.tutor === 'string' ? co.tutor : '',
+              img: typeof co.img === 'string' ? co.img : '',
+            }
+          })
+      : []
+    return {
+      year: typeof obj.year === 'string' ? obj.year : '',
+      photos,
+      courses,
+    }
+  })
+}
+
+export function normalizeCustomizerData(raw: Partial<CustomizerData> | null | undefined): CustomizerData {
+  if (!raw || typeof raw !== 'object') return DEFAULT_CUSTOMIZER_DATA
+  const merged = { ...DEFAULT_CUSTOMIZER_DATA, ...raw }
+  return {
+    ...merged,
+    courseYears: normalizeCourseYears(raw.courseYears, DEFAULT_CUSTOMIZER_DATA.courseYears),
+  }
 }
 
 export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
@@ -552,198 +592,97 @@ export const DEFAULT_CUSTOMIZER_DATA: CustomizerData = {
   ],
 }
 
-const DEFAULT_MESSAGES: ContactSubmission[] = [
-  {
-    id: 'msg-1',
-    date: '12 Oct 2026, 10:15',
-    nombre: 'María José',
-    apellido: 'Soto',
-    email: 'mjsoto@gmail.com',
-    telefono: '+56 9 8765 4321',
-    asunto: 'Admisión 2027',
-    mensaje: 'Hola, quisiera consultar por vacantes para 1° Medio Técnico Profesional en Gastronomía.',
-  },
-  {
-    id: 'msg-2',
-    date: '12 Oct 2026, 14:40',
-    nombre: 'Carlos',
-    apellido: 'Riquelme',
-    email: 'criquelme@outlook.cl',
-    telefono: '+56 9 5432 1098',
-    asunto: 'Agendar visita',
-    mensaje: 'Estimados, nos gustaría agendar una visita guiada al colegio en San José de la Estrella #603.',
-  },
-]
-
-const STORAGE_KEY = 'lc_wp_customizer_data_v1'
-
-/** Textos por defecto antiguos: si siguen guardados tal cual (nadie los editó), se cambian por los nuevos. */
-const OLD_DEFAULTS: Partial<Record<keyof CustomizerData, string>> = {
-  addressMain: 'Gral. Arriagada #752, La Florida',
-  schedule: 'Lunes a Viernes: 08:00 a 17:30 hrs',
-  scheduleShort: 'Lun–Vie: 08:00–18:00',
-  nivelesKicker: 'Excelencia & Vocación',
-  dirHeading: 'Palabras de Rectoría',
-  rectorRole: 'Rector & Sostenedor Institucional',
-  whatsapp: '56222823235',
-  collegeName: 'London College',
-  facebook: '#',
-  dirP2:
-    'Es un honor darles la más cálida bienvenida al Centro Educacional London College. Durante más de tres décadas, nuestra vocación ha sido brindar una educación pública de excelencia, formativa, inclusiva y con un profundo sentido de pertenencia.',
-  ctaHeading: 'Sé Parte de la Familia London College',
-  galeriaSubheading:
-    'Recorre nuestras aulas, talleres técnico-profesionales, ceremonias y actividades formativas. Haz clic en cualquier fotografía para verla en detalle, editar su descripción o dejar un comentario.',
-}
-const MESSAGES_KEY = 'lc_wp_messages_v1'
-
-function loadCustomizerData(): CustomizerData {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (!saved) return DEFAULT_CUSTOMIZER_DATA
-
-    const parsed = JSON.parse(saved) as Partial<CustomizerData>
-    for (const [key, oldValue] of Object.entries(OLD_DEFAULTS)) {
-      if (parsed[key as keyof CustomizerData] === oldValue) delete parsed[key as keyof CustomizerData]
-    }
-    const storedNiveles = Array.isArray(parsed.niveles) ? parsed.niveles : []
-    const niveles =
-      storedNiveles.length >= DEFAULT_CUSTOMIZER_DATA.niveles.length
-        ? storedNiveles.map(nivel =>
-            nivel.title === 'Párvulos'
-              ? { ...nivel, title: 'Enseñanza Pre Básica', tag: DEFAULT_CUSTOMIZER_DATA.niveles[0].tag }
-              : nivel,
-          )
-        : DEFAULT_CUSTOMIZER_DATA.niveles
-
-    const stats =
-      Array.isArray(parsed.stats) && parsed.stats.length === DEFAULT_CUSTOMIZER_DATA.stats.length
-        ? (parsed.stats.map(stat =>
-            stat.label === 'Especialidades TP'
-              ? { ...stat, label: 'Modalidades TP' }
-              : stat.label === 'Sedes en La Florida'
-                ? { n: '30+', label: 'Años en La Florida' }
-                : stat,
-          ) as CustomizerData['stats'])
-        : DEFAULT_CUSTOMIZER_DATA.stats
-
-    const galeria =
-      Array.isArray(parsed.galeria) && parsed.galeria.length > 0
-        ? parsed.galeria.map(item => ({
-            ...item,
-            category: item.category === 'Especialidades TP' ? 'Modalidades TP' : item.category,
-            title: item.title.replaceAll('London College', 'Colegio London'),
-            desc: item.desc.replaceAll('London College', 'Colegio London'),
-            comments: Array.isArray(item.comments)
-              ? item.comments.map(comment => ({
-                  ...comment,
-                  role: comment.role.replaceAll('London College', 'Colegio London'),
-                  text: comment.text.replaceAll('London College', 'Colegio London'),
-                }))
-              : item.comments,
-          }))
-        : DEFAULT_CUSTOMIZER_DATA.galeria
-
-    const oldSlideSubtitles = [
-      'Institución 100% gratuita. Básica, Media y Educación de Adultos.',
-      'Institución 100% gratuita. Párvulos NT1 y NT2, Básica, Media y Educación de Adultos.',
-    ]
-    const oldSlideTitles = [
-      'Educación\nHumanista Laica',
-      'Educación Científico-Humanista\ny Técnico-Profesional',
-      'Educación Científico-Humanista y Técnico-Profesional',
-    ]
-    const slides =
-      Array.isArray(parsed.slides) && parsed.slides.length === DEFAULT_CUSTOMIZER_DATA.slides.length
-        ? (parsed.slides.map((slide, i) =>
-            oldSlideSubtitles.includes(slide.subtitle) || oldSlideTitles.includes(slide.title)
-              ? {
-                  ...slide,
-                  title: oldSlideTitles.includes(slide.title) ? DEFAULT_CUSTOMIZER_DATA.slides[i].title : slide.title,
-                  subtitle: oldSlideSubtitles.includes(slide.subtitle)
-                    ? DEFAULT_CUSTOMIZER_DATA.slides[i].subtitle
-                    : slide.subtitle,
-                }
-              : slide,
-          ) as CustomizerData['slides'])
-        : DEFAULT_CUSTOMIZER_DATA.slides
-
-    const botQuestions = Array.isArray(parsed.botQuestions)
-      ? parsed.botQuestions
-          .filter(
-            (item): item is BotQuestion =>
-              !!item && typeof item.question === 'string' && typeof item.answer === 'string',
-          )
-          .map(item => ({ question: item.question, answer: item.answer }))
-          .slice(0, 8)
-      : []
-
-    const sellos = Array.isArray(parsed.sellos)
-      ? parsed.sellos
-          .filter(
-            (item): item is SelloConfig =>
-              !!item && typeof item.title === 'string' && typeof item.text === 'string',
-          )
-          .map(item => ({ title: item.title, text: item.text }))
-      : []
-
-    return {
-      ...DEFAULT_CUSTOMIZER_DATA,
-      ...parsed,
-      niveles,
-      stats,
-      galeria,
-      slides,
-      sellos: sellos.length > 0 ? sellos : DEFAULT_CUSTOMIZER_DATA.sellos,
-      botQuestions: botQuestions.length > 0 ? botQuestions : DEFAULT_CUSTOMIZER_DATA.botQuestions,
-      logoSize: parsed.logoSize === 'sm' || parsed.logoSize === 'lg' ? parsed.logoSize : 'md',
-      ctaLogoSize: parsed.ctaLogoSize === 'sm' || parsed.ctaLogoSize === 'lg' ? parsed.ctaLogoSize : 'md',
-      socialRailPlace:
-        parsed.socialRailPlace === 'top' || parsed.socialRailPlace === 'bottom' ? parsed.socialRailPlace : 'center',
-      courseYearsHeading:
-        typeof parsed.courseYearsHeading === 'string' && parsed.courseYearsHeading.trim()
-          ? parsed.courseYearsHeading
-          : DEFAULT_CUSTOMIZER_DATA.courseYearsHeading,
-      courseYearsLabel:
-        typeof parsed.courseYearsLabel === 'string' && parsed.courseYearsLabel.trim()
-          ? parsed.courseYearsLabel
-          : DEFAULT_CUSTOMIZER_DATA.courseYearsLabel,
-      courseYears: cleanCourseYears(parsed.courseYears),
-    }
-  } catch {
-    return DEFAULT_CUSTOMIZER_DATA
-  }
-}
-
 interface CustomizerContextState {
   data: CustomizerData
   updateData: (updater: (prev: CustomizerData) => CustomizerData) => void
+  commitData: (updater: (prev: CustomizerData) => CustomizerData) => Promise<void>
   resetData: () => void
-  saveToStorage: () => void
+  saveToStorage: () => Promise<void>
+  isSaving: boolean
+  saveError: string
   hasUnsavedChanges: boolean
+  contentLoaded: boolean
   isCustomizerOpen: boolean
   setIsCustomizerOpen: (open: boolean) => void
   activeSection: string | null
   setActiveSection: (sec: string | null) => void
   messages: ContactSubmission[]
-  addMessage: (msg: Omit<ContactSubmission, 'id' | 'date'>) => void
+  messagesLoading: boolean
+  messagesError: string
+  refreshMessages: () => Promise<void>
+  addMessage: (msg: Omit<ContactSubmission, 'id' | 'date'> & { website?: string }) => Promise<void>
 }
 
 const CustomizerContext = createContext<CustomizerContextState | null>(null)
 
 export function CustomizerProvider({ children }: { children: React.ReactNode }) {
-  const [data, setData] = useState<CustomizerData>(loadCustomizerData)
+  const [data, setData] = useState<CustomizerData>(DEFAULT_CUSTOMIZER_DATA)
+  const dataRef = useRef<CustomizerData>(DEFAULT_CUSTOMIZER_DATA)
 
-  const [messages, setMessages] = useState<ContactSubmission[]>(() => {
+  const [messages, setMessages] = useState<ContactSubmission[]>([])
+  const [messagesLoading, setMessagesLoading] = useState(false)
+  const [messagesError, setMessagesError] = useState('')
+  const refreshMessages = useCallback(async () => {
+    setMessagesLoading(true)
+    setMessagesError('')
     try {
-      const saved = localStorage.getItem(MESSAGES_KEY)
-      if (saved) return JSON.parse(saved)
-    } catch {
-      // ignore
+      const response = await fetch('/api/contact', { cache: 'no-store' })
+      if (!response.ok) throw new Error(response.status === 401 ? 'Inicia sesión para ver las consultas.' : 'No se pudieron cargar las consultas. Intenta nuevamente.')
+      const payload = await response.json()
+      setMessages(payload.messages)
+    } catch (error) {
+      setMessagesError(error instanceof Error ? error.message : 'No se pudieron cargar las consultas.')
+    } finally {
+      setMessagesLoading(false)
     }
-    return DEFAULT_MESSAGES
-  })
+  }, [])
 
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)
+  const [isSaving, setIsSaving] = useState(false)
+  const [saveError, setSaveError] = useState('')
+  const [contentLoaded, setContentLoaded] = useState(false)
+  const version = useRef<string | null>(null)
+  const ready = useRef(false)
+  const dirty = useRef(false)
+  const revision = useRef(0)
+  const saveChain = useRef<Promise<void>>(Promise.resolve())
+  const pendingSaves = useRef(0)
+
+  const loadRemoteContent = useCallback(async () => {
+    const response = await fetch('/api/site-content', { cache: 'no-store' })
+    if (!response.ok) throw new Error('No se pudo cargar el contenido publicado.')
+    const payload = await response.json()
+    version.current = payload.version
+    ready.current = true
+    setContentLoaded(true)
+    if (payload.data && !dirty.current) {
+      const normalized = normalizeCustomizerData(payload.data)
+      dataRef.current = normalized
+      setData(normalized)
+    }
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/site-content', { cache: 'no-store' })
+      .then(async response => {
+        if (!response.ok) throw new Error('No se pudo cargar el contenido publicado.')
+        return response.json()
+      })
+      .then(payload => {
+        if (cancelled) return
+        version.current = payload.version
+        ready.current = true
+        setContentLoaded(true)
+        if (payload.data && !dirty.current) {
+          const normalized = normalizeCustomizerData(payload.data)
+          dataRef.current = normalized
+          setData(normalized)
+        }
+      })
+      .catch(() => { /* El sitio sigue mostrando el contenido inicial; la publicación permanece bloqueada. */ })
+    return () => { cancelled = true }
+  }, [])
   const [isCustomizerOpen, setIsCustomizerOpen] = useState(() => {
     if (typeof window === 'undefined') return false
     const p = window.location.pathname.toLowerCase()
@@ -759,59 +698,94 @@ export function CustomizerProvider({ children }: { children: React.ReactNode }) 
   })
   const [activeSection, setActiveSection] = useState<string | null>(null)
 
-  const updateData = (updater: (prev: CustomizerData) => CustomizerData) => {
+  const updateData = useCallback((updater: (prev: CustomizerData) => CustomizerData) => {
+    dirty.current = true
+    revision.current += 1
     setData(prev => {
-      const next = updater(prev)
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
-      } catch {
-        // ignore
-      }
+      const next = normalizeCustomizerData(updater(prev))
+      dataRef.current = next
       return next
     })
     setHasUnsavedChanges(true)
-  }
+  }, [])
 
-  const saveToStorage = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
-      setHasUnsavedChanges(false)
-    } catch {
-      // ignore
-    }
-  }
-
-  const resetData = () => {
-    setData(DEFAULT_CUSTOMIZER_DATA)
-    try {
-      localStorage.removeItem(STORAGE_KEY)
-    } catch {
-      // ignore
-    }
-    setHasUnsavedChanges(false)
-  }
-
-  const addMessage = (msg: Omit<ContactSubmission, 'id' | 'date'>) => {
-    const newEntry: ContactSubmission = {
-      ...msg,
-      id: 'msg-' + Date.now(),
-      date: new Date().toLocaleDateString('es-CL', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      }),
-    }
-    setMessages(prev => {
-      const next = [newEntry, ...prev]
+  const enqueueSave = useCallback(() => {
+    pendingSaves.current += 1
+    setIsSaving(true)
+    setSaveError('')
+    const run = async () => {
       try {
-        localStorage.setItem(MESSAGES_KEY, JSON.stringify(next))
-      } catch {
-        // ignore
+        if (!ready.current) {
+          await loadRemoteContent().catch(() => {
+            throw new Error('No se pudo cargar el contenido publicado. Recarga la página antes de guardar.')
+          })
+        }
+        const publishingRevision = revision.current
+        const snapshot = normalizeCustomizerData(dataRef.current)
+        const response = await fetch('/api/site-content', {
+          method: 'PUT',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ data: snapshot, version: version.current }),
+        })
+        const payload = await response.json().catch(() => ({}))
+        if (!response.ok) {
+          if (response.status === 401) throw new Error('La sesión venció. Vuelve a iniciar sesión para publicar.')
+          if (response.status === 409) throw new Error('Otra sesión publicó cambios. Recarga la página antes de continuar.')
+          if (response.status === 413) throw new Error('El contenido supera el límite permitido.')
+          throw new Error('No se pudo publicar. Tus cambios siguen en pantalla; intenta nuevamente.')
+        }
+        version.current = payload.version
+        if (publishingRevision === revision.current) {
+          dirty.current = false
+          setHasUnsavedChanges(false)
+        }
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'No se pudo publicar.'
+        setSaveError(message)
+        throw err
+      } finally {
+        pendingSaves.current = Math.max(0, pendingSaves.current - 1)
+        if (pendingSaves.current === 0) setIsSaving(false)
       }
-      return next
+    }
+    const nextPromise = saveChain.current.catch(() => undefined).then(run)
+    saveChain.current = nextPromise
+    return nextPromise
+  }, [loadRemoteContent])
+
+  const saveToStorage = useCallback(() => enqueueSave(), [enqueueSave])
+
+  const commitData = useCallback(
+    (updater: (prev: CustomizerData) => CustomizerData) => {
+      updateData(updater)
+      return enqueueSave()
+    },
+    [updateData, enqueueSave],
+  )
+
+  const resetData = () => updateData(() => DEFAULT_CUSTOMIZER_DATA)
+
+  useEffect(() => {
+    if (!isCustomizerOpen) return
+    const timer = window.setTimeout(() => {
+      void refreshMessages()
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [isCustomizerOpen, activeSection, refreshMessages])
+
+  const addMessage = async (msg: Omit<ContactSubmission, 'id' | 'date'> & { website?: string }) => {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(msg),
     })
+    if (!response.ok) {
+      if (response.status === 429) throw new Error('Has enviado varias consultas. Espera un minuto antes de volver a intentar.')
+      if (response.status === 400) throw new Error('Revisa los datos del formulario y tu correo electrónico.')
+      throw new Error('No se pudo registrar tu consulta. Intenta nuevamente o escríbenos por WhatsApp.')
+    }
+    const payload = await response.json()
+    if (payload.ok !== true) throw new Error('No se pudo confirmar el registro de tu consulta. Intenta nuevamente.')
   }
 
   // Listen to customizer URL triggers
@@ -832,14 +806,21 @@ export function CustomizerProvider({ children }: { children: React.ReactNode }) 
       value={{
         data,
         updateData,
+        commitData,
         resetData,
         saveToStorage,
+        isSaving,
+        saveError,
         hasUnsavedChanges,
+        contentLoaded,
         isCustomizerOpen,
         setIsCustomizerOpen,
         activeSection,
         setActiveSection,
         messages,
+        messagesLoading,
+        messagesError,
+        refreshMessages,
         addMessage,
       }}
     >

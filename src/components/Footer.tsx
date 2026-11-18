@@ -3,6 +3,7 @@ import { InstagramIcon, TikTokIcon, YouTubeIcon, XIcon, FacebookIcon, usableSoci
 import { useTheme } from '../hooks/useTheme'
 import { useCustomizer } from '../hooks/useCustomizer'
 import { useEditorAuth } from '../editorAuth'
+import { openDocumentacion } from './DocumentacionPage'
 import { logoFrameClass } from '../logoSize'
 import { WP_THEME_EDITOR } from '../wpAdmin'
 
@@ -14,9 +15,9 @@ export default function Footer() {
   return (
     <footer className="bg-gradient-to-b from-[#0A192F] to-[#060D17] text-white border-t border-amber-400/20">
       <div className="max-w-7xl mx-auto px-6 py-16 sm:py-20">
-        <div className="grid md:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 xl:grid-cols-7">
           {/* Brand */}
-          <div className="md:col-span-1">
+          <div className="xl:col-span-2">
             <a
               href="/"
               onClick={e => {
@@ -132,7 +133,7 @@ export default function Footer() {
                       className="hover:text-white text-left text-sky-400 font-semibold flex items-center gap-1.5 transition-colors text-xs sm:text-sm"
                     >
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                      <span>Editar tema en WordPress</span>
+                      <span>Panel de edición</span>
                     </a>
                   </li>
                   <li>
@@ -167,8 +168,43 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
+            <h4 className="font-semibold mb-4 text-sm">Documentación</h4>
+            <ul className="space-y-2.5 text-sm text-gray-400">
+              {[
+                { id: 'guia', label: 'Guía del sitio' },
+                { id: 'diseno', label: 'Diseño' },
+                { id: 'desarrollo', label: 'Desarrollo' },
+                { id: 'beneficios', label: 'Beneficios' },
+              ].map(item => (
+                <li key={item.id}>
+                  <a
+                    href={`/documentacion#${item.id}`}
+                    onClick={event => {
+                      event.preventDefault()
+                      openDocumentacion(item.id, navigate)
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href="/docs/colegio-london.md" className="hover:text-white transition-colors">
+                  Guía completa
+                </a>
+              </li>
+              <li>
+                <a href="/sitemap.xml" className="hover:text-white transition-colors">
+                  Mapa del sitio
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="xl:col-span-2">
             <h4 className="font-semibold mb-4 text-sm">Contacto</h4>
             <div className="space-y-3 text-sm text-gray-400">
               <div className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 text-gray-500" /> {data.phone}</div>

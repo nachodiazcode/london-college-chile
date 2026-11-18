@@ -11,6 +11,7 @@
     "wp:serve": "/opt/homebrew/bin/php -d display_errors=0 -d memory_limit=512M -S 127.0.0.1:8080 -t wordpress scripts/wordpress-router.php"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.7",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },

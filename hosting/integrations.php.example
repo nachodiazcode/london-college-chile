@@ -1,0 +1,6 @@
+<?php
+// Copiar como /home/colegiol/london-private/integrations.php, fuera de public_html.
+return [
+    'contact_email' => '', // Dirección activa del colegio.
+    'xai_key' => '', // Clave existente de xAI, nunca incluir en Git.
+];

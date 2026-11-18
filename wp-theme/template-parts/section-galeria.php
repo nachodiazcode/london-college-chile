@@ -98,27 +98,37 @@ $filters     = array( 'Todas', 'Vida Escolar', 'Modalidades TP', 'Infraestructur
             </div>
         </div>
 
-        <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" id="lc-gallery-grid">
-            <?php foreach ( $gallery_items as $item ) : ?>
-                <button
-                    type="button"
+        <?php
+        $pin_frames = array( 'aspect-[3/4]', 'aspect-[4/5]', 'aspect-[1/1]', 'aspect-[5/4]', 'aspect-[3/5]', 'aspect-[4/3]' );
+        ?>
+        <div class="columns-2 gap-4 md:columns-3 xl:columns-4" id="lc-gallery-grid">
+            <?php foreach ( $gallery_items as $pin_index => $item ) : ?>
+                <?php $frame = $pin_frames[ $pin_index % 6 ]; ?>
+                <div
+                    class="lc-gallery-card mb-1 break-inside-avoid px-1.5 pt-1.5 pb-4"
                     data-category="<?php echo esc_attr( $item['category'] ); ?>"
                     data-id="<?php echo esc_attr( $item['id'] ); ?>"
-                    class="lc-gallery-card group text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3A6B]"
+                >
+                <button
+                    type="button"
+                    class="group block w-full overflow-hidden rounded-2xl bg-white text-left shadow-lg ring-1 ring-slate-200/70 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3A6B] dark:bg-[#132238] dark:shadow-black/40 dark:ring-white/10"
                     aria-label="<?php echo esc_attr( 'Ver ' . $item['title'] ); ?>"
                 >
-                    <span class="block aspect-[4/3] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                    <span class="block overflow-hidden rounded-t-2xl bg-slate-200 dark:bg-slate-800 <?php echo esc_attr( $frame ); ?>">
                         <img
                             src="<?php echo esc_url( $item['img'] ); ?>"
                             alt=""
-                            class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                            class="h-full w-full rounded-t-2xl object-cover transition duration-500 group-hover:scale-[1.03]"
                             loading="lazy"
                         />
                     </span>
-                    <span class="mt-3 block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400"><?php echo esc_html( $item['category'] ); ?></span>
-                    <span class="mt-1 block font-serif-prestige text-lg font-semibold leading-snug text-[#0D2240] dark:text-white"><?php echo esc_html( $item['title'] ); ?></span>
-                    <span class="mt-1 block text-sm text-slate-500 dark:text-slate-400"><?php echo esc_html( $item['date'] ); ?></span>
+                    <span class="block px-3.5 pb-4 pt-3">
+                        <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400"><?php echo esc_html( $item['category'] ); ?></span>
+                        <span class="mt-1 block font-serif-prestige text-[15px] font-semibold leading-snug text-[#0D2240] sm:text-lg dark:text-white"><?php echo esc_html( $item['title'] ); ?></span>
+                        <span class="mt-1 block text-sm text-slate-500 dark:text-slate-400"><?php echo esc_html( $item['date'] ); ?></span>
+                    </span>
                 </button>
+                </div>
             <?php endforeach; ?>
         </div>
         <p id="lc-gallery-empty" class="py-16 text-sm text-slate-500" hidden>No hay fotografías en esta categoría.</p>

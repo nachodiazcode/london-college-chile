@@ -1,4 +1,4 @@
-export const SITE_ORIGIN = 'https://london-college-chile.netlify.app'
+export const SITE_ORIGIN = 'https://colegiolondon.cl'
 
 export type SeoPage = {
   route: string
@@ -116,6 +116,14 @@ const PRIVATE_PAGES: Record<string, SeoPage> = {
     index: false,
     title: 'Acceso editor — Colegio London',
     description: 'Acceso interno para editar el sitio del Colegio London.',
+  },
+  documentacion: {
+    route: 'documentacion',
+    path: '/documentacion',
+    crumb: 'Documentación',
+    index: false,
+    title: 'Documentación del sitio — Colegio London',
+    description: 'Documentación, diseño y desarrollo del sitio del Colegio London en La Florida.',
   },
 }
 
@@ -245,5 +253,5 @@ export function sitemapXml() {
 }
 
 export function robotsTxt() {
-  return `User-agent: *\nAllow: /\nDisallow: /tutorial\nDisallow: /guidelines\nDisallow: /wireframe\nDisallow: /personalizar\nDisallow: /wp-admin\nDisallow: /wp-login\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`
+  return `User-agent: *\nAllow: /\nDisallow: /tutorial\nDisallow: /guidelines\nDisallow: /wireframe\nDisallow: /personalizar\nDisallow: /documentacion\nDisallow: /wp-admin\nDisallow: /wp-login\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`
 }

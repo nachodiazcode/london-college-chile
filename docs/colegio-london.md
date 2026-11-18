@@ -72,7 +72,7 @@ Estas pruebas miran el HTML que llega antes de que corra JavaScript. En el naveg
 1. Abrir el código fuente de [Admisión](https://london-college-chile.netlify.app/admision). El título debe ser `Admisión 2027 — Colegio London en La Florida`. La dirección canónica debe ser `https://london-college-chile.netlify.app/admision`. Debe haber una sola descripción y una ficha `EducationalOrganization` con San José de la Estrella 603.
 2. Repetir con [Contacto](https://london-college-chile.netlify.app/contacto). El título debe ser `Contacto y ubicación — Colegio London`. No debe repetir el título de la portada.
 3. Abrir [el mapa](https://london-college-chile.netlify.app/sitemap.xml). Deben aparecer ocho direcciones: inicio, corporación, admisión, sellos, PIE, comunidad, galería y contacto. Tutorial y personalizar no van.
-4. Abrir [robots.txt](https://london-college-chile.netlify.app/robots.txt). Debe nombrar el mapa y bloquear `/tutorial`, `/guidelines`, `/wireframe`, `/personalizar`, `/wp-admin` y `/wp-login`.
+4. Abrir [robots.txt](https://london-college-chile.netlify.app/robots.txt). Debe nombrar el mapa y bloquear `/tutorial`, `/guidelines`, `/wireframe`, `/personalizar`, `/documentacion`, `/wp-admin` y `/wp-login`.
 5. Entrar a `https://london-college-chile.netlify.app/nosotros`. El navegador debe quedar en `/corporacion`. Lo mismo con `/niveles` hacia `/admision`, `/pei` hacia `/sellos` y `/accesos` hacia `/comunidad`.
 6. Entrar a `/tutorial`. En el código fuente, robots debe decir `noindex,nofollow`.
 7. En la portada, hacer clic en Contacto. La pestaña del navegador debe pasar a `Contacto y ubicación — Colegio London` sin recargar el sitio entero.
@@ -122,11 +122,15 @@ Estos nombres no se intercambian:
 
 ## Cómo se actualiza el contenido
 
-WordPress es el panel de verdad. En Apariencia → Personalizar → Colegio London están las once secciones: identidad y contacto, carrusel, métricas, niveles, dirección, sellos, accesos, admisión, galería, PIE y fotografías por año.
+El panel de producción está en `/personalizar`. Las rutas `/wp-admin` y `/wp-login.php` redirigen a ese acceso. No requiere un hosting adicional ni ejecuta WordPress.
 
-En fotografías por año, cada curso ocupa una línea con el formato `Nombre | Profesor jefe`. Un año en blanco no aparece.
+Inicia sesión, edita los textos y fotografías en la vista previa y pulsa **Publicar**. Los cambios se guardan en Netlify Blobs y se cargan para todos los visitantes, incluso después de un nuevo despliegue. Los cambios sin publicar se pierden al recargar. Restaurar carga los valores iniciales como borrador; también requiere Publicar.
 
-La vista de Netlify es el sitio que ven las familias. El tema de WordPress repite la misma estructura para poder editarla desde el panel. Los dos no comparten un solo almacén de textos: lo que se guarda en el navegador de la vista previa no reemplaza lo guardado en WordPress, y al revés.
+El servidor valida una cookie de sesión segura antes de guardar. La sesión dura ocho horas. Las credenciales se configuran como `EDITOR_USER` y `EDITOR_PASSWORD` en las variables de entorno de Netlify, con contexto Production (el plan gratuito usa todos los alcances; no tienen prefijo `VITE_` y no se exportan al navegador). No se incluyen en el código del navegador. Cada contexto de despliegue utiliza un almacén independiente.
+
+Las fotografías pueden subirse desde el equipo o añadirse mediante URL. El conjunto de contenido publicado admite hasta 4 MB; para más fotografías, usa enlaces de imágenes alojadas. Si otra sesión publicó antes, el panel pide recargar para evitar sobrescribir sus cambios.
+
+El tema de WordPress permanece como alternativa para otro hosting. Los mensajes de contacto de la vista React continúan guardándose solo en el navegador y no forman parte del contenido compartido.
 
 ## Galería y cursos
 
@@ -144,7 +148,7 @@ WhatsApp del colegio: [wa.me/56939042370](https://wa.me/56939042370).
 
 ## Qué no entra al índice
 
-`/tutorial`, `/guidelines`, `/wireframe` y `/personalizar` no deben aparecer en Google. El mapa del sitio no las incluye.
+`/tutorial`, `/guidelines`, `/wireframe`, `/personalizar` y `/documentacion` no deben aparecer en Google. El mapa del sitio no las incluye. `/documentacion` sí está en el pie, para quien quiera leer diseño y desarrollo.
 
 ## Cómo está armado
 

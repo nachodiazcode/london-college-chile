@@ -1,44 +1,27 @@
-import { createHash, timingSafeEqual } from 'node:crypto'
-
-function sameSecret(left, right) {
-  const a = createHash('sha256').update(String(left)).digest()
-  const b = createHash('sha256').update(String(right)).digest()
-  return timingSafeEqual(a, b)
-}
+import { authorized, clearCookie, json, sameOrigin, sameSecret, sessionCookie } from '../lib/editor-session.mjs'
 
 export function verifyEditorLogin(user, password, expectedUser, expectedPassword) {
-  const expectedPass = String(expectedPassword || '')
   const expectedName = String(expectedUser || '').trim()
-  if (!expectedPass || !expectedName) return { ok: false, error: 'not_configured' }
+  const expectedPass = String(expectedPassword || '')
+  if (!expectedName || !expectedPass) return { ok: false, error: 'not_configured' }
   const userOk = sameSecret(String(user || '').trim(), expectedName)
   const passOk = sameSecret(String(password || ''), expectedPass)
-  if (!userOk || !passOk) return { ok: false, error: 'invalid' }
-  return { ok: true }
+  return userOk && passOk ? { ok: true } : { ok: false, error: 'invalid' }
 }
 
-function json(statusCode, body) {
-  return {
-    statusCode,
-    headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
-    body: JSON.stringify(body),
-  }
+export default async function login(request) {
+  if (request.method === 'GET') return json(200, { ok: authorized(request) })
+  if (!['POST', 'DELETE'].includes(request.method)) return json(405, { ok: false, error: 'method' })
+  if (!sameOrigin(request)) return json(403, { ok: false, error: 'origin' })
+  if (request.method === 'DELETE') return json(200, { ok: true }, { 'set-cookie': clearCookie() })
+  if (!request.headers.get('content-type')?.startsWith('application/json')) return json(415, { ok: false })
+  const raw = await request.text()
+  if (raw.length > 4096) return json(413, { ok: false })
+  let body
+  try { body = JSON.parse(raw) } catch { return json(400, { ok: false, error: 'invalid' }) }
+  const result = verifyEditorLogin(body?.user, body?.password, process.env.EDITOR_USER || 'london', process.env.EDITOR_PASSWORD)
+  if (!result.ok) return json(result.error === 'not_configured' ? 503 : 401, result)
+  return json(200, result, { 'set-cookie': sessionCookie() })
 }
 
-export async function handler(event) {
-  if (event.httpMethod !== 'POST') return json(405, { ok: false, error: 'method' })
-  let body = {}
-  try {
-    body = JSON.parse(event.body || '{}')
-  } catch {
-    return json(400, { ok: false, error: 'invalid' })
-  }
-  const result = verifyEditorLogin(
-    body.user,
-    body.password,
-    process.env.EDITOR_USER || 'london',
-    process.env.EDITOR_PASSWORD || '',
-  )
-  if (result.error === 'not_configured') return json(503, result)
-  if (!result.ok) return json(401, result)
-  return json(200, result)
-}
+export const config = { rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ['ip', 'domain'] } }

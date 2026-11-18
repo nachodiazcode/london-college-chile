@@ -14,6 +14,7 @@ export type AppRoute =
   | 'comunidad'
   | 'galeria'
   | 'contacto'
+  | 'documentacion'
   | 'wireframe'
   | 'guidelines'
   | 'tutorial'
@@ -61,11 +62,14 @@ function detectRoute(): AppRoute {
   if (path.startsWith('/comunidad') || path.startsWith('/accesos') || hash.includes('comunidad') || hash.includes('accesos')) {
     return 'comunidad'
   }
-  if (path.startsWith('/galeria') || hash.includes('galeria')) {
+  if (path.startsWith('/galeria') || hash.includes('galeria') || hash.includes('fotografias-cursos')) {
     return 'galeria'
   }
   if (path.startsWith('/contacto') || hash.includes('contacto')) {
     return 'contacto'
+  }
+  if (path.startsWith('/documentacion') || hash.includes('documentacion')) {
+    return 'documentacion'
   }
   return 'home'
 }
@@ -162,6 +166,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         comunidad: '/comunidad',
         galeria: '/galeria',
         contacto: '/contacto',
+        documentacion: '/documentacion',
         tutorial: '/tutorial',
         guidelines: '/guidelines',
         wireframe: '/wireframe',
@@ -172,10 +177,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       } else {
         setWireframeState(false)
       }
-      if (window.location.pathname !== targetPath) {
-        window.history.pushState(null, '', targetPath)
+      const hash = window.location.pathname === targetPath ? window.location.hash : ''
+      const next = `${targetPath}${hash}`
+      if (`${window.location.pathname}${window.location.hash}` !== next) {
+        window.history.pushState(null, '', next)
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      if (!hash) window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 

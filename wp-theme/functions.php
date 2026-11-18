@@ -157,6 +157,13 @@ function lc_seo_catalog() {
             'title'       => 'Contacto y ubicación — Colegio London',
             'description' => 'San José de la Estrella #603, La Florida. Teléfono +56 2 2282 3235 y contacto@londoncollege.cl. Lunes a jueves 08:00 a 17:30 y viernes 08:00 a 14:00.',
         ),
+        'documentacion' => array(
+            'path'        => '/documentacion',
+            'crumb'       => 'Documentación',
+            'index'       => false,
+            'title'       => 'Documentación del sitio — Colegio London',
+            'description' => 'Documentación, diseño y desarrollo del sitio del Colegio London en La Florida.',
+        ),
     );
 }
 
@@ -664,7 +671,7 @@ function lc_resolve_url( $raw_url, $default_slug = 'contacto' ) {
  * Crea automáticamente las 7 páginas interiores de WordPress al activar o inicializar el tema
  */
 function london_college_ensure_multipage_setup() {
-    if ( get_option( 'lc_multipage_seeded_v4' ) ) {
+    if ( get_option( 'lc_multipage_seeded_v5' ) ) {
         return;
     }
 
@@ -697,6 +704,10 @@ function london_college_ensure_multipage_setup() {
             'title'    => 'Contacto',
             'template' => 'page-contacto.php',
         ),
+        'documentacion' => array(
+            'title'    => 'Documentación',
+            'template' => 'page-documentacion.php',
+        ),
     );
 
     foreach ( $pages as $slug => $info ) {
@@ -717,7 +728,7 @@ function london_college_ensure_multipage_setup() {
         }
     }
 
-    update_option( 'lc_multipage_seeded_v4', 1 );
+    update_option( 'lc_multipage_seeded_v5', 1 );
 }
 add_action( 'init', 'london_college_ensure_multipage_setup' );
 

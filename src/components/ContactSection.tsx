@@ -10,6 +10,8 @@ export default function ContactSection() {
   const { dark, bg, bgCard, text1, text2, border } = useTheme()
   const { data, addMessage } = useCustomizer()
   const [submitted, setSubmitted] = useState(false)
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState('')
   const [nombre, setNombre] = useState('')
   const [apellido, setApellido] = useState('')
   const [emailInput, setEmailInput] = useState('')
@@ -18,24 +20,26 @@ export default function ContactSection() {
   const [mensaje, setMensaje] = useState('')
   const ref = useScrollReveal()
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    addMessage({
-      nombre,
-      apellido,
-      email: emailInput,
-      telefono,
-      asunto,
-      mensaje,
-    })
-    setSubmitted(true)
-    setNombre('')
-    setApellido('')
-    setEmailInput('')
-    setTelefono('')
-    setAsunto('')
-    setMensaje('')
-    setTimeout(() => setSubmitted(false), 4000)
+    if (pending) return
+    const website = String(new FormData(e.currentTarget).get('website') || '')
+    setPending(true)
+    setError('')
+    try {
+      await addMessage({ nombre, apellido, email: emailInput, telefono, asunto, mensaje, website })
+      setSubmitted(true)
+      setNombre('')
+      setApellido('')
+      setEmailInput('')
+      setTelefono('')
+      setAsunto('')
+      setMensaje('')
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'No se pudo enviar tu consulta. Intenta nuevamente.')
+    } finally {
+      setPending(false)
+    }
   }
 
   const inputClass = `w-full px-4 py-3.5 rounded-xl border text-base sm:text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#C41E24]/30 focus:border-[#C41E24] contact-input ${
@@ -157,28 +161,32 @@ export default function ContactSection() {
                 <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-4">
                   <CheckCircle className="w-8 h-8 text-green-600" />
                 </div>
-                <h3 className={`text-xl font-bold mb-2 ${text1}`}>¡Mensaje Enviado y Guardado en WP!</h3>
-                <p className={`${text2}`}>Tu mensaje fue registrado en la bandeja <strong>📩 Mensajes Web</strong> del panel WordPress.</p>
+                <h3 className={`text-xl font-bold mb-2 ${text1}`}>¡Consulta recibida!</h3>
+                <p className={`${text2}`}>Tu consulta quedó registrada. El equipo del colegio puede revisarla y responderte con los datos que indicaste.</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5" aria-busy={pending}>
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Sitio web</label>
+                  <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
+                </div>
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Nombre</label>
-                    <input type="text" value={nombre} onChange={e => setNombre(e.target.value)} placeholder="Tu nombre" className={inputClass} required />
+                    <input type="text" maxLength={100} value={nombre} onChange={e => setNombre(e.target.value)} placeholder="Tu nombre" className={inputClass} required />
                   </div>
                   <div>
                     <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Apellido</label>
-                    <input type="text" value={apellido} onChange={e => setApellido(e.target.value)} placeholder="Tu apellido" className={inputClass} required />
+                    <input type="text" maxLength={100} value={apellido} onChange={e => setApellido(e.target.value)} placeholder="Tu apellido" className={inputClass} required />
                   </div>
                 </div>
                 <div>
                   <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Email</label>
-                  <input type="email" value={emailInput} onChange={e => setEmailInput(e.target.value)} placeholder="tu@email.com" className={inputClass} required />
+                  <input type="email" maxLength={254} value={emailInput} onChange={e => setEmailInput(e.target.value)} placeholder="tu@email.com" className={inputClass} required />
                 </div>
                 <div>
                   <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Teléfono</label>
-                  <input type="tel" value={telefono} onChange={e => setTelefono(e.target.value)} placeholder="+56 9 1234 5678" className={inputClass} />
+                  <input type="tel" maxLength={40} value={telefono} onChange={e => setTelefono(e.target.value)} placeholder="+56 9 1234 5678" className={inputClass} />
                 </div>
                 <div>
                   <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Asunto</label>
@@ -192,13 +200,15 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <label className={`block text-sm font-medium mb-1.5 ${text1}`}>Mensaje</label>
-                  <textarea rows={4} value={mensaje} onChange={e => setMensaje(e.target.value)} placeholder="Escribe tu mensaje aquí..." className={`${inputClass} resize-none`} required />
+                  <textarea maxLength={5000} rows={4} value={mensaje} onChange={e => setMensaje(e.target.value)} placeholder="Escribe tu mensaje aquí..." className={`${inputClass} resize-none`} required />
                 </div>
+                {error && <p role="alert" className="text-sm text-red-600 dark:text-red-300">{error}</p>}
                 <button
+                  disabled={pending}
                   type="submit"
                   className="w-full bg-[#C41E24] hover:bg-[#a81920] text-white px-6 py-3.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-md submit-btn cursor-pointer"
                 >
-                  Enviar Mensaje <Send className="w-4 h-4" />
+                  {pending ? 'Enviando…' : 'Enviar Mensaje'} <Send className="w-4 h-4" />
                 </button>
               </form>
             )}

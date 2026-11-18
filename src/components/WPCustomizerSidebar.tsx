@@ -13,12 +13,20 @@ import {
   BookOpen,
   Download,
   ExternalLink,
+  ImagePlus,
+  Loader2,
   Palette,
 } from 'lucide-react'
-import { useCustomizer, type CourseYear, type CustomizerData } from '../hooks/useCustomizer'
+import {
+  DEFAULT_COURSE_ROWS,
+  useCustomizer,
+  type CourseYear,
+  type CustomizerData,
+} from '../hooks/useCustomizer'
 import { useEditorAuth } from '../editorAuth'
 import { WP_THEME_EDITOR } from '../wpAdmin'
 import { useTheme } from '../hooks/useTheme'
+import { uploadPhotoFile } from '../lib/photoUpload'
 
 const SECTIONS = [
   { id: 'info', num: '1', title: 'Identidad, Contacto y Footer', desc: 'Nombre, teléfonos, WhatsApp, preguntas del asistente, dirección y mapa' },
@@ -42,6 +50,7 @@ function CourseYearFields({
   labelCls,
   onChange,
   onRemove,
+  onOpenStudio,
 }: {
   year: CourseYear
   yIdx: number
@@ -50,8 +59,14 @@ function CourseYearFields({
   labelCls: string
   onChange: (next: CourseYear) => void
   onRemove: () => void
+  onOpenStudio: (yearStr: string) => void
 }) {
   const [open, setOpen] = useState(yIdx === 0)
+  const photoCount =
+    (year.photos?.filter(p => p.img.trim()).length || 0) +
+    year.courses.filter(
+      c => c.img?.trim() && !year.photos?.some(p => p.img.trim() === c.img?.trim()),
+    ).length
 
   return (
     <details
@@ -59,10 +74,25 @@ function CourseYearFields({
       onToggle={event => setOpen(event.currentTarget.open)}
       className="bg-white rounded-lg border border-slate-200"
     >
-      <summary className="cursor-pointer px-3.5 py-3 text-xs font-bold text-[#2271b1]">
-        Año {year.year || yIdx + 1}
+      <summary className="cursor-pointer px-3.5 py-3 text-xs font-bold text-[#2271b1] flex items-center justify-between">
+        <span>Año {year.year || yIdx + 1}</span>
+        {photoCount > 0 && (
+          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+            {photoCount === 1 ? '1 foto' : `${photoCount} fotos`}
+          </span>
+        )}
       </summary>
       <div className="space-y-2.5 border-t border-slate-100 px-3.5 py-3">
+        {year.year.trim() && (
+          <button
+            type="button"
+            onClick={() => onOpenStudio(year.year)}
+            className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-[#0D2240] px-3 py-2 text-[11px] font-bold text-amber-300 hover:bg-[#1B3A6B] cursor-pointer"
+          >
+            <ImagePlus className="w-3.5 h-3.5" />
+            Subir o gestionar fotos de {year.year}
+          </button>
+        )}
         <div className="flex items-center justify-between gap-2">
           <label className={labelCls}>Año</label>
           {canRemove && (
@@ -124,12 +154,12 @@ function CourseYearFields({
         ))}
         <button
           type="button"
-          disabled={year.courses.length >= 24}
+          disabled={year.courses.length >= 30}
           onClick={() => {
-            if (year.courses.length >= 24) return
+            if (year.courses.length >= 30) return
             onChange({
               ...year,
-              courses: [...year.courses, { name: 'Nuevo curso', tutor: 'Profesor jefe' }],
+              courses: [...year.courses, { name: 'Nuevo curso', tutor: 'Profesor jefe', img: '' }],
             })
           }}
           className="w-full flex items-center justify-center gap-1.5 text-xs font-bold text-[#2271b1] border border-[#2271b1] disabled:opacity-50 rounded-lg py-2 cursor-pointer"
@@ -151,29 +181,62 @@ function ImageField({
   value: string
   onChange: (val: string) => void
 }) {
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const [uploading, setUploading] = useState(false)
+  const [uploadError, setUploadError] = useState('')
+
+  const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
+    e.target.value = ''
     if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onChange(reader.result)
-      }
+    setUploading(true)
+    setUploadError('')
+    try {
+      const res = await uploadPhotoFile(file)
+      onChange(res.url)
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : 'No se pudo subir la imagen.')
+    } finally {
+      setUploading(false)
     }
-    reader.readAsDataURL(file)
   }
 
   return (
     <div className="space-y-1.5">
       <label className="block text-[11px] font-semibold text-slate-700 uppercase tracking-wider">{label}</label>
       <div className="relative rounded-lg overflow-hidden border border-slate-300 bg-slate-100 h-28 group">
-        <img src={value} alt={label} className="w-full h-full object-cover" />
-        <label className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs font-semibold cursor-pointer gap-1">
-          <Upload className="w-4 h-4" />
-          <span>Subir foto desde tu equipo</span>
-          <input type="file" accept="image/*" onChange={handleFile} className="hidden" />
+        {value ? (
+          <img src={value} alt={label} className="w-full h-full object-cover" />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-[11px] text-slate-400">
+            Sin imagen
+          </div>
+        )}
+        <label
+          className={`absolute inset-0 bg-black/55 ${
+            uploading ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+          } transition-opacity flex flex-col items-center justify-center text-white text-xs font-semibold cursor-pointer gap-1`}
+        >
+          {uploading ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>Optimizando y subiendo…</span>
+            </>
+          ) : (
+            <>
+              <Upload className="w-4 h-4" />
+              <span>Subir foto desde tu equipo</span>
+            </>
+          )}
+          <input
+            type="file"
+            accept="image/*"
+            disabled={uploading}
+            onChange={e => void handleFile(e)}
+            className="hidden"
+          />
         </label>
       </div>
+      {uploadError && <p className="text-[11px] text-red-700">{uploadError}</p>}
       <input
         type="text"
         value={value}
@@ -192,20 +255,34 @@ export default function WPCustomizerSidebar() {
     resetData,
     saveToStorage,
     hasUnsavedChanges,
+    contentLoaded,
     isCustomizerOpen,
     setIsCustomizerOpen,
     activeSection,
     setActiveSection,
     messages,
+    messagesLoading,
+    messagesError,
+    refreshMessages,
   } = useCustomizer()
   const { isEditor } = useEditorAuth()
   const { navigate } = useTheme()
   const [publishedToast, setPublishedToast] = useState(false)
 
-  const handlePublish = () => {
-    saveToStorage()
-    setPublishedToast(true)
-    setTimeout(() => setPublishedToast(false), 2500)
+  const [publishing, setPublishing] = useState(false)
+  const [publishError, setPublishError] = useState('')
+  const handlePublish = async () => {
+    setPublishing(true)
+    setPublishError('')
+    try {
+      await saveToStorage()
+      setPublishedToast(true)
+      setTimeout(() => setPublishedToast(false), 2500)
+    } catch (error) {
+      setPublishError(error instanceof Error ? error.message : 'No se pudo publicar.')
+    } finally {
+      setPublishing(false)
+    }
   }
 
   const [launcherOpen, setLauncherOpen] = useState(false)
@@ -216,6 +293,14 @@ export default function WPCustomizerSidebar() {
   const closeLauncher = () => setLauncherOpen(false)
 
   if (!isEditor) return null
+  if (isCustomizerOpen && !contentLoaded) return (
+    <aside className="fixed inset-y-0 left-0 z-50 w-full max-w-[360px] bg-white p-6 shadow-xl">
+      <h2 className="font-bold">Panel de edición</h2>
+      <p role="status" className="mt-4 text-sm">Cargando el contenido publicado. Si tarda demasiado, recarga la página para volver a intentar.</p>
+      <button className="mt-4 rounded bg-[#0D2240] px-4 py-2 text-white" onClick={() => window.location.reload()}>Recargar</button>
+      <button className="ml-4" onClick={() => setIsCustomizerOpen(false)}>Cerrar</button>
+    </aside>
+  )
 
   return (
     <>
@@ -258,7 +343,7 @@ export default function WPCustomizerSidebar() {
                     </span>
                     <span>
                       <span className="block text-sm font-bold text-white">Tutorial paso a paso</span>
-                      <span className="block text-[11px] text-slate-300">Guía para editar en WordPress</span>
+                      <span className="block text-[11px] text-slate-300">Guía del tema WordPress (opcional)</span>
                     </span>
                   </button>
                   <a
@@ -284,7 +369,7 @@ export default function WPCustomizerSidebar() {
                       <ExternalLink className="h-5 w-5" />
                     </span>
                     <span>
-                      <span className="block text-sm font-bold text-white">Editar tema en WordPress</span>
+                      <span className="block text-sm font-bold text-white">Abrir panel de edición</span>
                       <span className="block text-[11px] text-slate-300">Abre el panel y el personalizador</span>
                     </span>
                   </a>
@@ -335,6 +420,7 @@ export default function WPCustomizerSidebar() {
 
             <button
               onClick={handlePublish}
+              disabled={publishing}
               className={`px-3.5 py-1.5 rounded text-xs font-bold text-white flex items-center gap-1.5 transition-all cursor-pointer ${
                 publishedToast
                   ? 'bg-emerald-600'
@@ -349,12 +435,14 @@ export default function WPCustomizerSidebar() {
                   <span>¡Publicado!</span>
                 </>
               ) : (
-                <span>Publicar</span>
+                <span>{publishing ? 'Publicando…' : 'Publicar'}</span>
               )}
             </button>
           </div>
         </div>
 
+        {publishError && <p role="alert" className="bg-red-50 px-4 py-3 text-xs text-red-800">{publishError}</p>}
+        <p className="bg-white px-4 py-2 text-[11px] text-slate-600">Publicar guarda los cambios para todos los visitantes.</p>
         {/* Sub-header / Breadcrumb */}
         <div className="bg-white border-b border-slate-200 px-4 py-3 shrink-0">
           {activeSection ? (
@@ -442,7 +530,7 @@ export default function WPCustomizerSidebar() {
                   className="w-full py-2.5 px-3 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold flex items-center justify-center gap-2"
                 >
                   <ExternalLink className="w-4 h-4 text-[#3858e9]" />
-                  <span>Editar tema en WordPress</span>
+                  <span>Abrir panel de edición</span>
                 </a>
               </div>
             </div>
@@ -1399,8 +1487,26 @@ export default function WPCustomizerSidebar() {
                   <div className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2.5">
                     <h4 className="text-xs font-bold text-[#2271b1]">Fotografías por año</h4>
                     <p className="text-[10px] leading-relaxed text-slate-500">
-                      El año elegido muestra sus cursos. Un año vacío no aparece. En WordPress cada año es un texto y sus cursos van uno por línea: Nombre | Profesor jefe.
+                      Arrastra o selecciona múltiples fotografías por año o por curso directamente en la vista de Galería. Se optimizan y publican al instante.
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (window.innerWidth < 1024) setIsCustomizerOpen(false)
+                        navigate('galeria')
+                        window.setTimeout(() => {
+                          window.dispatchEvent(
+                            new CustomEvent('lc:open-year-uploader', {
+                              detail: { year: data.courseYears[0]?.year || '' },
+                            }),
+                          )
+                        }, 80)
+                      }}
+                      className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-[#C41E24] px-3 py-2.5 text-xs font-bold text-white shadow hover:bg-[#a8181e] cursor-pointer"
+                    >
+                      <ImagePlus className="w-4 h-4" />
+                      Subir fotos por año en pantalla
+                    </button>
                     <div>
                       <label className={labelCls}>Título</label>
                       <input
@@ -1426,6 +1532,15 @@ export default function WPCustomizerSidebar() {
                       canRemove={data.courseYears.length > 1}
                       inputCls={inputCls}
                       labelCls={labelCls}
+                      onOpenStudio={yearStr => {
+                        if (window.innerWidth < 1024) setIsCustomizerOpen(false)
+                        navigate('galeria')
+                        window.setTimeout(() => {
+                          window.dispatchEvent(
+                            new CustomEvent('lc:open-year-uploader', { detail: { year: yearStr } }),
+                          )
+                        }, 80)
+                      }}
                       onRemove={() =>
                         updateData(d => ({
                           ...d,
@@ -1443,15 +1558,26 @@ export default function WPCustomizerSidebar() {
                   ))}
                   <button
                     type="button"
-                    disabled={data.courseYears.length >= 12}
+                    disabled={data.courseYears.length >= 40}
                     onClick={() =>
-                      updateData(d => ({
-                        ...d,
-                        courseYears:
-                          d.courseYears.length >= 12
-                            ? d.courseYears
-                            : [...d.courseYears, { year: '', courses: [{ name: 'Nuevo curso', tutor: 'Profesor jefe' }] }],
-                      }))
+                      updateData(d => {
+                        if (d.courseYears.length >= 40) return d
+                        const nums = d.courseYears
+                          .map(y => Number.parseInt(y.year.trim(), 10))
+                          .filter(n => Number.isFinite(n))
+                        const suggested = nums.length > 0 ? String(Math.max(...nums) + 1) : String(new Date().getFullYear())
+                        return {
+                          ...d,
+                          courseYears: [
+                            {
+                              year: suggested,
+                              photos: [],
+                              courses: DEFAULT_COURSE_ROWS.map(r => ({ ...r })),
+                            },
+                            ...d.courseYears,
+                          ],
+                        }
+                      })
                     }
                     className="w-full flex items-center justify-center gap-1.5 text-xs font-bold text-white bg-[#2271b1] hover:bg-[#135e96] disabled:opacity-50 disabled:cursor-not-allowed rounded-lg py-2.5 cursor-pointer"
                   >
@@ -1470,11 +1596,15 @@ export default function WPCustomizerSidebar() {
                       <span>Bandeja de Consultas ({messages.length})</span>
                     </div>
                     <p className="text-[11px] text-slate-500">
-                      Cada mensaje enviado desde el formulario de contacto se guarda aquí y en el menú{' '}
-                      <strong>📩 Mensajes Web</strong> de WordPress.
+                      Las consultas se guardan en el servidor y solo están disponibles para quienes tienen acceso de edición.
                     </p>
                   </div>
 
+                  <button type="button" disabled={messagesLoading} onClick={() => void refreshMessages()} className="text-xs font-semibold text-[#2271b1] disabled:opacity-50">
+                    {messagesLoading ? 'Cargando consultas…' : 'Actualizar bandeja'}
+                  </button>
+                  {messagesError && <p role="alert" className="text-xs text-red-700">{messagesError}</p>}
+                  {!messagesLoading && !messagesError && messages.length === 0 && <p className="text-xs text-slate-500">Todavía no hay consultas recibidas.</p>}
                   {messages.map(m => (
                     <div key={m.id} className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-1.5">
                       <div className="flex items-center justify-between">
@@ -1489,6 +1619,7 @@ export default function WPCustomizerSidebar() {
                       <div className="text-[11px] text-slate-500">
                         {m.email} {m.telefono && `· ${m.telefono}`}
                       </div>
+                      {m.mailStatus && <p className="text-[10px] text-slate-500">{m.mailStatus === 'queued' ? 'Aviso por correo entregado al servidor de envío.' : m.mailStatus === 'not_configured' ? 'Aviso por correo sin configurar; consulta guardada.' : 'Aviso por correo pendiente; consulta guardada.'}</p>}
                       <p className="text-xs text-slate-700 bg-slate-50 p-2.5 rounded border border-slate-100 mt-1">
                         {m.mensaje}
                       </p>
