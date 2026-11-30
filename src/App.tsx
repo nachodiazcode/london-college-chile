@@ -89,7 +89,7 @@ function AppContent() {
             subtitle="Más de tres décadas de vocación pública, humanista y laica formando personas íntegras con valores en la comuna de La Florida."
           />
           <PalabrasDirector />
-          <StatsBar />
+          <StatsBar compact />
           <CorporacionMisionVision />
         </main>
       )}

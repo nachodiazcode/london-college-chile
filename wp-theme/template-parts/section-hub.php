@@ -48,7 +48,7 @@ $hub_pages = array(
     ),
 );
 ?>
-<section class="py-20 transition-colors duration-300 bg-white dark:bg-[#0F2133]">
+<section class="pt-12 sm:pt-16 pb-16 transition-colors duration-300 bg-[#F7F8FA] dark:bg-[#0D1B2A]">
     <div class="max-w-7xl mx-auto px-6">
         <div class="text-center mb-14">
             <p class="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase mb-2.5 text-[#C41E24]">

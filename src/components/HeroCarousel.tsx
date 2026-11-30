@@ -31,7 +31,7 @@ export default function HeroCarousel() {
         />
       </div>
 
-      <div className="relative min-h-[580px] sm:min-h-[560px] md:h-[620px] lg:h-[640px] overflow-hidden">
+      <div className="relative flex min-h-[max(560px,calc(100svh-6.8125rem))] md:min-h-[max(620px,min(820px,calc(100svh-6.8125rem)))] overflow-hidden">
         {/* Slides */}
         {slides.map((s, i) => (
           <div key={i} className={`absolute inset-0 transition-opacity duration-700 ${i === slide ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
@@ -46,7 +46,7 @@ export default function HeroCarousel() {
         ))}
 
         {/* Content overlay */}
-        <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-6 flex items-center pt-8 pb-16 sm:py-0">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 flex items-center pt-10 pb-20 sm:py-16">
           <div className="max-w-2xl">
             {/* Accreditation Badge */}
             <div className="hero-badge inline-flex items-center gap-2 bg-[#0D2240]/85 backdrop-blur-md border border-amber-400/30 rounded-full pl-2 pr-3.5 sm:pr-4 py-1.5 mb-5 sm:mb-6 shadow-lg shadow-black/20 hover:border-amber-400/50 transition-all max-w-full">

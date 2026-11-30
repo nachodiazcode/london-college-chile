@@ -6,7 +6,7 @@ $addr_main  = lc_option( 'lc_address_main', 'San José de la Estrella #603, La F
 $footer_rbd = lc_option( 'lc_footer_rbd', '🏛️ RBD MINEDUC Oficial' );
 $dir_btn    = lc_resolve_url( lc_option( 'lc_dir_btn_url', '' ), 'sellos' );
 ?>
-<section id="director" class="py-20 md:py-28 transition-colors duration-300 bg-white dark:bg-[#0F2133]">
+<section id="director" class="pt-20 md:pt-28 pb-10 md:pb-14 transition-colors duration-300 bg-[#F7F8FA] dark:bg-[#0D1B2A]">
     <div class="max-w-7xl mx-auto px-6 reveal-group">
         <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
             <!-- Image with prestige frame -->

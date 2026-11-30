@@ -88,7 +88,7 @@ export function PageBanner({ breadcrumb, badge, title, subtitle }: PageBannerPro
 /* ------------------------------------------------------------------ */
 
 export function HomeInstitutionalHub() {
-  const { bgCard, text1, text2, border, navigate, dark } = useTheme()
+  const { bg, bgCard, text1, text2, border, navigate } = useTheme()
   const { data } = useCustomizer()
 
   const pages: {
@@ -150,7 +150,7 @@ export function HomeInstitutionalHub() {
   ]
 
   return (
-    <section className={`py-20 transition-colors duration-300 ${dark ? 'bg-[#0F2133]' : 'bg-white'}`}>
+    <section className={`pt-12 sm:pt-16 pb-16 transition-colors duration-300 ${bg}`}>
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-14">
           <p className="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase mb-2.5 text-[#C41E24]">

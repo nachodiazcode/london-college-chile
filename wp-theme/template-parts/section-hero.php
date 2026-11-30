@@ -27,7 +27,7 @@ $btn1_url = lc_resolve_url( lc_option( 'lc_hero_btn1_url', '' ), 'contacto' );
 $btn2_url = lc_resolve_url( lc_option( 'lc_hero_btn2_url', '' ), 'admision' );
 ?>
 <section id="inicio" class="relative">
-    <div class="relative min-h-[580px] sm:min-h-[560px] md:h-[620px] lg:h-[640px] overflow-hidden">
+    <div class="relative flex min-h-[max(560px,calc(100svh-6.8125rem))] md:min-h-[max(620px,min(820px,calc(100svh-6.8125rem)))] overflow-hidden">
         <?php foreach ( $slides as $i => $s ) : ?>
             <div
                 data-hero-slide="<?php echo esc_attr( $i ); ?>"
@@ -48,7 +48,7 @@ $btn2_url = lc_resolve_url( lc_option( 'lc_hero_btn2_url', '' ), 'admision' );
         <?php endforeach; ?>
 
         <!-- Content overlay -->
-        <div class="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-6 flex items-center pt-8 pb-16 sm:py-0">
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 flex items-center pt-10 pb-20 sm:py-16">
             <div class="hero-copy max-w-2xl" data-long="0">
                 <!-- Accreditation Badge -->
                 <div class="hero-badge inline-flex items-center gap-2 bg-[#0D2240]/85 backdrop-blur-md border border-amber-400/30 rounded-full pl-2 pr-3.5 sm:pr-4 py-1.5 mb-5 sm:mb-6 shadow-lg shadow-black/20 hover:border-amber-400/50 transition-all max-w-full">

@@ -4,12 +4,12 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import SectionAnnotation from './SectionAnnotation'
 
 export default function PalabrasDirector() {
-  const { dark, bgCard, text1, text2, wireframe, handleSmartLink } = useTheme()
+  const { bg, bgCard, text1, text2, wireframe, handleSmartLink } = useTheme()
   const { data } = useCustomizer()
   const ref = useScrollReveal()
 
   return (
-    <section id="director" className={`py-20 md:py-28 transition-colors duration-300 ${dark ? 'bg-[#0F2133]' : 'bg-white'}`}>
+    <section id="director" className={`pt-20 md:pt-28 pb-10 md:pb-14 transition-colors duration-300 ${bg}`}>
       <div ref={ref} className="max-w-7xl mx-auto px-6 reveal-group">
         <SectionAnnotation
           code="ARQ-04"
